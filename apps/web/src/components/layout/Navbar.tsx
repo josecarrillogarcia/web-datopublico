@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
-import { BarChart3, Menu, X, Heart, ChevronDown, Building2, HeartPulse, GraduationCap, Landmark } from "lucide-react"
+import { BarChart3, Menu, X, Users, ChevronDown, Building2, HeartPulse, GraduationCap, Landmark } from "lucide-react"
 import { useState } from "react"
 import { SearchCommand } from "@/components/layout/SearchCommand"
 import { ModeToggle } from "@/components/ui/ModeToggle"
@@ -79,9 +79,9 @@ export function Navbar() {
                         <SearchCommand />
                         <ModeToggle />
                         <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white transition-colors" asChild>
-                            <Link href="/aportes">
-                                <Heart className="w-4 h-4 mr-2 fill-current" />
-                                Aportar
+                            <Link href="/socios">
+                                <Users className="w-4 h-4 mr-2" />
+                                Socios
                             </Link>
                         </Button>
                     </div>
@@ -157,9 +157,9 @@ export function Navbar() {
 
                         <div className="flex flex-col gap-2 pt-4 border-t">
                             <Button variant="outline" className="w-full justify-start border-primary text-primary hover:bg-primary hover:text-white" asChild>
-                                <Link href="/aportes">
-                                    <Heart className="w-4 h-4 mr-2 fill-current" />
-                                    Aportar
+                                <Link href="/socios">
+                                    <Users className="w-4 h-4 mr-2" />
+                                    Socios
                                 </Link>
                             </Button>
                         </div>

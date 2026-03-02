@@ -99,9 +99,9 @@ export function SearchCommand() {
                             <Mail className="mr-2 h-4 w-4" />
                             <span>Contacto</span>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => router.push("/aportes"))}>
+                        <CommandItem onSelect={() => runCommand(() => router.push("/socios"))}>
                             <HeartPulse className="mr-2 h-4 w-4" />
-                            <span>Aportes</span>
+                            <span>Socios</span>
                         </CommandItem>
                     </CommandGroup>
                 </CommandList>
