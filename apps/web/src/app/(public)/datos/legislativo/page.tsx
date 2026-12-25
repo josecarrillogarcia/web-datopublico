@@ -1,4 +1,6 @@
 import { createLegislativoClient } from '@/lib/supabase/server'
+import { notFound } from 'next/navigation'
+import { LEGISLATIVO_ACTIVO } from '@/lib/features'
 import { Landmark, Vote, FileText } from 'lucide-react'
 import { LegislativeList } from '@/components/legislativo/LegislativeList'
 
@@ -15,6 +17,8 @@ interface ProyectoLey {
 }
 
 export default async function LegislativoPage() {
+    if (!LEGISLATIVO_ACTIVO) notFound()
+
     const supabase = await createLegislativoClient()
 
     // Debug: Check client creation

@@ -6,7 +6,10 @@ on:
   workflow_dispatch:         # Permite ejecución manual
 
 jobs:
+  # Desactivado: por ahora Dato Público no cubre el Congreso Nacional.
+  # Ver la política de conflictos de interés en /metodologia#conflictos.
   run-legislativo:
+    if: false
     name: ETL Legislativo (Congreso Nacional)
     runs-on: ubuntu-latest
     steps:

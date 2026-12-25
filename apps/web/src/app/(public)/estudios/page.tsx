@@ -1,9 +1,11 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card"
+import { Card, CardContent, CardHeader } from "@/components/ui/Card"
 import { Badge } from "@/components/ui/Badge"
 import { Calendar, FileText, Download, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/Button"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
+
+export const metadata = { title: "Estudios" }
 
 export default async function EstudiosPage() {
     const supabase = await createClient()
@@ -19,21 +21,21 @@ export default async function EstudiosPage() {
     return (
         <div className="container mx-auto px-4 py-12 space-y-16">
             <div className="flex flex-col gap-4 text-center max-w-2xl mx-auto">
-                <h1 className="text-4xl font-bold tracking-tight">Estudios e Investigaciones</h1>
+                <h1 className="text-4xl font-bold tracking-tight">Estudios</h1>
                 <p className="text-muted-foreground text-lg">
-                    Análisis en profundidad sobre el uso de recursos públicos, basados en datos y evidencia.
+                    Análisis sobre el uso de recursos públicos, con sus fuentes y su método.
                 </p>
             </div>
 
             {featuredStudy && (
-                <section className="relative rounded-3xl overflow-hidden shadow-2xl group border border-border/50">
+                <section className="relative rounded-3xl overflow-hidden group border border-border/50">
                     <div className="grid md:grid-cols-2 min-h-[500px]">
                         <div className="relative h-full min-h-[300px] md:min-h-full overflow-hidden">
-                            <img
-                                src={featuredStudy.image_url || "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1000&auto=format&fit=crop"}
+                            {featuredStudy.image_url && <img
+                                src={featuredStudy.image_url}
                                 alt={featuredStudy.title}
                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
+                            />}
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:hidden" />
                         </div>
                         <div className="bg-card p-8 md:p-12 flex flex-col justify-center relative z-10">
@@ -44,7 +46,7 @@ export default async function EstudiosPage() {
                                     </Badge>
                                     <span className="text-sm text-muted-foreground flex items-center gap-2">
                                         <Calendar className="w-4 h-4" />
-                                        {featuredStudy.published_at ? new Date(featuredStudy.published_at).toLocaleDateString() : ""}
+                                        {featuredStudy.published_at ? new Date(featuredStudy.published_at).toLocaleDateString('es-CL') : ""}
                                     </span>
                                 </div>
                                 <h2 className="text-3xl md:text-4xl font-bold leading-tight group-hover:text-primary transition-colors">
@@ -62,8 +64,10 @@ export default async function EstudiosPage() {
                                         </Link>
                                     </Button>
                                     {featuredStudy.pdf_url && (
-                                        <Button variant="outline" className="h-11 px-6">
-                                            <Download className="w-4 h-4 mr-2" /> PDF
+                                        <Button variant="outline" className="h-11 px-6" asChild>
+                                            <a href={featuredStudy.pdf_url} target="_blank" rel="noopener noreferrer">
+                                                <Download className="w-4 h-4 mr-2" /> PDF
+                                            </a>
                                         </Button>
                                     )}
                                 </div>
@@ -77,11 +81,11 @@ export default async function EstudiosPage() {
                 {otherStudies.map((study) => (
                     <Card key={study.id} className="overflow-hidden flex flex-col h-full hover:shadow-xl transition-all duration-300 group border-border/50 hover:-translate-y-1">
                         <div className="aspect-video w-full bg-muted relative overflow-hidden">
-                            <img
-                                src={study.image_url || "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop"}
+                            {study.image_url && <img
+                                src={study.image_url}
                                 alt={study.title}
                                 className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                            />
+                            />}
                             <div className="absolute top-4 left-4">
                                 <Badge className="bg-primary/90 text-primary-foreground backdrop-blur-sm border-none">
                                     {study.category || 'Estudio'}
@@ -92,7 +96,7 @@ export default async function EstudiosPage() {
                             <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
                                 <div className="flex items-center gap-1">
                                     <Calendar className="w-3 h-3" />
-                                    {study.published_at ? new Date(study.published_at).toLocaleDateString() : ""}
+                                    {study.published_at ? new Date(study.published_at).toLocaleDateString('es-CL') : ""}
                                 </div>
                                 <div className="flex items-center gap-1">
                                     <FileText className="w-3 h-3" />
@@ -123,7 +127,7 @@ export default async function EstudiosPage() {
 
             {(!studies || studies.length === 0) && (
                 <div className="col-span-full text-center py-12 text-muted-foreground">
-                    No hay estudios publicados por el momento.
+                    Todavía no hemos publicado estudios.
                 </div>
             )}
         </div>

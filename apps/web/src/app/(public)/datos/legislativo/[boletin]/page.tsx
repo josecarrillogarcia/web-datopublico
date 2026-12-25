@@ -1,5 +1,6 @@
 import { createLegislativoClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
+import { LEGISLATIVO_ACTIVO } from '@/lib/features'
 import { ArrowLeft, Calendar, FileText, Activity } from 'lucide-react'
 import Link from 'next/link'
 import { VotingChart } from '@/components/legislativo/VotingChart'
@@ -36,6 +37,8 @@ interface VotoDetalle {
 }
 
 export default async function ProyectoDetallePage({ params }: Props) {
+    if (!LEGISLATIVO_ACTIVO) notFound()
+
     const supabase = await createLegislativoClient()
     const { boletin } = await params
 

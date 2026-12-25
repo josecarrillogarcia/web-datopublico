@@ -61,8 +61,8 @@ export default async function MemberAreaPage() {
                             <Button asChild>
                                 <Link href="/">Volver al Inicio</Link>
                             </Button>
-                            <Button variant="outline">
-                                Renovar / Suscribirse
+                            <Button variant="outline" asChild>
+                                <Link href="/socios">Ver opciones para socios</Link>
                             </Button>
                         </div>
                     </CardContent>

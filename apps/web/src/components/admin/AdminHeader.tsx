@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
-import { BarChart3, LogOut } from "lucide-react"
+import { BrandMark } from "@/components/layout/Logo"
+import { LogOut } from "lucide-react"
 import { createClient } from "@/lib/supabase"
 import { useRouter } from "next/navigation"
 
@@ -21,7 +22,7 @@ export function AdminHeader() {
             <div className="container flex h-14 items-center px-4">
                 <div className="mr-4 hidden md:flex">
                     <Link href="/" className="mr-6 flex items-center space-x-2">
-                        <BarChart3 className="h-6 w-6" />
+                        <BrandMark className="h-6 w-6" />
                         <span className="hidden font-bold sm:inline-block">DatoPúblico Admin</span>
                     </Link>
                     <nav className="flex items-center space-x-6 text-sm font-medium">

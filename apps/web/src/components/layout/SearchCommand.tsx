@@ -60,7 +60,7 @@ export function SearchCommand() {
                 </kbd>
             </Button>
             <CommandDialog open={open} onOpenChange={setOpen}>
-                <CommandInput placeholder="Escribe un comando o busca..." />
+                <CommandInput placeholder="Buscar una página..." />
                 <CommandList>
                     <CommandEmpty>No se encontraron resultados.</CommandEmpty>
                     <CommandGroup heading="Navegación">
@@ -68,15 +68,15 @@ export function SearchCommand() {
                             <Home className="mr-2 h-4 w-4" />
                             <span>Inicio</span>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => router.push("/compras"))}>
+                        <CommandItem onSelect={() => runCommand(() => router.push("/datos/compras"))}>
                             <BarChart3 className="mr-2 h-4 w-4" />
                             <span>Compras Públicas</span>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => router.push("/salud"))}>
+                        <CommandItem onSelect={() => runCommand(() => router.push("/datos/salud"))}>
                             <HeartPulse className="mr-2 h-4 w-4" />
                             <span>Salud</span>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => router.push("/educacion"))}>
+                        <CommandItem onSelect={() => runCommand(() => router.push("/datos/educacion"))}>
                             <GraduationCap className="mr-2 h-4 w-4" />
                             <span>Educación</span>
                         </CommandItem>

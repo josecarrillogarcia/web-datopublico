@@ -2,8 +2,9 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
-import { BarChart3, Menu, X, Users, ChevronDown, Building2, HeartPulse, GraduationCap, Landmark } from "lucide-react"
+import { Menu, X, Users, ChevronDown, Building2, HeartPulse, GraduationCap } from "lucide-react"
 import { useState } from "react"
+import { Logo } from "@/components/layout/Logo"
 import { SearchCommand } from "@/components/layout/SearchCommand"
 import { ModeToggle } from "@/components/ui/ModeToggle"
 import {
@@ -22,11 +23,8 @@ export function Navbar() {
         <nav className="fixed top-0 w-full z-50 border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
             <div className="container mx-auto px-4 h-16 flex items-center justify-between">
                 {/* Logo */}
-                <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight hover:opacity-80 transition-opacity">
-                    <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
-                        <BarChart3 className="w-5 h-5" />
-                    </div>
-                    <span>DatoPúblico<span className="text-primary">.cl</span></span>
+                <Link href="/" className="hover:opacity-80 transition-opacity">
+                    <Logo />
                 </Link>
 
                 {/* Desktop Navigation */}
@@ -43,25 +41,19 @@ export function Navbar() {
                             <DropdownMenuContent align="start" className="w-48">
                                 <DropdownMenuItem asChild>
                                     <Link href="/datos/compras" className="flex items-center gap-2 cursor-pointer">
-                                        <Building2 className="w-4 h-4 text-blue-500" />
+                                        <Building2 className="w-4 h-4 text-primary" />
                                         <span>Compras Públicas</span>
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
-                                    <Link href="/datos/legislativo" className="flex items-center gap-2 cursor-pointer">
-                                        <Landmark className="w-4 h-4 text-purple-500" />
-                                        <span>Congreso</span>
-                                    </Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
                                     <Link href="/datos/salud" className="flex items-center gap-2 cursor-pointer">
-                                        <HeartPulse className="w-4 h-4 text-green-500" />
+                                        <HeartPulse className="w-4 h-4 text-primary" />
                                         <span>Salud</span>
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
                                     <Link href="/datos/educacion" className="flex items-center gap-2 cursor-pointer">
-                                        <GraduationCap className="w-4 h-4 text-amber-500" />
+                                        <GraduationCap className="w-4 h-4 text-primary" />
                                         <span>Educación</span>
                                     </Link>
                                 </DropdownMenuItem>
@@ -78,7 +70,7 @@ export function Navbar() {
                     <div className="flex items-center gap-4">
                         <SearchCommand />
                         <ModeToggle />
-                        <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white transition-colors" asChild>
+                        <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors" asChild>
                             <Link href="/socios">
                                 <Users className="w-4 h-4 mr-2" />
                                 Socios
@@ -91,6 +83,8 @@ export function Navbar() {
                 <button
                     className="md:hidden p-2 text-muted-foreground hover:text-foreground"
                     onClick={toggleMenu}
+                    aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+                    aria-expanded={isMenuOpen}
                 >
                     {isMenuOpen ? <X /> : <Menu />}
                 </button>
@@ -116,13 +110,6 @@ export function Navbar() {
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 <Building2 className="w-4 h-4" /> Compras Públicas
-                            </Link>
-                            <Link
-                                href="/datos/legislativo"
-                                className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted rounded-md pl-4"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                <Landmark className="w-4 h-4" /> Congreso
                             </Link>
                             <Link
                                 href="/datos/salud"
@@ -156,7 +143,7 @@ export function Navbar() {
                         </Link>
 
                         <div className="flex flex-col gap-2 pt-4 border-t">
-                            <Button variant="outline" className="w-full justify-start border-primary text-primary hover:bg-primary hover:text-white" asChild>
+                            <Button variant="outline" className="w-full justify-start border-primary text-primary hover:bg-primary hover:text-primary-foreground" asChild>
                                 <Link href="/socios">
                                     <Users className="w-4 h-4 mr-2" />
                                     Socios

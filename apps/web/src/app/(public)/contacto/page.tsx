@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useFormState, useFormStatus } from "react-dom"
 import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -50,12 +51,9 @@ export default function ContactoPage() {
             <div className="grid lg:grid-cols-2 gap-16 items-start">
                 <div className="space-y-10">
                     <div>
-                        <div className="inline-flex items-center rounded-full border px-3 py-1 text-sm font-medium bg-primary/10 text-primary mb-4">
-                            Hablemos
-                        </div>
                         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Contáctanos</h1>
                         <p className="text-xl text-muted-foreground leading-relaxed">
-                            ¿Tienes alguna denuncia, sugerencia o quieres colaborar con nosotros? Tu feedback es esencial para mejorar la transparencia pública.
+                            ¿Encontraste un error, tienes una idea o quieres trabajar con nosotros? Escríbenos.
                         </p>
                     </div>
 
@@ -65,21 +63,21 @@ export default function ContactoPage() {
                                 <Mail className="w-7 h-7" />
                             </div>
                             <div>
-                                <h3 className="font-bold text-xl mb-1">Correo Electrónico</h3>
+                                <h3 className="font-bold text-xl mb-1">Correo electrónico</h3>
                                 <p className="text-muted-foreground mb-2">Para consultas generales y prensa.</p>
                                 <a href="mailto:contacto@datopublico.cl" className="text-primary font-medium hover:underline">contacto@datopublico.cl</a>
                             </div>
                         </div>
 
                         <div className="flex gap-6 items-start group">
-                            <div className="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-600 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
                                 <MessageSquare className="w-7 h-7" />
                             </div>
                             <div>
-                                <h3 className="font-bold text-xl mb-1">Redes Sociales</h3>
-                                <p className="text-muted-foreground mb-2">Síguenos para actualizaciones diarias.</p>
+                                <h3 className="font-bold text-xl mb-1">Redes sociales</h3>
+                                <p className="text-muted-foreground mb-2">También nos encuentras aquí.</p>
                                 <div className="flex gap-4">
-                                    <a href="https://x.com/datopublicocl" target="_blank" rel="noopener noreferrer" className="text-sm font-medium hover:text-primary transition-colors">Twitter</a>
+                                    <a href="https://x.com/datopublicocl" target="_blank" rel="noopener noreferrer" className="text-sm font-medium hover:text-primary transition-colors">X</a>
                                     <a href="https://www.instagram.com/datopublico/" target="_blank" rel="noopener noreferrer" className="text-sm font-medium hover:text-primary transition-colors">Instagram</a>
                                     <a href="https://www.youtube.com/@DatoPublico" target="_blank" rel="noopener noreferrer" className="text-sm font-medium hover:text-primary transition-colors">YouTube</a>
                                 </div>
@@ -87,26 +85,23 @@ export default function ContactoPage() {
                         </div>
                     </div>
 
-                    <Card className="bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900/50 shadow-sm">
-                        <CardHeader className="pb-2">
-                            <div className="flex items-center gap-2 text-amber-600 dark:text-amber-500">
-                                <ShieldAlert className="w-5 h-5" />
-                                <CardTitle className="text-base">Canal de Denuncias</CardTitle>
-                            </div>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">
-                                Si deseas realizar una denuncia anónima sobre irregularidades en compras públicas, por favor utiliza nuestro <a href="#" className="underline font-medium hover:text-foreground">formulario encriptado</a> o contáctanos vía Signal.
-                            </p>
-                        </CardContent>
-                    </Card>
+                    <div className="border-l-2 border-primary pl-5">
+                        <h2 className="text-xl mb-2 flex items-center gap-2">
+                            <ShieldAlert className="w-5 h-5 text-primary" />
+                            Si quieres denunciar
+                        </h2>
+                        <p className="text-muted-foreground">
+                            Todavía no tenemos un canal anónimo ni cifrado. Si tu información es delicada, no la envíes por este formulario. Las denuncias formales se hacen en la{" "}
+                            <a href="https://www.contraloria.cl" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:no-underline">Contraloría General de la República</a>.
+                        </p>
+                    </div>
                 </div>
 
-                <Card className="border-border/50 shadow-xl">
+                <Card className="border-border/50">
                     <CardHeader className="space-y-1 p-8 pb-4">
                         <CardTitle className="text-2xl">Envíanos un mensaje</CardTitle>
                         <CardDescription className="text-base">
-                            Completa el formulario y nos pondremos en contacto contigo a la brevedad.
+                            Te responderemos al correo que nos dejes.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="p-8 pt-4">
@@ -137,6 +132,11 @@ export default function ContactoPage() {
                                     required
                                 />
                             </div>
+
+                            <p className="text-sm text-muted-foreground">
+                                Usamos tus datos solo para responderte. Más en{" "}
+                                <Link href="/privacidad" className="text-primary underline underline-offset-4 hover:no-underline">Privacidad</Link>.
+                            </p>
 
                             <SubmitButton />
                         </form>
