@@ -1,6 +1,8 @@
 "use client"
 
 import Link from "next/link"
+import { CorreoContacto } from "@/components/layout/CorreoContacto"
+import { CORREO_ACTIVO } from "@/lib/features"
 import { useFormState, useFormStatus } from "react-dom"
 import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -53,7 +55,9 @@ export default function ContactoPage() {
                     <div>
                         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Contáctanos</h1>
                         <p className="text-xl text-muted-foreground leading-relaxed">
-                            ¿Encontraste un error, tienes una idea o quieres trabajar con nosotros? Escríbenos.
+                            {CORREO_ACTIVO
+                                ? "¿Encontraste un error, tienes una idea o quieres trabajar con nosotros? Escríbenos."
+                                : "Aquí podrás escribirnos si encuentras un error, tienes una idea o quieres trabajar con nosotros."}
                         </p>
                     </div>
 
@@ -65,7 +69,7 @@ export default function ContactoPage() {
                             <div>
                                 <h3 className="font-bold text-xl mb-1">Correo electrónico</h3>
                                 <p className="text-muted-foreground mb-2">Para consultas generales y prensa.</p>
-                                <a href="mailto:contacto@datopublico.cl" className="text-primary font-medium hover:underline">contacto@datopublico.cl</a>
+                                <CorreoContacto />
                             </div>
                         </div>
 
@@ -91,12 +95,13 @@ export default function ContactoPage() {
                             Si quieres denunciar
                         </h2>
                         <p className="text-muted-foreground">
-                            Todavía no tenemos un canal anónimo ni cifrado. Si tu información es delicada, no la envíes por este formulario. Las denuncias formales se hacen en la{" "}
+                            Todavía no tenemos un canal anónimo ni cifrado. Si tu información es delicada, no la envíes por correo, por formulario ni por redes sociales. Las denuncias formales se hacen en la{" "}
                             <a href="https://www.contraloria.cl" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:no-underline">Contraloría General de la República</a>.
                         </p>
                     </div>
                 </div>
 
+                {CORREO_ACTIVO ? (
                 <Card className="border-border/50">
                     <CardHeader className="space-y-1 p-8 pb-4">
                         <CardTitle className="text-2xl">Envíanos un mensaje</CardTitle>
@@ -142,6 +147,14 @@ export default function ContactoPage() {
                         </form>
                     </CardContent>
                 </Card>
+                ) : (
+                    <div className="border rounded-xl bg-card p-8" role="status">
+                        <h2 className="text-2xl mb-3">Estamos habilitando nuestro correo</h2>
+                        <p className="text-muted-foreground leading-relaxed">
+                            Por ahora no podemos recibir mensajes desde esta página. Cuando el correo funcione, volverá el formulario.
+                        </p>
+                    </div>
+                )}
             </div>
         </div>
     )

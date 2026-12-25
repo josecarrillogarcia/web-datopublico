@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { CorreoContacto } from "@/components/layout/CorreoContacto"
+import { CORREO_ACTIVO } from "@/lib/features"
 import { Logo } from "@/components/layout/Logo"
 import { Twitter, Mail, Instagram, Youtube } from "lucide-react"
 
@@ -81,10 +83,12 @@ export function Footer() {
                     <div>
                         <h3 className="font-semibold mb-4">Contacto</h3>
                         <div className="space-y-4">
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <Mail className="w-4 h-4" />
-                                contacto@datopublico.cl
-                            </div>
+                            {CORREO_ACTIVO && (
+                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                    <Mail className="w-4 h-4" />
+                                    <CorreoContacto />
+                                </div>
+                            )}
                             <div className="flex gap-4">
                                 <Link href="https://x.com/datopublicocl" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
                                     <Twitter className="w-5 h-5" />

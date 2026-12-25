@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { CorreoContacto } from "@/components/layout/CorreoContacto"
 import Link from "next/link"
 
 export const metadata: Metadata = {
@@ -70,7 +71,7 @@ export default function MetodologiaPage() {
                 <h2 className="text-3xl">Errores y datos personales</h2>
                 <p>
                     Si encuentras un error, escríbenos a{" "}
-                    <a href="mailto:contacto@datopublico.cl" className={enlace}>contacto@datopublico.cl</a>{" "}
+                    <CorreoContacto />{" "}
                     con el enlace y la fuente que lo muestra.
                 </p>
                 <p>

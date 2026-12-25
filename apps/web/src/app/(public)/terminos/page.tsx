@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { CorreoContacto } from "@/components/layout/CorreoContacto"
 import Link from "next/link"
 
 export const metadata: Metadata = { title: "Términos de uso" }
@@ -15,7 +16,7 @@ export default function TerminosPage() {
 
             <section className="space-y-3">
                 <h2 className="text-2xl">Quiénes somos</h2>
-                <p>DatoPúblico.cl es un sitio de Dato Publico SpA. No es un sitio del Estado ni representa a ningún organismo público. Puedes escribirnos a <a href="mailto:contacto@datopublico.cl" className={enlace}>contacto@datopublico.cl</a>.</p>
+                <p>DatoPúblico.cl es un sitio de Dato Publico SpA. No es un sitio del Estado ni representa a ningún organismo público. Puedes escribirnos a <CorreoContacto />.</p>
             </section>
             <section className="space-y-3">
                 <h2 className="text-2xl">Uso de los contenidos</h2>

@@ -12,7 +12,7 @@
 
 Si encontraste una vulnerabilidad en este proyecto, repórtala de forma responsable enviando un correo a:
 
-📧 **contacto@datopublico.cl**
+📧 **contacto@datopublico.cl** (en habilitación: todavía no recibe mensajes)
 
 Incluye en tu reporte:
 - Descripción de la vulnerabilidad

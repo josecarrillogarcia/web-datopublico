@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
+import { CorreoContacto } from "@/components/layout/CorreoContacto"
 
 export const metadata: Metadata = { title: "Privacidad" }
-
-const enlace = "text-primary underline underline-offset-4 hover:no-underline"
 
 export default function PrivacidadPage() {
     return (
@@ -14,7 +13,7 @@ export default function PrivacidadPage() {
 
             <section className="space-y-3">
                 <h2 className="text-2xl">Quién responde por tus datos</h2>
-                <p>Dato Publico SpA, la empresa detrás de DatoPúblico.cl. Para cualquier consulta, escribe a <a href="mailto:contacto@datopublico.cl" className={enlace}>contacto@datopublico.cl</a>.</p>
+                <p>Dato Publico SpA, la empresa detrás de DatoPúblico.cl. Para cualquier consulta, escribe a <CorreoContacto />.</p>
             </section>
             <section className="space-y-3">
                 <h2 className="text-2xl">Qué datos pedimos y para qué</h2>
@@ -39,7 +38,7 @@ export default function PrivacidadPage() {
             </section>
             <section className="space-y-3">
                 <h2 className="text-2xl">Tus derechos</h2>
-                <p>Puedes pedirnos acceder a tus datos, corregirlos, borrarlos u oponerte a su uso, según la ley chilena de protección de datos personales (Ley 19.628 y sus modificaciones). Escribe a <a href="mailto:contacto@datopublico.cl" className={enlace}>contacto@datopublico.cl</a>. Para dejar el boletín, también puedes usar el enlace de cancelación que viene en cada correo.</p>
+                <p>Puedes pedirnos acceder a tus datos, corregirlos, borrarlos u oponerte a su uso, según la ley chilena de protección de datos personales (Ley 19.628 y sus modificaciones). Escribe a <CorreoContacto />. Para dejar el boletín, también puedes usar el enlace de cancelación que viene en cada correo.</p>
             </section>
             <section className="space-y-3">
                 <h2 className="text-2xl">Cambios</h2>
