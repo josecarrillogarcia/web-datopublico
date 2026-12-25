@@ -56,7 +56,7 @@ export default function MetodologiaPage() {
             <section id="conflictos" className="scroll-mt-24 space-y-4 leading-relaxed border-y py-10">
                 <h2 className="text-3xl">Conflictos de interés</h2>
                 <p>
-                    Dato Público es un proyecto de Dato Publico SpA, empresa de José Carrillo. La empresa se financia, entre otras vías, con servicios de datos a instituciones públicas y privadas. Ningún cliente decide, revisa ni paga lo que publicamos.
+                    Dato Público es un proyecto de Dato Publico SpA, empresa de José Carrillo. La empresa se puede financiar con servicios a instituciones públicas y privadas. Actualmente, solo trabaja con instituciones privadas. Ningún cliente decide, revisa ni paga lo que publicamos.
                 </p>
                 <p>
                     Informamos cuando un cliente tiene relación con los temas que cubrimos. Prestamos servicios a una organización que trabaja con información del Congreso Nacional, y por eso no lo cubrimos por ahora.
