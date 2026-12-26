@@ -22,13 +22,11 @@ export default function MetodologiaPage() {
             <section id="fuentes" className="scroll-mt-24 space-y-4 leading-relaxed">
                 <h2 className="text-3xl">Fuentes</h2>
                 <p>
-                    Hoy trabajamos con una sola fuente: la <strong>API de Mercado Público</strong>, el sistema de compras del Estado que administra ChileCompra. De ahí obtenemos órdenes de compra y licitaciones. Las páginas de salud y educación muestran esas mismas órdenes de compra, filtradas por sector.
+                    Hoy trabajamos con una sola fuente: los archivos mensuales de órdenes de compra que publica la <strong>Dirección ChileCompra</strong> en{" "}
+                    <a href="https://datos-abiertos.chilecompra.cl/descargas" target="_blank" rel="noopener noreferrer" className={enlace}>Datos Abiertos</a>. Son las órdenes emitidas en Mercado Público, el sistema de compras del Estado.
                 </p>
                 <p>
                     Cuando sumemos otra fuente, la agregaremos a esta página.
-                </p>
-                <p className="border-l-2 border-primary pl-4 text-muted-foreground">
-                    La base de datos de compras públicas no está disponible por ahora. Mientras no la recuperemos, no mostramos cifras.
                 </p>
             </section>
 
@@ -36,16 +34,22 @@ export default function MetodologiaPage() {
                 <h2 className="text-3xl">Qué hacemos con los datos</h2>
                 <ol className="list-decimal pl-5 space-y-3 marker:font-mono marker:text-primary">
                     <li>
-                        <strong>Consulta.</strong> Un proceso automático está diseñado para pedir cada día a la API los registros del día anterior.
+                        <strong>Descarga.</strong> Bajamos el archivo de cada mes. Cada página muestra qué días cubre y cuándo lo actualizó ChileCompra.
                     </li>
                     <li>
-                        <strong>Registro.</strong> Guardamos el código, la fecha, el organismo, el proveedor, el monto, la moneda y el estado tal como los entrega la fuente. No corregimos nombres ni montos.
+                        <strong>Conteo.</strong> El archivo trae una fila por producto. Contamos cada orden una sola vez, en el mes en que se envió al proveedor.
                     </li>
                     <li>
-                        <strong>Sector.</strong> Usamos el sector que informa Mercado Público. Si no viene, la orden queda como «Sin Clasificar».
+                        <strong>Monto.</strong> Usamos el total en pesos que calcula ChileCompra, con impuestos. Es lo que se comprometió, no lo que se pagó.
                     </li>
                     <li>
-                        <strong>Publicación.</strong> Los gráficos muestran las órdenes más recientes que tenemos registradas, no el total del gasto público.
+                        <strong>Sector.</strong> Usamos el sector que informa ChileCompra. Educación no existe como sector en el archivo, así que la armamos con el nombre del organismo: servicios locales de educación, universidades y centros de formación técnica estatales, Junji, Junaeb y similares. Las compras educativas de los municipios quedan en Municipalidades.
+                    </li>
+                    <li>
+                        <strong>Revisión.</strong> Revisamos las órdenes más grandes. Si un monto parece tener un error de moneda, no lo corregimos: dejamos la orden fuera de los totales y la mostramos con el motivo. Puede haber errores que no detectamos.
+                    </li>
+                    <li>
+                        <strong>Exclusiones.</strong> Tampoco contamos las órdenes con cancelación solicitada ni las compras del Congreso Nacional.
                     </li>
                 </ol>
                 <p>

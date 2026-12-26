@@ -7,7 +7,7 @@ export default function SaludPage() {
     return (
         <ComprasSection
             titulo="Compras en salud"
-            descripcion="Órdenes de compra del sector salud registradas en Mercado Público."
+            descripcion="Órdenes de compra de hospitales, servicios de salud y otros organismos del sector, según Mercado Público."
             sector="Salud"
         />
     )

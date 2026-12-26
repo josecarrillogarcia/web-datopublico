@@ -20,9 +20,6 @@ export const LEGISLATIVO_SERVICE_ROLE_KEY = process.env.LEGISLATIVO_SERVICE_ROLE
 export const SUPABASE_URL = process.env.SUPABASE_URL ?? '';
 export const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
 
-/** API Key de MercadoPublico */
-export const MERCADOPUBLICO_TICKET = process.env.MERCADOPUBLICO_TICKET ?? '';
-
 /**
  * Valida que las variables requeridas estén configuradas
  */

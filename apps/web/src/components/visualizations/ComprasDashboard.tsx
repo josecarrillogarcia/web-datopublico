@@ -1,228 +1,204 @@
-"use client";
+"use client"
 
-import { useMemo, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
-
-// Define the type based on the ETL script
-export interface OrdenCompra {
-    codigo: string;
-    fecha: string;
-    organismo: string;
-    monto: number;
-    moneda: string;
-    estado: string;
-    tipo: string;
-    descripcion: string;
-    sector: string;
-    proveedor_rut?: string;
-    proveedor_nombre?: string;
-}
+import { useState } from "react"
+import Link from "next/link"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select"
+import type { Ranking, ResumenMes } from "@/lib/compras"
 
 interface ComprasDashboardProps {
-    initialData: OrdenCompra[];
-    defaultSector?: string;
+    meses: ResumenMes[]
+    sectorInicial?: string
 }
 
-export function ComprasDashboard({ initialData, defaultSector = "todos" }: ComprasDashboardProps) {
-    const [selectedSector, setSelectedSector] = useState<string>(defaultSector);
+const numero = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 })
+const decimal = new Intl.NumberFormat("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const enlace = "text-primary underline underline-offset-4 hover:no-underline"
 
-    // Get unique sectors
-    const sectors = useMemo(() => {
-        const uniqueSectors = Array.from(new Set(initialData.map(item => item.sector).filter(Boolean)));
-        return uniqueSectors.sort();
-    }, [initialData]);
+/** Bajo los $100 millones lleva un decimal, para que no se pierda el detalle. */
+function millones(monto: number) {
+    const valor = monto / 1e6
+    return `$${valor < 100 ? decimal.format(valor) : numero.format(valor)} millones`
+}
 
-    // Filter data
-    const filteredData = useMemo(() => {
-        if (selectedSector === "todos") return initialData;
-        return initialData.filter(item => item.sector === selectedSector);
-    }, [initialData, selectedSector]);
+const fecha = (iso: string) => iso.slice(0, 10).split("-").reverse().join("-")
 
-    // Calculate KPIs
-    const kpis = useMemo(() => {
-        const totalMonto = filteredData.reduce((sum, item) => sum + (item.monto || 0), 0);
-        const totalOrdenes = filteredData.length;
-        const uniqueOrganismos = new Set(filteredData.map(item => item.organismo)).size;
+function nombreMes(mes: string) {
+    const nombre = new Date(`${mes}-15T12:00:00Z`).toLocaleDateString("es-CL", { month: "long", timeZone: "UTC" })
+    return `${nombre.charAt(0).toUpperCase()}${nombre.slice(1)} de ${mes.slice(0, 4)}`
+}
 
-        return {
-            totalMonto,
-            totalOrdenes,
-            uniqueOrganismos
-        };
-    }, [filteredData]);
+const urlOrden = (codigo: string) =>
+    `https://www.mercadopublico.cl/PurchaseOrder/Modules/PO/DetailsPurchaseOrder.aspx?codigoOC=${encodeURIComponent(codigo)}`
 
-    // Prepare data for charts
-    const chartsData = useMemo(() => {
-        // Top Organismos by Monto
-        const organismosMap = new Map<string, number>();
-        filteredData.forEach(item => {
-            const current = organismosMap.get(item.organismo) || 0;
-            organismosMap.set(item.organismo, current + (item.monto || 0));
-        });
+function Barras({ datos }: { datos: Ranking[] }) {
+    const mayor = Math.max(...datos.map((d) => d.monto))
+    return (
+        <ol className="space-y-4">
+            {datos.map((d) => (
+                <li key={d.nombre}>
+                    <div className="flex items-baseline justify-between gap-4 text-sm">
+                        <span className="break-words min-w-0">{d.nombre}</span>
+                        <span className="font-mono whitespace-nowrap">{millones(d.monto)}</span>
+                    </div>
+                    <div className="mt-1.5 h-2" aria-hidden="true">
+                        <div className="h-full min-w-0.5 rounded-r-[4px] bg-primary" style={{ width: `${(d.monto / mayor) * 100}%` }} />
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">{numero.format(d.ordenes)} {d.ordenes === 1 ? "orden" : "órdenes"}</p>
+                </li>
+            ))}
+        </ol>
+    )
+}
 
-        const topOrganismos = Array.from(organismosMap.entries())
-            .map(([name, value]) => ({ name, value }))
-            .sort((a, b) => b.value - a.value)
-            .slice(0, 5);
+export function ComprasDashboard({ meses, sectorInicial = "todos" }: ComprasDashboardProps) {
+    const [mes, setMes] = useState(meses[0].mes)
+    const [sector, setSector] = useState(sectorInicial)
 
-        // Monto by Sector (ranking)
-        const sectorMap = new Map<string, number>();
-        filteredData.forEach(item => {
-            const sector = item.sector || "Sin Clasificar";
-            const current = sectorMap.get(sector) || 0;
-            sectorMap.set(sector, current + (item.monto || 0));
-        });
+    const resumen = meses.find((m) => m.mes === mes) ?? meses[0]
+    const grupo = resumen.grupos[sector]
+    const periodo = `${fecha(resumen.desde)} al ${fecha(resumen.hasta)}`
 
-        const sectorData = Array.from(sectorMap.entries())
-            .map(([name, value]) => ({ name, value }))
-            .sort((a, b) => b.value - a.value);
-
-        // Timeline (Daily)
-        const dateMap = new Map<string, number>();
-        filteredData.forEach(item => {
-            if (!item.fecha) return;
-            const date = new Date(item.fecha).toLocaleDateString('es-CL');
-            const current = dateMap.get(date) || 0;
-            dateMap.set(date, current + (item.monto || 0));
-        });
-
-        // Sort by date (needs actual date object for sorting)
-        const timelineData = Array.from(dateMap.entries())
-            .map(([date, value]) => ({ date, value }))
-            // Simple string sort for DD-MM-YYYY might be wrong, better to use ISO for sorting
-            // But for now let's just rely on the input order if it's sorted, or sort by parsing
-            .sort((a, b) => {
-                const [da, ma, ya] = a.date.split('-').map(Number);
-                const [db, mb, yb] = b.date.split('-').map(Number);
-                return new Date(ya, ma - 1, da).getTime() - new Date(yb, mb - 1, db).getTime();
-            });
-
-        return {
-            topOrganismos,
-            sectorData,
-            timelineData
-        };
-    }, [filteredData]);
-
-    const formatCLP = (value: number) => {
-        return new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' }).format(value);
-    };
-
-    const periodo = useMemo(() => {
-        const fechas = filteredData.map(item => item.fecha).filter(Boolean).sort();
-        if (fechas.length === 0) return null;
-        const formato = (fecha: string) => new Date(fecha).toLocaleDateString('es-CL', { timeZone: 'America/Santiago' });
-        return `${formato(fechas[0])} al ${formato(fechas[fechas.length - 1])}`;
-    }, [filteredData]);
+    const indicadores = [
+        { nombre: "Monto en órdenes", valor: millones(grupo.monto), detalle: "Pesos chilenos, con impuestos" },
+        { nombre: "Órdenes de compra", valor: numero.format(grupo.ordenes), detalle: "Enviadas a proveedores en el periodo" },
+        { nombre: "Organismos", valor: numero.format(grupo.organismos), detalle: "Instituciones que compraron" },
+    ]
 
     return (
         <div className="space-y-6">
-            {/* Filters */}
-            <div className="flex justify-end">
-                <Select value={selectedSector} onValueChange={setSelectedSector}>
-                    <SelectTrigger className="w-[280px]">
-                        <SelectValue placeholder="Filtrar por Sector" />
-                    </SelectTrigger>
+            <div className="flex flex-col sm:flex-row gap-3">
+                <Select value={mes} onValueChange={setMes}>
+                    <SelectTrigger className="w-full sm:w-[260px]" aria-label="Mes"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="todos">Todos los Sectores</SelectItem>
-                        {sectors.map(sector => (
-                            <SelectItem key={sector} value={sector}>{sector}</SelectItem>
+                        {meses.map((m) => (
+                            <SelectItem key={m.mes} value={m.mes}>{nombreMes(m.mes)}{m.parcial && " (parcial)"}</SelectItem>
                         ))}
+                    </SelectContent>
+                </Select>
+                <Select value={sector} onValueChange={setSector}>
+                    <SelectTrigger className="w-full sm:w-[320px]" aria-label="Sector"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="todos">Todos los sectores</SelectItem>
+                        {resumen.porSector.map((s) => <SelectItem key={s.nombre} value={s.nombre}>{s.nombre}</SelectItem>)}
+                        <SelectItem value="Educación">Educación (según el organismo)</SelectItem>
                     </SelectContent>
                 </Select>
             </div>
 
-            {/* KPIs */}
+            {resumen.parcial && (
+                <p className="border-l-2 border-primary pl-4 text-muted-foreground" role="status">
+                    {nombreMes(resumen.mes)} está incompleto: incluye órdenes hasta el {fecha(resumen.hasta)}. No lo compares con un mes cerrado.
+                </p>
+            )}
+
             <div className="grid gap-4 md:grid-cols-3">
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Monto Total</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-mono font-bold">{formatCLP(kpis.totalMonto)}</div>
-                        <p className="text-xs text-muted-foreground">Suma de las órdenes consultadas</p>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Órdenes</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-mono font-bold">{kpis.totalOrdenes}</div>
-                        <p className="text-xs text-muted-foreground">Órdenes de compra consultadas</p>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Organismos</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-mono font-bold">{kpis.uniqueOrganismos}</div>
-                        <p className="text-xs text-muted-foreground">Instituciones compradoras</p>
-                    </CardContent>
-                </Card>
+                {indicadores.map((i) => (
+                    <Card key={i.nombre}>
+                        <CardHeader className="pb-2"><CardTitle className="text-sm font-medium">{i.nombre}</CardTitle></CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-mono font-bold">{i.valor}</div>
+                            <p className="text-xs text-muted-foreground mt-1">{i.detalle}</p>
+                        </CardContent>
+                    </Card>
+                ))}
             </div>
 
-            {/* Charts Row 1 */}
-            <div className="grid gap-4 md:grid-cols-2">
-                <Card className="col-span-1">
+            <div className="grid gap-4 lg:grid-cols-2 items-start">
+                <Card>
                     <CardHeader>
-                        <CardTitle>Top 5 Organismos (Monto)</CardTitle>
-                        <CardDescription>Instituciones con mayor gasto en el periodo</CardDescription>
+                        <CardTitle>Organismos con mayor monto</CardTitle>
+                        <CardDescription>Los diez primeros, {periodo}</CardDescription>
                     </CardHeader>
-                    <CardContent className="h-[300px]">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={chartsData.topOrganismos} layout="vertical" margin={{ left: 20 }}>
-                                <XAxis type="number" hide />
-                                <YAxis dataKey="name" type="category" width={150} tick={{ fontSize: 10 }} />
-                                <Tooltip formatter={(value) => formatCLP(Number(value))} />
-                                <Bar dataKey="value" name="Monto" fill="var(--primary)" barSize={20} radius={[0, 4, 4, 0]} />
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </CardContent>
+                    <CardContent><Barras datos={grupo.topOrganismos} /></CardContent>
                 </Card>
-
-                <Card className="col-span-1">
-                    <CardHeader>
-                        <CardTitle>Distribución por Sector</CardTitle>
-                        <CardDescription>Gasto total dividido por sector</CardDescription>
-                    </CardHeader>
-                    <CardContent className="h-[300px]">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={chartsData.sectorData} layout="vertical" margin={{ left: 20 }}>
-                                <XAxis type="number" hide />
-                                <YAxis dataKey="name" type="category" width={150} tick={{ fontSize: 10 }} />
-                                <Tooltip formatter={(value) => formatCLP(Number(value))} />
-                                <Bar dataKey="value" name="Monto" fill="var(--primary)" barSize={20} radius={[0, 4, 4, 0]} />
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </CardContent>
-                </Card>
+                <div className="space-y-4">
+                    {sector === "todos" && (
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Monto por sector</CardTitle>
+                                <CardDescription>Según la clasificación de ChileCompra</CardDescription>
+                            </CardHeader>
+                            <CardContent><Barras datos={resumen.porSector} /></CardContent>
+                        </Card>
+                    )}
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Cómo se compró</CardTitle>
+                            <CardDescription>Monto por modalidad de compra</CardDescription>
+                        </CardHeader>
+                        <CardContent><Barras datos={grupo.porModalidad} /></CardContent>
+                    </Card>
+                </div>
             </div>
 
-            {/* Charts Row 2 */}
             <Card>
                 <CardHeader>
-                    <CardTitle>Evolución del Gasto</CardTitle>
-                    <CardDescription>Monto total de compras por día</CardDescription>
+                    <CardTitle>Las diez órdenes de mayor monto</CardTitle>
+                    <CardDescription>El código abre la orden en Mercado Público</CardDescription>
                 </CardHeader>
-                <CardContent className="h-[300px]">
-                    <ResponsiveContainer width="100%" height="100%">
-                        <LineChart data={chartsData.timelineData}>
-                            <CartesianGrid stroke="var(--border)" vertical={false} />
-                            <XAxis dataKey="date" />
-                            <YAxis width={80} tick={{ fontSize: 12 }} tickFormatter={(value) => `$${(Number(value) / 1e6).toLocaleString("es-CL")} M`} />
-                            <Tooltip formatter={(value) => formatCLP(Number(value))} />
-                            <Line type="monotone" dataKey="value" name="Monto" stroke="var(--primary)" strokeWidth={2} dot={false} />
-                        </LineChart>
-                    </ResponsiveContainer>
+                <CardContent>
+                    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Órdenes de mayor monto">
+                        <table className="w-full min-w-[720px] text-sm">
+                            <thead className="text-left text-muted-foreground">
+                                <tr className="border-b">
+                                    <th className="py-2 pr-4 font-medium">Orden</th>
+                                    <th className="py-2 pr-4 font-medium">Organismo</th>
+                                    <th className="py-2 pr-4 font-medium">Proveedor</th>
+                                    <th className="py-2 pr-4 font-medium">Fecha</th>
+                                    <th className="py-2 font-medium text-right">Monto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {grupo.mayoresOrdenes.map((o) => (
+                                    <tr key={o.codigo} className="border-b last:border-0 align-top">
+                                        <td className="py-3 pr-4 font-mono whitespace-nowrap">
+                                            <a href={urlOrden(o.codigo)} target="_blank" rel="noopener noreferrer" className={enlace}>{o.codigo}</a>
+                                        </td>
+                                        <td className="py-3 pr-4">{o.organismo}</td>
+                                        <td className="py-3 pr-4">{o.proveedor}</td>
+                                        <td className="py-3 pr-4 font-mono whitespace-nowrap">{fecha(o.fecha)}</td>
+                                        <td className="py-3 font-mono whitespace-nowrap text-right">{millones(o.monto)}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
                 </CardContent>
             </Card>
-            <p className="font-mono text-xs text-muted-foreground">
-                Fuente: API de Mercado Público{periodo && ` · Órdenes del ${periodo}`} · datopublico.cl/metodologia
-            </p>
+
+            {resumen.excluidas.length > 0 && (
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Órdenes que dejamos fuera</CardTitle>
+                        <CardDescription>
+                            El monto publicado parece tener un error de moneda. No están en los totales de ningún sector hasta que se aclare.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <ul className="space-y-3 text-sm">
+                            {resumen.excluidas.map((o) => (
+                                <li key={o.codigo}>
+                                    <a href={urlOrden(o.codigo)} target="_blank" rel="noopener noreferrer" className={`font-mono ${enlace}`}>{o.codigo}</a>
+                                    {" · "}{o.organismo}{" · "}
+                                    <span className="font-mono">{numero.format(o.montoInformado)} {o.moneda === "CLF" ? "UF" : o.moneda}</span>
+                                    <span className="block text-muted-foreground">{o.motivo}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </CardContent>
+                </Card>
+            )}
+
+            <div className="space-y-2 text-sm text-muted-foreground max-w-3xl">
+                <p>
+                    Una orden de compra es un compromiso con un proveedor, no un pago. Los montos son los que informa cada organismo y pueden tener otros errores de origen. No incluimos al Congreso Nacional.{" "}
+                    <Link href="/metodologia" className={enlace}>Ver la metodología</Link>.
+                </p>
+                <p className="font-mono text-xs">
+                    Fuente: Dirección ChileCompra, <a href={resumen.fuente} className={enlace}>Datos Abiertos</a> · Órdenes del {periodo} · Archivo actualizado el {fecha(resumen.archivoActualizado)}
+                </p>
+            </div>
         </div>
-    );
+    )
 }

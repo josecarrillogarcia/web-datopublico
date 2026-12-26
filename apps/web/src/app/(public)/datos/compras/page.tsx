@@ -7,7 +7,7 @@ export default function ComprasPage() {
     return (
         <ComprasSection
             titulo="Compras públicas"
-            descripcion="Las últimas órdenes de compra del Estado que registramos desde Mercado Público, por organismo y sector."
+            descripcion="Qué compra el Estado, a quién y por cuánto, según las órdenes de compra de Mercado Público."
         />
     )
 }

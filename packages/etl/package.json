@@ -5,15 +5,13 @@
   "type": "module",
   "scripts": {
     "etl:legislativo": "tsx src/orchestrators/run-all.ts",
-    "etl:mercadopublico": "tsx src/orchestrators/run-mp.ts",
+    "etl:compras": "tsx src/etls/compras/index.ts",
     "etl:discovery": "tsx src/etls/legislativo/discovery.ts",
     "etl:diputados": "tsx src/etls/legislativo/diputados.ts",
     "etl:senado": "tsx src/etls/legislativo/senado.ts",
     "etl:proyectos": "tsx src/etls/legislativo/proyectos.ts",
     "etl:historical": "tsx src/etls/legislativo/historical-details.ts",
     "etl:senado-details": "tsx src/etls/legislativo/senado-details.ts",
-    "etl:ordenes": "tsx src/etls/mercadopublico/ordenes.ts",
-    "etl:licitaciones": "tsx src/etls/mercadopublico/licitaciones.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },

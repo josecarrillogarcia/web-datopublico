@@ -26,7 +26,7 @@ const secciones = [
         href: "/datos/educacion",
         icon: GraduationCap,
         titulo: "Compras en educación",
-        texto: "Las mismas órdenes de compra, filtradas por el sector educación.",
+        texto: "Las mismas órdenes de compra, filtradas por organismos educativos.",
     },
 ]
 

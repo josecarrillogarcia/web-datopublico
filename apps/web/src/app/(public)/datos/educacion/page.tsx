@@ -7,7 +7,7 @@ export default function EducacionPage() {
     return (
         <ComprasSection
             titulo="Compras en educación"
-            descripcion="Órdenes de compra del sector educación registradas en Mercado Público."
+            descripcion="Órdenes de compra de servicios locales de educación, universidades estatales y otros organismos educativos, según Mercado Público. No incluye las compras de los municipios."
             sector="Educación"
         />
     )

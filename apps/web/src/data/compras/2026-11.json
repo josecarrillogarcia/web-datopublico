@@ -1,0 +1,1716 @@
+{
+ "mes": "2026-11",
+ "desde": "2026-11-01",
+ "hasta": "2026-11-30",
+ "parcial": false,
+ "fuente": "https://transparenciachc.blob.core.windows.net/oc-da/2026-11.zip",
+ "archivoActualizado": "2026-12-25T10:15:33.000Z",
+ "porSector": [
+  {
+   "nombre": "Salud",
+   "monto": 619242417870,
+   "ordenes": 53576
+  },
+  {
+   "nombre": "Municipalidades",
+   "monto": 322944216650,
+   "ordenes": 55730
+  },
+  {
+   "nombre": "Gobierno central y universidades",
+   "monto": 221576768621,
+   "ordenes": 30147
+  },
+  {
+   "nombre": "Obras Públicas",
+   "monto": 80800921956,
+   "ordenes": 2888
+  },
+  {
+   "nombre": "Fuerzas Armadas y de Orden",
+   "monto": 59047090324,
+   "ordenes": 12459
+  },
+  {
+   "nombre": "Sin sector informado",
+   "monto": 32339235420,
+   "ordenes": 6525
+  },
+  {
+   "nombre": "Otros",
+   "monto": 25285867600,
+   "ordenes": 3912
+  },
+  {
+   "nombre": "Judicial",
+   "monto": 9807909379,
+   "ordenes": 1586
+  }
+ ],
+ "grupos": {
+  "todos": {
+   "ordenes": 166823,
+   "monto": 1371044427820,
+   "organismos": 1165,
+   "porModalidad": [
+    {
+     "nombre": "Licitación",
+     "monto": 873455865113,
+     "ordenes": 61735
+    },
+    {
+     "nombre": "Trato directo",
+     "monto": 276300140450,
+     "ordenes": 8580
+    },
+    {
+     "nombre": "Compra ágil",
+     "monto": 106809029044,
+     "ordenes": 76381
+    },
+    {
+     "nombre": "Convenio marco",
+     "monto": 87283701005,
+     "ordenes": 18696
+    },
+    {
+     "nombre": "Otras",
+     "monto": 27195692207,
+     "ordenes": 1431
+    }
+   ],
+   "topOrganismos": [
+    {
+     "nombre": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "monto": 254627207132,
+     "ordenes": 136
+    },
+    {
+     "nombre": "FONDO NACIONAL DE SALUD",
+     "monto": 75798398716,
+     "ordenes": 80
+    },
+    {
+     "nombre": "CORP NACIONAL FORESTAL",
+     "monto": 30508984364,
+     "ordenes": 1091
+    },
+    {
+     "nombre": "SUBSECRETARIA DE SALUD PUBLICA",
+     "monto": 27199867474,
+     "ordenes": 718
+    },
+    {
+     "nombre": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+     "monto": 25784218448,
+     "ordenes": 1209
+    },
+    {
+     "nombre": "ILUSTRE MUNICIPALIDAD DE PICHILEMU",
+     "monto": 21008112358,
+     "ordenes": 479
+    },
+    {
+     "nombre": "DIRECCION DE LOGISTICA DE CARABINEROS",
+     "monto": 18512921393,
+     "ordenes": 3392
+    },
+    {
+     "nombre": "SERVICIO DE VIVIENDA Y URBANIZACION AREA METROPOLITANA",
+     "monto": 18402565240,
+     "ordenes": 44
+    },
+    {
+     "nombre": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
+     "monto": 15701396014,
+     "ordenes": 3938
+    },
+    {
+     "nombre": "I MUNICIPALIDAD DE VITACURA",
+     "monto": 13860978807,
+     "ordenes": 146
+    }
+   ],
+   "mayoresOrdenes": [
+    {
+     "codigo": "621-1078-SE26",
+     "nombre": "621-338-LR26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "Industrias Productos Alimenticios S.A",
+     "fecha": "2026-11-03",
+     "monto": 46185733171
+    },
+    {
+     "codigo": "621-1302-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 621-253-FTD26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "ROCHE CHILE LIMITADA",
+     "fecha": "2026-11-27",
+     "monto": 43054104038
+    },
+    {
+     "codigo": "621-1295-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 621-210-FTD26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "GLAXOSMITHKLINE CHILE FARMACEUTICA LIMITADA",
+     "fecha": "2026-11-25",
+     "monto": 33792332123
+    },
+    {
+     "codigo": "591-475-SE26",
+     "nombre": "LP SX CONTRATO PACIENTES CRITICOS GRD ID 591-26-LR25 - GWV",
+     "organismo": "FONDO NACIONAL DE SALUD",
+     "proveedor": "SERVISALUD S A",
+     "fecha": "2026-11-19",
+     "monto": 20861151000
+    },
+    {
+     "codigo": "4459-14-SE26",
+     "nombre": "CONSTRUCCIÓN CASETAS SANITARIAS ZONA URBANA- COMUNA DE PICHILEMU ZONA 1",
+     "organismo": "ILUSTRE MUNICIPALIDAD DE PICHILEMU",
+     "proveedor": "MONTAJES INDUSTRIALES MONTEC S.A.",
+     "fecha": "2026-11-27",
+     "monto": 20348977665
+    },
+    {
+     "codigo": "621-1251-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 621-193-FTD26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "GADOR LIMITADA",
+     "fecha": "2026-11-10",
+     "monto": 20165599283
+    },
+    {
+     "codigo": "621-1059-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 621-229-FTD26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "CELLTRION HEALTHCARE CHILE SPA",
+     "fecha": "2026-11-17",
+     "monto": 17178413742
+    },
+    {
+     "codigo": "1164956-34-SE26",
+     "nombre": "Conjunto Habitacional Aires de Portales desde licitación ID N°1164956-54-O124",
+     "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION AREA METROPOLITANA",
+     "proveedor": "CONSTRUCTORA FV S.A.",
+     "fecha": "2026-11-11",
+     "monto": 12625516921
+    },
+    {
+     "codigo": "4127-470-SE25",
+     "nombre": "[DIGEDEP] EXP. 072299/2023 Servicio Administración Mantenimiento y Soporte Sistema SIRH DESDE 4127-89-I225",
+     "organismo": "SUBSECRETARIA DE SALUD PUBLICA",
+     "proveedor": "INDRA SISTEMAS CHILE S.A.",
+     "fecha": "2026-11-04",
+     "monto": 12622598294
+    },
+    {
+     "codigo": "621-1203-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 621-221-FTD26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "Oximed Ltda.",
+     "fecha": "2026-11-04",
+     "monto": 12434759649
+    }
+   ]
+  },
+  "Educación": {
+   "ordenes": 18146,
+   "monto": 100810744749,
+   "organismos": 93,
+   "porModalidad": [
+    {
+     "nombre": "Licitación",
+     "monto": 68941712040,
+     "ordenes": 3709
+    },
+    {
+     "nombre": "Compra ágil",
+     "monto": 15791695404,
+     "ordenes": 10972
+    },
+    {
+     "nombre": "Convenio marco",
+     "monto": 8041327779,
+     "ordenes": 2350
+    },
+    {
+     "nombre": "Trato directo",
+     "monto": 7183366935,
+     "ordenes": 1043
+    },
+    {
+     "nombre": "Otras",
+     "monto": 852642592,
+     "ordenes": 72
+    }
+   ],
+   "topOrganismos": [
+    {
+     "nombre": "UNIVERSIDAD DE LOS LAGOS",
+     "monto": 13847802820,
+     "ordenes": 424
+    },
+    {
+     "nombre": "UNIVERSIDAD DE CHILE",
+     "monto": 10537653061,
+     "ordenes": 3541
+    },
+    {
+     "nombre": "UNIVERSIDAD DEL BIO BIO",
+     "monto": 9185129594,
+     "ordenes": 600
+    },
+    {
+     "nombre": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
+     "monto": 8506471345,
+     "ordenes": 286
+    },
+    {
+     "nombre": "SUBSECRETARIA DEL MINISTERIO DE EDUCACION PUBLICA",
+     "monto": 7556605173,
+     "ordenes": 1657
+    },
+    {
+     "nombre": "JUNTA NACIONAL DE AUXILIO ESCOLAR Y BECA",
+     "monto": 4409173282,
+     "ordenes": 130
+    },
+    {
+     "nombre": "JUNTA NACIONAL DE JARDINES INFANTILES",
+     "monto": 4384443781,
+     "ordenes": 545
+    },
+    {
+     "nombre": "UNIVERSIDAD DE TARAPACA",
+     "monto": 2281855418,
+     "ordenes": 690
+    },
+    {
+     "nombre": "SERVICIO LOCAL DE EDUCACION DE CHINCHORRO",
+     "monto": 2223536452,
+     "ordenes": 130
+    },
+    {
+     "nombre": "UNIVERSIDAD DE SANTIAGO DE CHILE",
+     "monto": 2056713661,
+     "ordenes": 763
+    }
+   ],
+   "mayoresOrdenes": [
+    {
+     "codigo": "5413-1274-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 5413-15-R126",
+     "organismo": "UNIVERSIDAD DE LOS LAGOS",
+     "proveedor": "constructora casaa ltda",
+     "fecha": "2026-11-20",
+     "monto": 8769740098
+    },
+    {
+     "codigo": "5413-1090-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 5413-66-LR26",
+     "organismo": "UNIVERSIDAD DE LOS LAGOS",
+     "proveedor": "BANCO SANTANDER CHILE",
+     "fecha": "2026-11-09",
+     "monto": 4000000000
+    },
+    {
+     "codigo": "2705-1915-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 2705-45-LR26",
+     "organismo": "UNIVERSIDAD DEL BIO BIO",
+     "proveedor": "ASEO SAN FRANCISCO LTDA.",
+     "fecha": "2026-11-11",
+     "monto": 3684240000
+    },
+    {
+     "codigo": "2705-1660-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 2705-36-LR26",
+     "organismo": "UNIVERSIDAD DEL BIO BIO",
+     "proveedor": "SERVICIOS DE SEGURIDAD IGVI LTDA.",
+     "fecha": "2026-11-11",
+     "monto": 3077254606
+    },
+    {
+     "codigo": "85-295-SE26",
+     "nombre": "MODIFICA BAES 2025-2026 ID 85-44-LR24 - LINEA 3",
+     "organismo": "JUNTA NACIONAL DE AUXILIO ESCOLAR Y BECA",
+     "proveedor": "SODEXO SOLUCIONES DE MOTIVACION CHILE S.A.",
+     "fecha": "2026-11-10",
+     "monto": 3035955581
+    },
+    {
+     "codigo": "592-47-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 592-2-LR26",
+     "organismo": "SUBSECRETARIA DEL MINISTERIO DE EDUCACION PUBLICA",
+     "proveedor": "UNIVERSIDAD DE LA FRONTERA",
+     "fecha": "2026-11-24",
+     "monto": 2700000000
+    },
+    {
+     "codigo": "707415-107-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 707415-4-LR26 JI JESÚS DE PRAGA",
+     "organismo": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
+     "proveedor": "CLAUDIO ANDRES",
+     "fecha": "2026-11-25",
+     "monto": 2346932169
+    },
+    {
+     "codigo": "707415-105-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 707415-26-LR25 REPOSICIÓN JI GRANITO DE ARENA",
+     "organismo": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
+     "proveedor": "JANSSON MAQUINARIAS LIMITADA",
+     "fecha": "2026-11-25",
+     "monto": 1959559766
+    },
+    {
+     "codigo": "721703-632-SE26",
+     "nombre": "Servicio de Captura de documentos impresos atingente a las aplicaciones del Sistema Nacional de Evaluaciones y de la Evaluación de Conocimientos Específicos y Pedagógicos año 2026, Ítem 1 DESDE 721703-6-LR26 (CDP 620/2026)",
+     "organismo": "AGENCIA DE CALIDAD DE LA EDUCACION",
+     "proveedor": "TATA CONSULTANCY SERVICES CHILE S.A.",
+     "fecha": "2026-11-11",
+     "monto": 1458144961
+    },
+    {
+     "codigo": "2705-1941-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 2705-37-LR26",
+     "organismo": "UNIVERSIDAD DEL BIO BIO",
+     "proveedor": "Giardino Ltda.",
+     "fecha": "2026-11-12",
+     "monto": 1328896800
+    }
+   ]
+  },
+  "Salud": {
+   "ordenes": 53576,
+   "monto": 619242417870,
+   "organismos": 224,
+   "porModalidad": [
+    {
+     "nombre": "Licitación",
+     "monto": 340090788852,
+     "ordenes": 29831
+    },
+    {
+     "nombre": "Trato directo",
+     "monto": 214629797358,
+     "ordenes": 3213
+    },
+    {
+     "nombre": "Convenio marco",
+     "monto": 25080391759,
+     "ordenes": 4839
+    },
+    {
+     "nombre": "Compra ágil",
+     "monto": 21734264709,
+     "ordenes": 15240
+    },
+    {
+     "nombre": "Otras",
+     "monto": 17707175191,
+     "ordenes": 453
+    }
+   ],
+   "topOrganismos": [
+    {
+     "nombre": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "monto": 254627207132,
+     "ordenes": 136
+    },
+    {
+     "nombre": "FONDO NACIONAL DE SALUD",
+     "monto": 75798398716,
+     "ordenes": 80
+    },
+    {
+     "nombre": "SUBSECRETARIA DE SALUD PUBLICA",
+     "monto": 27199867474,
+     "ordenes": 718
+    },
+    {
+     "nombre": "SERVICIO DE SALUD METROPOLITANO SUR ORIENTE",
+     "monto": 11946572296,
+     "ordenes": 76
+    },
+    {
+     "nombre": "HOSPITAL PUERTO MONTT SERVICIO DE SALUD DEL RELONCAVI",
+     "monto": 7662137415,
+     "ordenes": 1111
+    },
+    {
+     "nombre": "SERVICIO SALUD METROPOLITANO OCCIDENTE",
+     "monto": 7161692272,
+     "ordenes": 32
+    },
+    {
+     "nombre": "SERVICIO DE SALUD DE TALCAHUANO HOSPITAL",
+     "monto": 6917878059,
+     "ordenes": 1169
+    },
+    {
+     "nombre": "SERVICIO DE SALUD ORIENTE HOSPITAL DEL SALVADOR",
+     "monto": 5910997113,
+     "ordenes": 1214
+    },
+    {
+     "nombre": "HOSPITAL DOCTOR HERNAN HENRIQUEZ ARAVENA",
+     "monto": 5504927410,
+     "ordenes": 1164
+    },
+    {
+     "nombre": "HOSPITAL GUILLERMO GRANT BENAVENTE DE CO",
+     "monto": 5229136507,
+     "ordenes": 884
+    }
+   ],
+   "mayoresOrdenes": [
+    {
+     "codigo": "621-1078-SE26",
+     "nombre": "621-338-LR26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "Industrias Productos Alimenticios S.A",
+     "fecha": "2026-11-03",
+     "monto": 46185733171
+    },
+    {
+     "codigo": "621-1302-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 621-253-FTD26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "ROCHE CHILE LIMITADA",
+     "fecha": "2026-11-27",
+     "monto": 43054104038
+    },
+    {
+     "codigo": "621-1295-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 621-210-FTD26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "GLAXOSMITHKLINE CHILE FARMACEUTICA LIMITADA",
+     "fecha": "2026-11-25",
+     "monto": 33792332123
+    },
+    {
+     "codigo": "591-475-SE26",
+     "nombre": "LP SX CONTRATO PACIENTES CRITICOS GRD ID 591-26-LR25 - GWV",
+     "organismo": "FONDO NACIONAL DE SALUD",
+     "proveedor": "SERVISALUD S A",
+     "fecha": "2026-11-19",
+     "monto": 20861151000
+    },
+    {
+     "codigo": "621-1251-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 621-193-FTD26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "GADOR LIMITADA",
+     "fecha": "2026-11-10",
+     "monto": 20165599283
+    },
+    {
+     "codigo": "621-1059-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 621-229-FTD26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "CELLTRION HEALTHCARE CHILE SPA",
+     "fecha": "2026-11-17",
+     "monto": 17178413742
+    },
+    {
+     "codigo": "4127-470-SE25",
+     "nombre": "[DIGEDEP] EXP. 072299/2023 Servicio Administración Mantenimiento y Soporte Sistema SIRH DESDE 4127-89-I225",
+     "organismo": "SUBSECRETARIA DE SALUD PUBLICA",
+     "proveedor": "INDRA SISTEMAS CHILE S.A.",
+     "fecha": "2026-11-04",
+     "monto": 12622598294
+    },
+    {
+     "codigo": "621-1203-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 621-221-FTD26",
+     "organismo": "CENTRAL DE ABASTECIMIENTO DEL SISTEMA NACIONAL DE SERVICIO DE SALUD",
+     "proveedor": "Oximed Ltda.",
+     "fecha": "2026-11-04",
+     "monto": 12434759649
+    },
+    {
+     "codigo": "4127-438-SE26",
+     "nombre": "[GABSRA] RECONOCE PRESTACIONES Y AUTORIZA PAGO SERVICIO BASE Y LICENCIAS FIREWALLS PERIMETRALES DE RED COMUNICACIONES MINSAL",
+     "organismo": "SUBSECRETARIA DE SALUD PUBLICA",
+     "proveedor": "EMPRESA NACIONAL DE TELECOMUNICACIONES S A",
+     "fecha": "2026-11-25",
+     "monto": 8820757761
+    },
+    {
+     "codigo": "1288-571-SE26",
+     "nombre": "REPOSICIÓN CONRELOCALIZACIÓN H.DE MELIPILLA",
+     "organismo": "SERVICIO SALUD METROPOLITANO OCCIDENTE",
+     "proveedor": "CONSTRUCTORA SANJOSE, S.A. AGENCIA EN CHILE",
+     "fecha": "2026-11-04",
+     "monto": 6787987000
+    }
+   ]
+  },
+  "Municipalidades": {
+   "ordenes": 55730,
+   "monto": 322944216650,
+   "organismos": 366,
+   "porModalidad": [
+    {
+     "nombre": "Licitación",
+     "monto": 231420858452,
+     "ordenes": 16290
+    },
+    {
+     "nombre": "Compra ágil",
+     "monto": 44558914351,
+     "ordenes": 33622
+    },
+    {
+     "nombre": "Trato directo",
+     "monto": 24073977429,
+     "ordenes": 2362
+    },
+    {
+     "nombre": "Convenio marco",
+     "monto": 21129751204,
+     "ordenes": 2894
+    },
+    {
+     "nombre": "Otras",
+     "monto": 1760715215,
+     "ordenes": 562
+    }
+   ],
+   "topOrganismos": [
+    {
+     "nombre": "ILUSTRE MUNICIPALIDAD DE PICHILEMU",
+     "monto": 21008112358,
+     "ordenes": 479
+    },
+    {
+     "nombre": "I MUNICIPALIDAD DE VITACURA",
+     "monto": 13860978807,
+     "ordenes": 146
+    },
+    {
+     "nombre": "I MUNICIPALIDAD DE LA GRANJA",
+     "monto": 11279236945,
+     "ordenes": 109
+    },
+    {
+     "nombre": "MUNICIPALIDAD DE PUDAHUEL",
+     "monto": 6593171518,
+     "ordenes": 105
+    },
+    {
+     "nombre": "I MUNICIPALIDAD DE CHILLAN",
+     "monto": 6137301410,
+     "ordenes": 254
+    },
+    {
+     "nombre": "I MUNICIPALIDAD DE SANTIAGO",
+     "monto": 5240413308,
+     "ordenes": 164
+    },
+    {
+     "nombre": "I MUNICIPALIDAD DE TEMUCO",
+     "monto": 5007093376,
+     "ordenes": 701
+    },
+    {
+     "nombre": "I MUNICIPALIDAD DE LAS CONDES",
+     "monto": 4869949463,
+     "ordenes": 56
+    },
+    {
+     "nombre": "I MUNICIPALIDAD DE LOS ANGELES",
+     "monto": 4404940834,
+     "ordenes": 445
+    },
+    {
+     "nombre": "I MUNICIPALIDAD DE MAIPU",
+     "monto": 4220406481,
+     "ordenes": 75
+    }
+   ],
+   "mayoresOrdenes": [
+    {
+     "codigo": "4459-14-SE26",
+     "nombre": "CONSTRUCCIÓN CASETAS SANITARIAS ZONA URBANA- COMUNA DE PICHILEMU ZONA 1",
+     "organismo": "ILUSTRE MUNICIPALIDAD DE PICHILEMU",
+     "proveedor": "MONTAJES INDUSTRIALES MONTEC S.A.",
+     "fecha": "2026-11-27",
+     "monto": 20348977665
+    },
+    {
+     "codigo": "2667-459-SE26",
+     "nombre": "ORDEN DE COMPRA ID 2667-64-LR26",
+     "organismo": "I MUNICIPALIDAD DE VITACURA",
+     "proveedor": "CLEAR CHANNEL CHILE PUBLICIDAD LIMITADA",
+     "fecha": "2026-11-02",
+     "monto": 10935901508
+    },
+    {
+     "codigo": "2963-104-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 2963-83-LR25",
+     "organismo": "I MUNICIPALIDAD DE LA GRANJA",
+     "proveedor": "SCP",
+     "fecha": "2026-11-17",
+     "monto": 9951240835
+    },
+    {
+     "codigo": "1171317-45-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 1171317-1-FTD26",
+     "organismo": "I MUNICIPALIDAD DE CHILLAN",
+     "proveedor": "Dimension S.A.",
+     "fecha": "2026-11-13",
+     "monto": 4462886160
+    },
+    {
+     "codigo": "2597-56-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 2597-27-LR26",
+     "organismo": "I MUNICIPALIDAD DE CONCON",
+     "proveedor": "ALGUIEN TE CUIDA SPA",
+     "fecha": "2026-11-12",
+     "monto": 3655108800
+    },
+    {
+     "codigo": "2345-598-SE26",
+     "nombre": "SERVICIO INTEGRAL DE GESTIÓN DE ELEMENTOS PARA EL SISTEMA DE CONTROL DE TRÁNSITO, ID 2345-59-LR26",
+     "organismo": "I MUNICIPALIDAD DE LAS CONDES",
+     "proveedor": "AUTOMATICA Y REGULACION S A",
+     "fecha": "2026-11-10",
+     "monto": 2833914693
+    },
+    {
+     "codigo": "4290-94-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 4290-48-LR26",
+     "organismo": "I MUNICIPALIDAD DE LIMACHE",
+     "proveedor": "GINO ENRIQUE MUÑOZ PAVEZ",
+     "fecha": "2026-11-03",
+     "monto": 2735291507
+    },
+    {
+     "codigo": "2277-48-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 2277-3-LR26",
+     "organismo": "MUNICIPALIDAD DE PUDAHUEL",
+     "proveedor": "Construcciones y Servicios Siglo Verde S.A.",
+     "fecha": "2026-11-19",
+     "monto": 2735025156
+    },
+    {
+     "codigo": "2627-33-SE26",
+     "nombre": "CONSTRUCCIÓN BIBLIOTECA PÚBLICA DE PUTAENDOORDEN DE COMPRA DESDE 2627-3-LR26",
+     "organismo": "I MUNICIPALIDAD DE PUTAENDO",
+     "proveedor": "Obras Civiles Santa María Limitada",
+     "fecha": "2026-11-09",
+     "monto": 2698694233
+    },
+    {
+     "codigo": "2277-65-SE26",
+     "nombre": "Concesión Servicio Mantención Parque S. Amengual",
+     "organismo": "MUNICIPALIDAD DE PUDAHUEL",
+     "proveedor": "Pablo Alvaro",
+     "fecha": "2026-11-05",
+     "monto": 2300038045
+    }
+   ]
+  },
+  "Gobierno central y universidades": {
+   "ordenes": 30147,
+   "monto": 221576768621,
+   "organismos": 232,
+   "porModalidad": [
+    {
+     "nombre": "Licitación",
+     "monto": 147392432636,
+     "ordenes": 6014
+    },
+    {
+     "nombre": "Convenio marco",
+     "monto": 24916897135,
+     "ordenes": 6203
+    },
+    {
+     "nombre": "Compra ágil",
+     "monto": 22578364384,
+     "ordenes": 15869
+    },
+    {
+     "nombre": "Trato directo",
+     "monto": 21141032594,
+     "ordenes": 1869
+    },
+    {
+     "nombre": "Otras",
+     "monto": 5548041872,
+     "ordenes": 192
+    }
+   ],
+   "topOrganismos": [
+    {
+     "nombre": "CORP NACIONAL FORESTAL",
+     "monto": 30508984364,
+     "ordenes": 1091
+    },
+    {
+     "nombre": "UNIVERSIDAD DE LOS LAGOS",
+     "monto": 13847802820,
+     "ordenes": 424
+    },
+    {
+     "nombre": "UNIVERSIDAD DE CHILE",
+     "monto": 10537653061,
+     "ordenes": 3541
+    },
+    {
+     "nombre": "INSTITUTO NACIONAL DE DEPORTES DE CHILE",
+     "monto": 9947241567,
+     "ordenes": 538
+    },
+    {
+     "nombre": "SERVICIO NACIONAL DE TURISMO",
+     "monto": 9907849572,
+     "ordenes": 128
+    },
+    {
+     "nombre": "DIRECCION GENERAL DE AERONAUTICA CIVIL",
+     "monto": 9724075850,
+     "ordenes": 420
+    },
+    {
+     "nombre": "UNIVERSIDAD DEL BIO BIO",
+     "monto": 9185129594,
+     "ordenes": 600
+    },
+    {
+     "nombre": "DIRECCION GENERAL DE GENDARMERIA DE CHIL",
+     "monto": 8349712789,
+     "ordenes": 2438
+    },
+    {
+     "nombre": "SUBSECRETARIA DEL MINISTERIO DE EDUCACION PUBLICA",
+     "monto": 7556605173,
+     "ordenes": 1657
+    },
+    {
+     "nombre": "INSTITUTO DE PREVISION SOCIAL",
+     "monto": 5727380409,
+     "ordenes": 133
+    }
+   ],
+   "mayoresOrdenes": [
+    {
+     "codigo": "5413-1274-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 5413-15-R126",
+     "organismo": "UNIVERSIDAD DE LOS LAGOS",
+     "proveedor": "constructora casaa ltda",
+     "fecha": "2026-11-20",
+     "monto": 8769740098
+    },
+    {
+     "codigo": "2563-34-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 2563-5-FTD26",
+     "organismo": "DIRECCION GENERAL DE AERONAUTICA CIVIL",
+     "proveedor": "EMPRESA NACIONAL DE TELECOMUNICACIONES S A",
+     "fecha": "2026-11-18",
+     "monto": 4734678672
+    },
+    {
+     "codigo": "5413-1090-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 5413-66-LR26",
+     "organismo": "UNIVERSIDAD DE LOS LAGOS",
+     "proveedor": "BANCO SANTANDER CHILE",
+     "fecha": "2026-11-09",
+     "monto": 4000000000
+    },
+    {
+     "codigo": "1591-192-SE26",
+     "nombre": "Desarrollo Prog. VTE Lote 1 1591-12-LR26",
+     "organismo": "SERVICIO NACIONAL DE TURISMO",
+     "proveedor": "JOKER SERVICIOS SPA",
+     "fecha": "2026-11-04",
+     "monto": 3949178640
+    },
+    {
+     "codigo": "1591-193-SE26",
+     "nombre": "Desarrollo Prog. VTE Lote 2 1591-13-LR26",
+     "organismo": "SERVICIO NACIONAL DE TURISMO",
+     "proveedor": "JOKER SERVICIOS SPA",
+     "fecha": "2026-11-04",
+     "monto": 3949151680
+    },
+    {
+     "codigo": "2705-1915-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 2705-45-LR26",
+     "organismo": "UNIVERSIDAD DEL BIO BIO",
+     "proveedor": "ASEO SAN FRANCISCO LTDA.",
+     "fecha": "2026-11-11",
+     "monto": 3684240000
+    },
+    {
+     "codigo": "2705-1660-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 2705-36-LR26",
+     "organismo": "UNIVERSIDAD DEL BIO BIO",
+     "proveedor": "SERVICIOS DE SEGURIDAD IGVI LTDA.",
+     "fecha": "2026-11-11",
+     "monto": 3077254606
+    },
+    {
+     "codigo": "85-295-SE26",
+     "nombre": "MODIFICA BAES 2025-2026 ID 85-44-LR24 - LINEA 3",
+     "organismo": "JUNTA NACIONAL DE AUXILIO ESCOLAR Y BECA",
+     "proveedor": "SODEXO SOLUCIONES DE MOTIVACION CHILE S.A.",
+     "fecha": "2026-11-10",
+     "monto": 3035955581
+    },
+    {
+     "codigo": "592-47-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 592-2-LR26",
+     "organismo": "SUBSECRETARIA DEL MINISTERIO DE EDUCACION PUBLICA",
+     "proveedor": "UNIVERSIDAD DE LA FRONTERA",
+     "fecha": "2026-11-24",
+     "monto": 2700000000
+    },
+    {
+     "codigo": "633-600-SE26",
+     "nombre": "SIC-2422-2423 / SIRE-2025 Servicio de helicópteros mediano (HM), matrícula CC-DHH, base de operación Victoria 1.",
+     "organismo": "CORP NACIONAL FORESTAL",
+     "proveedor": "HELICOPTEROS DEL PACIFICO LIMITADA",
+     "fecha": "2026-11-23",
+     "monto": 2549145506
+    }
+   ]
+  },
+  "Obras Públicas": {
+   "ordenes": 2888,
+   "monto": 80800921956,
+   "organismos": 30,
+   "porModalidad": [
+    {
+     "nombre": "Licitación",
+     "monto": 68205547898,
+     "ordenes": 936
+    },
+    {
+     "nombre": "Trato directo",
+     "monto": 7050290833,
+     "ordenes": 183
+    },
+    {
+     "nombre": "Convenio marco",
+     "monto": 2822076717,
+     "ordenes": 620
+    },
+    {
+     "nombre": "Compra ágil",
+     "monto": 1539469485,
+     "ordenes": 1027
+    },
+    {
+     "nombre": "Otras",
+     "monto": 1183537023,
+     "ordenes": 122
+    }
+   ],
+   "topOrganismos": [
+    {
+     "nombre": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+     "monto": 25784218448,
+     "ordenes": 1209
+    },
+    {
+     "nombre": "SERVICIO DE VIVIENDA Y URBANIZACION AREA METROPOLITANA",
+     "monto": 18402565240,
+     "ordenes": 44
+    },
+    {
+     "nombre": "SERVICIO DE VIVIENDA Y URBANIZACION V REGION",
+     "monto": 8051581044,
+     "ordenes": 60
+    },
+    {
+     "nombre": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+     "monto": 5638222332,
+     "ordenes": 130
+    },
+    {
+     "nombre": "SERVICIO DE VIVIENDA Y URBANIZACION VII REGION",
+     "monto": 4392795611,
+     "ordenes": 27
+    },
+    {
+     "nombre": "SERVICIO DE VIVIENDA Y URBANIZACION II REGION",
+     "monto": 2937423650,
+     "ordenes": 18
+    },
+    {
+     "nombre": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+     "monto": 2858342692,
+     "ordenes": 167
+    },
+    {
+     "nombre": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+     "monto": 2767287727,
+     "ordenes": 236
+    },
+    {
+     "nombre": "SERVICIO DE VIVIENDA Y URBANIZACION REGIÓN DEL BIO BIO",
+     "monto": 2353467377,
+     "ordenes": 48
+    },
+    {
+     "nombre": "SUBSECRETARIA DEL MINISTERIO DE LA VIVIENDA Y URBANISMO",
+     "monto": 1963323173,
+     "ordenes": 254
+    }
+   ],
+   "mayoresOrdenes": [
+    {
+     "codigo": "1164956-34-SE26",
+     "nombre": "Conjunto Habitacional Aires de Portales desde licitación ID N°1164956-54-O124",
+     "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION AREA METROPOLITANA",
+     "proveedor": "CONSTRUCTORA FV S.A.",
+     "fecha": "2026-11-11",
+     "monto": 12625516921
+    },
+    {
+     "codigo": "653-56-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 653-37-O125",
+     "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION VII REGION",
+     "proveedor": "CONSTRUCTORA E INMOBILIARIA AMULEN SpA",
+     "fecha": "2026-11-11",
+     "monto": 4097403839
+    },
+    {
+     "codigo": "650-147-SE26",
+     "nombre": "Licitación Pública N°04/2026 “Conservación Vías Urbanas 2026-2035, Mejillones”, Código BIP N°40076107-0, según ID 650-26-O126.",
+     "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION II REGION",
+     "proveedor": "Constructora Oscana Limitada",
+     "fecha": "2026-11-05",
+     "monto": 2881753680
+    },
+    {
+     "codigo": "1164956-104-SE26",
+     "nombre": "“Construcción Canal Troncal San Francisco, Tramo 1: Avenida Santa Rosa – Autopista Acceso Sur ” DESDE 1164956-19-O124",
+     "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION AREA METROPOLITANA",
+     "proveedor": "ICAFAL INGENIERIA Y CONSTRUCCION S.A.",
+     "fecha": "2026-11-20",
+     "monto": 1781725616
+    },
+    {
+     "codigo": "1020-335-SE26",
+     "nombre": "PUENTES MECANOS PROVISORIOS AYSEN MAGALLANES ID 1020-5-LR26",
+     "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+     "proveedor": "ACROW CORPORATION OF AMERICA",
+     "fecha": "2026-11-13",
+     "monto": 1636521584
+    },
+    {
+     "codigo": "1164956-103-SE26",
+     "nombre": "“Construcción Eje Juanita -La Platina”",
+     "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION AREA METROPOLITANA",
+     "proveedor": "CONSTRUCTORA TREBOL LTDA",
+     "fecha": "2026-11-20",
+     "monto": 1285214312
+    },
+    {
+     "codigo": "1095-59-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1095-5-O126",
+     "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+     "proveedor": "Bitumix S.A.",
+     "fecha": "2026-11-05",
+     "monto": 1042968537
+    },
+    {
+     "codigo": "1095-89-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1095-12-O126",
+     "organismo": "MINISTERIO DE OBRAS PUBLICAS DIREC CION GRAL DE OO PP DCYF",
+     "proveedor": "SOCIEDAD CONSTRUCTORA COMAX LIMITADA",
+     "fecha": "2026-11-05",
+     "monto": 1025665522
+    },
+    {
+     "codigo": "5407-68-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 5407-62-O126",
+     "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION REGIÓN DEL BIO BIO",
+     "proveedor": "CONSTRUCTORA ANTARO LIMITADA",
+     "fecha": "2026-11-06",
+     "monto": 986159063
+    },
+    {
+     "codigo": "643-310-SE26",
+     "nombre": "SERVICIO SEGURIDAD POLÍGONO PARQUE BARÓN",
+     "organismo": "SERVICIO DE VIVIENDA Y URBANIZACION V REGION",
+     "proveedor": "JUAN",
+     "fecha": "2026-11-16",
+     "monto": 895380000
+    }
+   ]
+  },
+  "Fuerzas Armadas y de Orden": {
+   "ordenes": 12459,
+   "monto": 59047090324,
+   "organismos": 8,
+   "porModalidad": [
+    {
+     "nombre": "Licitación",
+     "monto": 38896929491,
+     "ordenes": 5326
+    },
+    {
+     "nombre": "Convenio marco",
+     "monto": 8040703452,
+     "ordenes": 2717
+    },
+    {
+     "nombre": "Compra ágil",
+     "monto": 6393889356,
+     "ordenes": 4110
+    },
+    {
+     "nombre": "Trato directo",
+     "monto": 5126502003,
+     "ordenes": 266
+    },
+    {
+     "nombre": "Otras",
+     "monto": 589066022,
+     "ordenes": 40
+    }
+   ],
+   "topOrganismos": [
+    {
+     "nombre": "DIRECCION DE LOGISTICA DE CARABINEROS",
+     "monto": 18512921393,
+     "ordenes": 3392
+    },
+    {
+     "nombre": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
+     "monto": 15701396014,
+     "ordenes": 3938
+    },
+    {
+     "nombre": "DIVISION LOGISTICA DEL EJERCITO",
+     "monto": 9492159321,
+     "ordenes": 2972
+    },
+    {
+     "nombre": "POLICIA DE INVESTIGACIONES DE CHILE",
+     "monto": 7896826180,
+     "ordenes": 458
+    },
+    {
+     "nombre": "FONDO HOSPITAL DE LA DIRECCION DE PREVISION DE CARABINEROS DE CHILE",
+     "monto": 4222861020,
+     "ordenes": 876
+    },
+    {
+     "nombre": "FUERZA AEREA DE CHILE COMANDO LOGISTICO",
+     "monto": 2682726532,
+     "ordenes": 742
+    },
+    {
+     "nombre": "ESTADO MAYOR CONJUNTO",
+     "monto": 318938596,
+     "ordenes": 59
+    },
+    {
+     "nombre": "DIRECCION GENERAL DE MOVILIZACIONN NACIONAL",
+     "monto": 219261266,
+     "ordenes": 22
+    }
+   ],
+   "mayoresOrdenes": [
+    {
+     "codigo": "5240-262-SE26",
+     "nombre": "SERVICIO DE ARRIENDO DE VEHÍCULOS MOTORIZADOS LIVIANOS Y MEDIANOS POR UN PERIODO DE 18 MESES PARA CARABINEROS DE CHILE",
+     "organismo": "DIRECCION DE LOGISTICA DE CARABINEROS",
+     "proveedor": "Ossa Rent a Car",
+     "fecha": "2026-11-03",
+     "monto": 2821941540
+    },
+    {
+     "codigo": "5240-233-SE26",
+     "nombre": "ADQUISICIÓN DE VEHÍCULOS POLICIALES FURGONES TIPO Z PARA CARABINEROS DE CHILE DESDE LIC. ID 5240-65-LR26",
+     "organismo": "DIRECCION DE LOGISTICA DE CARABINEROS",
+     "proveedor": "COMERCIAL RAPTOR SPA",
+     "fecha": "2026-11-10",
+     "monto": 1756356700
+    },
+    {
+     "codigo": "1548962-2-SE26",
+     "nombre": "EJECUCIÓN DE OBRAS HABILITACIÓN CECAPRO 2027",
+     "organismo": "POLICIA DE INVESTIGACIONES DE CHILE",
+     "proveedor": "CONSTRUCTORA PROFAST SPA",
+     "fecha": "2026-11-17",
+     "monto": 1290192548
+    },
+    {
+     "codigo": "2981-1077-SE26",
+     "nombre": "JENACIF - ADQ. MICROSCOPIO ELECTRÓNICO DE BARRIDO",
+     "organismo": "POLICIA DE INVESTIGACIONES DE CHILE",
+     "proveedor": "MICROXCHILE SpA",
+     "fecha": "2026-11-02",
+     "monto": 700910000
+    },
+    {
+     "codigo": "2981-1475-SE26",
+     "nombre": "DAL-ADENDUM ADQUISICION DE STATION WAGON 4X2",
+     "organismo": "POLICIA DE INVESTIGACIONES DE CHILE",
+     "proveedor": "SALINAS Y FABRES SOCIEDAD ANONIMA",
+     "fecha": "2026-11-17",
+     "monto": 646062689
+    },
+    {
+     "codigo": "2981-1217-SE26",
+     "nombre": "RENOVACION PLATAFORMA DARKTRACE DESDE 2981-206-LR26",
+     "organismo": "POLICIA DE INVESTIGACIONES DE CHILE",
+     "proveedor": "Widefense",
+     "fecha": "2026-11-03",
+     "monto": 557433808
+    },
+    {
+     "codigo": "3222-112-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 3222-1-FTD26",
+     "organismo": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
+     "proveedor": "UC CHRISTUS SERVICIOS CLINICOS SPA",
+     "fecha": "2026-11-23",
+     "monto": 523132500
+    },
+    {
+     "codigo": "948354-1531-SE26",
+     "nombre": "948354-107-LR26",
+     "organismo": "FONDO HOSPITAL DE LA DIRECCION DE PREVISION DE CARABINEROS DE CHILE",
+     "proveedor": "INVERSIONES VIRTUAL GROUP SPA",
+     "fecha": "2026-11-17",
+     "monto": 501541018
+    },
+    {
+     "codigo": "2981-1306-SE26",
+     "nombre": "SUBDICOR-ADQ 11 DRONES TIPO MATRICE 400",
+     "organismo": "POLICIA DE INVESTIGACIONES DE CHILE",
+     "proveedor": "SmartDevice",
+     "fecha": "2026-11-16",
+     "monto": 396964215
+    },
+    {
+     "codigo": "3084-152-SE26",
+     "nombre": "CONTRATACIÓN SERVICIO DE SUSCRIPCIÓN DE LICENCIAS DESDE 3084-30-LR26",
+     "organismo": "DIRECCION DE ABASTECIMIENTO DE LA ARMADA",
+     "proveedor": "TIC SERVICES SPA",
+     "fecha": "2026-11-10",
+     "monto": 384510845
+    }
+   ]
+  },
+  "Sin sector informado": {
+   "ordenes": 6525,
+   "monto": 32339235420,
+   "organismos": 212,
+   "porModalidad": [
+    {
+     "nombre": "Licitación",
+     "monto": 21095224897,
+     "ordenes": 1883
+    },
+    {
+     "nombre": "Compra ágil",
+     "monto": 5485157983,
+     "ordenes": 3508
+    },
+    {
+     "nombre": "Convenio marco",
+     "monto": 2996146003,
+     "ordenes": 672
+    },
+    {
+     "nombre": "Trato directo",
+     "monto": 2397195108,
+     "ordenes": 423
+    },
+    {
+     "nombre": "Otras",
+     "monto": 365511430,
+     "ordenes": 39
+    }
+   ],
+   "topOrganismos": [
+    {
+     "nombre": "SERVICIO NACIONAL DE REINSERCION SOCIAL JUVENIL",
+     "monto": 4536824647,
+     "ordenes": 427
+    },
+    {
+     "nombre": "Servicio Local de Educación Pública Licancabur",
+     "monto": 1459429243,
+     "ordenes": 196
+    },
+    {
+     "nombre": "HOSPITAL DE ALTO HOSPICIO",
+     "monto": 1355708217,
+     "ordenes": 244
+    },
+    {
+     "nombre": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA DEL ELQUI",
+     "monto": 1030526091,
+     "ordenes": 69
+    },
+    {
+     "nombre": "ASOCIACION DE MUNICIPALIDADES PARA LA SEGURIDAD CIUDADANA EN LA ZONA ORIENTE",
+     "monto": 943621982,
+     "ordenes": 113
+    },
+    {
+     "nombre": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA ACONCAGUA",
+     "monto": 920161799,
+     "ordenes": 93
+    },
+    {
+     "nombre": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA TAMARUGAL",
+     "monto": 913860279,
+     "ordenes": 47
+    },
+    {
+     "nombre": "SERVICIO DE BIODIVERSIDAD Y ÁREAS PROTEGIDAS",
+     "monto": 881668305,
+     "ordenes": 146
+    },
+    {
+     "nombre": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA SANTIAGO CENTRO",
+     "monto": 850204944,
+     "ordenes": 71
+    },
+    {
+     "nombre": "CORPORACION DE DESARROLLO TERRITORIAL Y TURISMO DE LA REGION METROPOLITANA",
+     "monto": 833163278,
+     "ordenes": 50
+    }
+   ],
+   "mayoresOrdenes": [
+    {
+     "codigo": "1551237-1-SE26",
+     "nombre": "Proyecto de Conservación GORE IP-IRC limache",
+     "organismo": "SERVICIO NACIONAL DE REINSERCION SOCIAL JUVENIL",
+     "proveedor": "Constructora CAICONA SPA",
+     "fecha": "2026-11-25",
+     "monto": 1571075084
+    },
+    {
+     "codigo": "1422039-316-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1422039-28-LR26",
+     "organismo": "CORPORACION DE DESARROLLO TERRITORIAL Y TURISMO DE LA REGION METROPOLITANA",
+     "proveedor": "Eventos y Producciones Evolucion S.A.",
+     "fecha": "2026-11-17",
+     "monto": 450000000
+    },
+    {
+     "codigo": "1485217-177-SE26",
+     "nombre": "CONNSERVACIÓN ESCUELA PANAMA",
+     "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA SANTIAGO CENTRO",
+     "proveedor": "RECOS SPA",
+     "fecha": "2026-11-23",
+     "monto": 346498000
+    },
+    {
+     "codigo": "1499887-916-SE26",
+     "nombre": "Tiltil - Provisión de agua potable a través de camión aljibe desde 1499887-23-LR26",
+     "organismo": "SERVICIO NACIONAL DE REINSERCION SOCIAL JUVENIL",
+     "proveedor": "Sociedad Constructora y Transportes M&M Ltda.",
+     "fecha": "2026-11-18",
+     "monto": 323680000
+    },
+    {
+     "codigo": "1461054-420-SE26",
+     "nombre": "INTERNET DEDICADO LINEA 1 ORDEN DE COMPRA DESDE 1461054-38-LP26",
+     "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA DEL ELQUI",
+     "proveedor": "NORTIC SPA",
+     "fecha": "2026-11-17",
+     "monto": 297024000
+    },
+    {
+     "codigo": "1233623-47-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1233623-51-LR25",
+     "organismo": "Servicio Local de Educación Pública Licancabur",
+     "proveedor": "Lirmi Chile",
+     "fecha": "2026-11-17",
+     "monto": 292000000
+    },
+    {
+     "codigo": "1233619-1330-SE26",
+     "nombre": "PROYECTO DE HABILITACIÓN EDIFICIO INSTITUCIONAL SLEP MAULE COSTA COMUNA DE CAUQUENES",
+     "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA MAULE COSTA",
+     "proveedor": "ROBERTO ANDRÉS RODRÍGUEZ VÁSQUEZ",
+     "fecha": "2026-11-19",
+     "monto": 279973089
+    },
+    {
+     "codigo": "1501513-164-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1501513-12-LP26",
+     "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA TAMARUGAL",
+     "proveedor": "TAGUA SPA",
+     "fecha": "2026-11-16",
+     "monto": 260000000
+    },
+    {
+     "codigo": "1483330-16-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1483330-1-LP26",
+     "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA CHACABUCO",
+     "proveedor": "Inversiones,Asesorias y Capacitacion Castellano Lt",
+     "fecha": "2026-11-25",
+     "monto": 256936398
+    },
+    {
+     "codigo": "1480972-1027-SE26",
+     "nombre": "CJS- SERVICIO DE TELEVIGILANCIA.",
+     "organismo": "SERVICIO LOCAL DE EDUCACIÓN PÚBLICA DE MARGA MARGA",
+     "proveedor": "ALGUIEN TE CUIDA SPA",
+     "fecha": "2026-11-18",
+     "monto": 238913211
+    }
+   ]
+  },
+  "Otros": {
+   "ordenes": 3912,
+   "monto": 25285867600,
+   "organismos": 85,
+   "porModalidad": [
+    {
+     "nombre": "Licitación",
+     "monto": 18601264168,
+     "ordenes": 1098
+    },
+    {
+     "nombre": "Compra ágil",
+     "monto": 3333300117,
+     "ordenes": 2050
+    },
+    {
+     "nombre": "Convenio marco",
+     "monto": 1879577794,
+     "ordenes": 534
+    },
+    {
+     "nombre": "Trato directo",
+     "monto": 1430290068,
+     "ordenes": 208
+    },
+    {
+     "nombre": "Otras",
+     "monto": 41435452,
+     "ordenes": 22
+    }
+   ],
+   "topOrganismos": [
+    {
+     "nombre": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
+     "monto": 8506471345,
+     "ordenes": 286
+    },
+    {
+     "nombre": "SERVICIO NACIONAL DE PROTECCIÓN ESPECIALIZADA A LA NIÑEZ Y ADOLESCENCI",
+     "monto": 3597945781,
+     "ordenes": 422
+    },
+    {
+     "nombre": "CORP MUNIC EDUC SALUD Y ATENCION",
+     "monto": 1436895646,
+     "ordenes": 129
+    },
+    {
+     "nombre": "SERVICIO LOCAL DE EDUCACION PÚBLICA DE ATACAMA",
+     "monto": 1232798278,
+     "ordenes": 63
+    },
+    {
+     "nombre": "CORP MUNICIPAL DE DESARROLLO SOCIAL DE PUDAHUEL",
+     "monto": 1029740659,
+     "ordenes": 215
+    },
+    {
+     "nombre": "HOSPITAL COMPLEJO ASISTENCIAL PADRE LAS CASAS",
+     "monto": 896614072,
+     "ordenes": 261
+    },
+    {
+     "nombre": "CORP MUNICIPAL DE VALPARAISO PARA EL DESARROLLO SOCIAL",
+     "monto": 761080231,
+     "ordenes": 167
+    },
+    {
+     "nombre": "Corporación Municipal de Lo Prado",
+     "monto": 704254663,
+     "ordenes": 109
+    },
+    {
+     "nombre": "SERVICIO NACIONAL DE MIGRACIONES",
+     "monto": 630961581,
+     "ordenes": 60
+    },
+    {
+     "nombre": "Corporación Municipal de Deporte de Vitacura",
+     "monto": 620952972,
+     "ordenes": 21
+    }
+   ],
+   "mayoresOrdenes": [
+    {
+     "codigo": "707415-107-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 707415-4-LR26 JI JESÚS DE PRAGA",
+     "organismo": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
+     "proveedor": "CLAUDIO ANDRES",
+     "fecha": "2026-11-25",
+     "monto": 2346932169
+    },
+    {
+     "codigo": "707415-105-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 707415-26-LR25 REPOSICIÓN JI GRANITO DE ARENA",
+     "organismo": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
+     "proveedor": "JANSSON MAQUINARIAS LIMITADA",
+     "fecha": "2026-11-25",
+     "monto": 1959559766
+    },
+    {
+     "codigo": "1177296-249-SE26",
+     "nombre": "ARRIENDO DATACENTER Y EQUIPAMIENTO PARA LA NUBE - LP 1177296-5-LR26 / JAC",
+     "organismo": "SERVICIO NACIONAL DE PROTECCIÓN ESPECIALIZADA A LA NIÑEZ Y ADOLESCENCI",
+     "proveedor": "Global Catalog Ltda.",
+     "fecha": "2026-11-23",
+     "monto": 674200792
+    },
+    {
+     "codigo": "1177296-306-SE26",
+     "nombre": "Arriendo enlaces de internet 1177296-9-LR26/ dat",
+     "organismo": "SERVICIO NACIONAL DE PROTECCIÓN ESPECIALIZADA A LA NIÑEZ Y ADOLESCENCI",
+     "proveedor": "GTD INTESIS S.A",
+     "fecha": "2026-11-02",
+     "monto": 606900000
+    },
+    {
+     "codigo": "1221019-93-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1221019-12-LR26",
+     "organismo": "Corporación Municipal de Deporte de Vitacura",
+     "proveedor": "ROSETTA SPA",
+     "fecha": "2026-11-24",
+     "monto": 530716939
+    },
+    {
+     "codigo": "1211839-957-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1211839-54-LR26",
+     "organismo": "CORP MUNIC EDUC SALUD Y ATENCION",
+     "proveedor": "TRANSPORTES KARIN VANESSA LEPE MORALES E.I.R.L.",
+     "fecha": "2026-11-27",
+     "monto": 493488000
+    },
+    {
+     "codigo": "1163097-22-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1163097-8-LP26",
+     "organismo": "SERVICIO LOCAL DE EDUCACION PÚBLICA DE ATACAMA",
+     "proveedor": "OPTIMA SOLUTION SPA",
+     "fecha": "2026-11-11",
+     "monto": 328747848
+    },
+    {
+     "codigo": "1163097-21-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1163097-7-LP26",
+     "organismo": "SERVICIO LOCAL DE EDUCACION PÚBLICA DE ATACAMA",
+     "proveedor": "SOCIEDAD DE SERVICIOS SANITARIOS A FLORES S.A. LIM",
+     "fecha": "2026-11-10",
+     "monto": 322713641
+    },
+    {
+     "codigo": "1171166-124-SE26",
+     "nombre": "P02 SLEP/ CMG /ORDEN DE COMPRA DESDE 1171166-3-LR26",
+     "organismo": "SERVICIO LOCAL DE EDUCACION PÚBLICA DE ATACAMA",
+     "proveedor": "TRANSPORTES GLOBAL PRO SPA",
+     "fecha": "2026-11-06",
+     "monto": 293636541
+    },
+    {
+     "codigo": "707429-128-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 707429-26-LR26",
+     "organismo": "FUNDACION EDUCACIONAL PARA EL DESAROLLO INTEGRAL DE LA NIÑEZ",
+     "proveedor": "EMPRESA CONSTRUCTORA SOSIC LIMITADA",
+     "fecha": "2026-11-24",
+     "monto": 271331843
+    }
+   ]
+  },
+  "Judicial": {
+   "ordenes": 1586,
+   "monto": 9807909379,
+   "organismos": 8,
+   "porModalidad": [
+    {
+     "nombre": "Licitación",
+     "monto": 7752818720,
+     "ordenes": 357
+    },
+    {
+     "nombre": "Compra ágil",
+     "monto": 1185668658,
+     "ordenes": 955
+    },
+    {
+     "nombre": "Trato directo",
+     "monto": 451055058,
+     "ordenes": 56
+    },
+    {
+     "nombre": "Convenio marco",
+     "monto": 418156942,
+     "ordenes": 217
+    },
+    {
+     "nombre": "Otras",
+     "monto": 210000,
+     "ordenes": 1
+    }
+   ],
+   "topOrganismos": [
+    {
+     "nombre": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+     "monto": 6889201143,
+     "ordenes": 1161
+    },
+    {
+     "nombre": "MINISTERIO PUBLICO",
+     "monto": 2744214264,
+     "ordenes": 367
+    },
+    {
+     "nombre": "TRIBUNAL DE DEFENSA DE LA LIBRE COMPETENCIA",
+     "monto": 59931029,
+     "ordenes": 5
+    },
+    {
+     "nombre": "ILUSTRE TERCER TRIBUNAL AMBIENTAL",
+     "monto": 39200481,
+     "ordenes": 18
+    },
+    {
+     "nombre": "TRIBUNAL CONSTITUCIONAL",
+     "monto": 34205546,
+     "ordenes": 13
+    },
+    {
+     "nombre": "CORP DE ASISTENCIA JUDICIAL DE LAS REG T",
+     "monto": 17359914,
+     "ordenes": 4
+    },
+    {
+     "nombre": "SEGUNDO TRIBUNAL AMBIENTAL",
+     "monto": 13683671,
+     "ordenes": 4
+    },
+    {
+     "nombre": "Primer Tribunal Ambiental con asiento en Antofagasta",
+     "monto": 10113331,
+     "ordenes": 14
+    }
+   ],
+   "mayoresOrdenes": [
+    {
+     "codigo": "1697-314-SE26",
+     "nombre": "SERVICIO DE GUARDIAS DE SEGURIDAD EN UNIDADES JUDI",
+     "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+     "proveedor": "DESARROLLOS Y PROYECTOS DE INGENIERIA INGETECH S A",
+     "fecha": "2026-11-13",
+     "monto": 3941150036
+    },
+    {
+     "codigo": "697036-97-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 697036-3-LR26",
+     "organismo": "MINISTERIO PUBLICO",
+     "proveedor": "DESARROLLOS Y PROYECTOS DE INGENIERIA INGETECH S A",
+     "fecha": "2026-11-13",
+     "monto": 1209852720
+    },
+    {
+     "codigo": "2184-267-SE26",
+     "nombre": "Servicio de Habilitación y remodelación Hotel los Troncos, para edificio de la Reforma Procesal Penal de Melipilla",
+     "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+     "proveedor": "ENRIQUE OCTAVIO PINO GUTIÉRREZ",
+     "fecha": "2026-11-16",
+     "monto": 496746177
+    },
+    {
+     "codigo": "5148-243-TD26",
+     "nombre": "Orden de Compra generada por Trato Directo ID 5148-8-FTD25",
+     "organismo": "MINISTERIO PUBLICO",
+     "proveedor": "MSLI Latam Inc.",
+     "fecha": "2026-11-02",
+     "monto": 246835769
+    },
+    {
+     "codigo": "1699-128-SE26",
+     "nombre": "Proyecto de Conservación RPP Rancagua",
+     "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+     "proveedor": "CONSTRUCTORA BELTRAN LIMITADA",
+     "fecha": "2026-11-14",
+     "monto": 171549167
+    },
+    {
+     "codigo": "1699-130-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1699-5-LP26",
+     "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+     "proveedor": "CLIMANDEF LTDA",
+     "fecha": "2026-11-09",
+     "monto": 152874540
+    },
+    {
+     "codigo": "1697-242-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 1697-37-LP26",
+     "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+     "proveedor": "LUIS JAIME",
+     "fecha": "2026-11-16",
+     "monto": 152593700
+    },
+    {
+     "codigo": "696961-85-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 696961-5-LP26",
+     "organismo": "MINISTERIO PUBLICO",
+     "proveedor": "FERRETERIA Y SERVICIOS SANTA MÓNICA SPA",
+     "fecha": "2026-11-17",
+     "monto": 77926079
+    },
+    {
+     "codigo": "2182-240-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 2182-8-LP26",
+     "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+     "proveedor": "LUIS PATRICIO VALDÉS GUTIÉRREZ",
+     "fecha": "2026-11-18",
+     "monto": 74636651
+    },
+    {
+     "codigo": "2176-530-SE26",
+     "nombre": "ORDEN DE COMPRA DESDE 2176-58-LE26",
+     "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+     "proveedor": "SERVICIOS E INGENIERIA VRF CLIMATIZACION SPA",
+     "fecha": "2026-11-02",
+     "monto": 73886059
+    }
+   ]
+  }
+ },
+ "excluidas": [
+  {
+   "codigo": "4058-318-SE26",
+   "organismo": "I MUNICIPALIDAD DE LONQUIMAY",
+   "motivo": "El monto figura en UF, pero su tamaño calza con pesos.",
+   "montoInformado": 568565.00085,
+   "moneda": "CLF"
+  },
+  {
+   "codigo": "766406-4-SE26",
+   "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+   "motivo": "El monto figura en UF, pero su tamaño calza con pesos.",
+   "montoInformado": 116999.61,
+   "moneda": "CLF"
+  },
+  {
+   "codigo": "766406-5-SE26",
+   "organismo": "CORP ADMINISTRATIVA DEL PODER JUDICIAL",
+   "motivo": "El monto figura en UF, pero su tamaño calza con pesos.",
+   "montoInformado": 94044.51,
+   "moneda": "CLF"
+  }
+ ],
+ "cancelacionSolicitada": 297
+}
