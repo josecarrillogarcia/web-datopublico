@@ -4,7 +4,11 @@
  * en cada fila de una misma orden, así que cada orden se cuenta una sola vez.
  */
 
-import { EXCLUIDAS_POR_REVISION } from './revision.js';
+import {
+  EDUCACION, MAXIMO, TODOS, calcularResumen,
+  type BaseMes, type Fila, type OrdenDestacada, type OrdenEnRevision, type ResumenMes,
+} from '@datopublico/compras';
+import { EXCLUIDAS_POR_REVISION, necesitaRevision } from './revision.js';
 
 export interface Orden {
   codigo: string;
@@ -19,39 +23,6 @@ export interface Orden {
   organismo: string;
   proveedor: string;
   modalidad: string;
-}
-
-export interface Ranking { nombre: string; monto: number; ordenes: number }
-
-export interface OrdenDestacada {
-  codigo: string;
-  nombre: string;
-  organismo: string;
-  proveedor: string;
-  fecha: string;
-  monto: number;
-}
-
-export interface Grupo {
-  ordenes: number;
-  monto: number;
-  organismos: number;
-  porModalidad: Ranking[];
-  topOrganismos: Ranking[];
-  mayoresOrdenes: OrdenDestacada[];
-}
-
-export interface ResumenMes {
-  mes: string;
-  desde: string;
-  hasta: string;
-  parcial: boolean;
-  fuente: string;
-  archivoActualizado: string;
-  porSector: Ranking[];
-  grupos: Record<string, Grupo>;
-  excluidas: { codigo: string; organismo: string; motivo: string; montoInformado: number; moneda: string }[];
-  cancelacionSolicitada: number;
 }
 
 const COLUMNAS = [
@@ -146,38 +117,6 @@ export class LectorOrdenes {
   }
 }
 
-function ranking(ordenes: Orden[], clave: (o: Orden) => string, nombre: (o: Orden) => string): Ranking[] {
-  const suma = new Map<string, Ranking>();
-  for (const orden of ordenes) {
-    const k = clave(orden);
-    const actual = suma.get(k) ?? { nombre: nombre(orden), monto: 0, ordenes: 0 };
-    actual.monto += orden.montoClp;
-    actual.ordenes += 1;
-    suma.set(k, actual);
-  }
-  return [...suma.values()]
-    .map((r) => ({ ...r, monto: Math.round(r.monto) }))
-    .sort((a, b) => b.monto - a.monto);
-}
-
-function resumirGrupo(ordenes: Orden[]): Grupo {
-  return {
-    ordenes: ordenes.length,
-    monto: Math.round(ordenes.reduce((suma, o) => suma + o.montoClp, 0)),
-    organismos: new Set(ordenes.map((o) => o.organismoId)).size,
-    porModalidad: ranking(ordenes, (o) => o.modalidad, (o) => o.modalidad),
-    topOrganismos: ranking(ordenes, (o) => o.organismoId, (o) => o.organismo).slice(0, 10),
-    mayoresOrdenes: [...ordenes].sort((a, b) => b.montoClp - a.montoClp).slice(0, 10).map((o) => ({
-      codigo: o.codigo,
-      nombre: o.nombre,
-      organismo: o.organismo,
-      proveedor: o.proveedor,
-      fecha: o.fechaEnvio,
-      monto: Math.round(o.montoClp),
-    })),
-  };
-}
-
 /** Último día con actividad normal: el archivo suele traer unas pocas órdenes del día en curso. */
 function ultimoDiaCompleto(ordenes: Orden[]): string {
   const porDia = new Map<string, number>();
@@ -186,47 +125,87 @@ function ultimoDiaCompleto(ordenes: Orden[]): string {
   return dias.filter((d) => porDia.get(d)! >= 10).at(-1) ?? dias.at(-1)!;
 }
 
-export function resumirMes(
+const destacar = (o: Orden): OrdenDestacada => ({
+  codigo: o.codigo, nombre: o.nombre, organismo: o.organismo, proveedor: o.proveedor, fecha: o.fechaEnvio, monto: o.montoClp,
+});
+
+/** Separa las órdenes que requieren revisión y suma el resto. */
+export function prepararMes(
   mes: string,
   todas: Orden[],
   origen: { fuente: string; archivoActualizado: string }
-): ResumenMes {
+): { base: BaseMes; revision: OrdenEnRevision[] } {
   const delMes = todas.filter((o) => !esCongreso(o.organismo));
   if (delMes.length === 0) throw new Error(`El archivo de ${mes} no trae órdenes.`);
   const fueraDeMes = delMes.find((o) => !o.fechaEnvio.startsWith(mes));
   if (fueraDeMes) throw new Error(`La orden ${fueraDeMes.codigo} es del ${fueraDeMes.fechaEnvio}, no de ${mes}.`);
 
-  const excluidas = delMes.filter((o) => EXCLUIDAS_POR_REVISION[o.codigo]);
-  const ordenes = delMes.filter(
-    (o) => !EXCLUIDAS_POR_REVISION[o.codigo] && o.estado !== 'Cancelacion solicitada'
-  );
-
+  const vigentes = delMes.filter((o) => o.estado !== 'Cancelacion solicitada');
   const [anio, numeroMes] = mes.split('-').map(Number);
   const finDeMes = `${mes}-${new Date(Date.UTC(anio, numeroMes, 0)).getUTCDate()}`;
   const parcial = origen.archivoActualizado.slice(0, 10) <= finDeMes;
 
-  const porSector = ranking(ordenes, (o) => o.sector, (o) => o.sector);
-  const grupos: Record<string, Grupo> = {
-    todos: resumirGrupo(ordenes),
-    'Educación': resumirGrupo(ordenes.filter((o) => esEducacion(o.organismo))),
-  };
-  for (const { nombre } of porSector) grupos[nombre] = resumirGrupo(ordenes.filter((o) => o.sector === nombre));
+  const revision: OrdenEnRevision[] = [];
+  const directas: Orden[] = [];
+  for (const o of vigentes) {
+    if (!necesitaRevision(o)) {
+      directas.push(o);
+      continue;
+    }
+    const motivo = EXCLUIDAS_POR_REVISION[o.codigo] ?? null;
+    revision.push({
+      ...destacar(o),
+      organismoId: o.organismoId,
+      sector: o.sector,
+      educacion: esEducacion(o.organismo),
+      modalidad: o.modalidad,
+      moneda: o.moneda,
+      montoOriginal: o.montoOriginal,
+      decision: motivo ? 'excluir' : 'pendiente',
+      motivo,
+    });
+  }
+
+  const organismos: Record<string, string> = {};
+  const filas = new Map<string, Fila>();
+  const mayores: Record<string, OrdenDestacada[]> = {};
+  for (const o of [...directas].sort((a, b) => b.montoClp - a.montoClp)) {
+    organismos[o.organismoId] ??= o.organismo;
+    const educacion = esEducacion(o.organismo);
+    const clave = [o.organismoId, o.sector, o.modalidad, educacion].join('|');
+    const fila = filas.get(clave) ?? {
+      organismoId: o.organismoId, sector: o.sector, educacion, modalidad: o.modalidad, monto: 0, ordenes: 0,
+    };
+    fila.monto += o.montoClp;
+    fila.ordenes += 1;
+    filas.set(clave, fila);
+    for (const grupo of [TODOS, o.sector, ...(educacion ? [EDUCACION] : [])]) {
+      const lista = (mayores[grupo] ??= []);
+      if (lista.length < MAXIMO) lista.push(destacar(o));
+    }
+  }
 
   return {
-    mes,
-    desde: `${mes}-01`,
-    hasta: parcial ? ultimoDiaCompleto(ordenes) : finDeMes,
-    parcial,
-    ...origen,
-    porSector,
-    grupos,
-    excluidas: excluidas.map((o) => ({
-      codigo: o.codigo,
-      organismo: o.organismo,
-      motivo: EXCLUIDAS_POR_REVISION[o.codigo],
-      montoInformado: o.montoOriginal,
-      moneda: o.moneda,
-    })),
-    cancelacionSolicitada: delMes.filter((o) => o.estado === 'Cancelacion solicitada').length,
+    base: {
+      mes,
+      desde: `${mes}-01`,
+      hasta: parcial ? ultimoDiaCompleto(vigentes) : finDeMes,
+      parcial,
+      ...origen,
+      cancelacionSolicitada: delMes.length - vigentes.length,
+      organismos,
+      filas: [...filas.values()],
+      mayores,
+    },
+    revision: revision.sort((a, b) => b.monto - a.monto),
   };
+}
+
+export function resumirMes(
+  mes: string,
+  todas: Orden[],
+  origen: { fuente: string; archivoActualizado: string }
+): ResumenMes {
+  const { base, revision } = prepararMes(mes, todas, origen);
+  return calcularResumen(base, revision);
 }
