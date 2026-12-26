@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { CorreoContacto } from "@/components/layout/CorreoContacto"
-import { CORREO_ACTIVO } from "@/lib/features"
+import { FORMULARIO_CONTACTO_ACTIVO } from "@/lib/features"
 import { useFormState, useFormStatus } from "react-dom"
 import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -55,9 +55,7 @@ export default function ContactoPage() {
                     <div>
                         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Contáctanos</h1>
                         <p className="text-xl text-muted-foreground leading-relaxed">
-                            {CORREO_ACTIVO
-                                ? "¿Encontraste un error, tienes una idea o quieres trabajar con nosotros? Escríbenos."
-                                : "Aquí podrás escribirnos si encuentras un error, tienes una idea o quieres trabajar con nosotros."}
+                            ¿Encontraste un error, tienes una idea o quieres trabajar con nosotros? Escríbenos.
                         </p>
                     </div>
 
@@ -95,13 +93,13 @@ export default function ContactoPage() {
                             Si quieres denunciar
                         </h2>
                         <p className="text-muted-foreground">
-                            Todavía no tenemos un canal anónimo ni cifrado. Si tu información es delicada, no la envíes por correo, por formulario ni por redes sociales. Las denuncias formales se hacen en la{" "}
+                            Todavía no tenemos un canal anónimo ni cifrado. Si tu información es delicada, no la envíes por correo ni por redes sociales. Las denuncias formales se hacen en la{" "}
                             <a href="https://www.contraloria.cl" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:no-underline">Contraloría General de la República</a>.
                         </p>
                     </div>
                 </div>
 
-                {CORREO_ACTIVO ? (
+                {FORMULARIO_CONTACTO_ACTIVO ? (
                 <Card className="border-border/50">
                     <CardHeader className="space-y-1 p-8 pb-4">
                         <CardTitle className="text-2xl">Envíanos un mensaje</CardTitle>
@@ -149,9 +147,10 @@ export default function ContactoPage() {
                 </Card>
                 ) : (
                     <div className="border rounded-xl bg-card p-8" role="status">
-                        <h2 className="text-2xl mb-3">Estamos habilitando nuestro correo</h2>
+                        <h2 className="text-2xl mb-3">Escríbenos por correo</h2>
                         <p className="text-muted-foreground leading-relaxed">
-                            Por ahora no podemos recibir mensajes desde esta página. Cuando el correo funcione, volverá el formulario.
+                            Por ahora no tenemos formulario. Escríbenos a <CorreoContacto /> y te responderemos ahí. Usamos tus datos solo para eso. Más en{" "}
+                            <Link href="/privacidad" className="text-primary underline underline-offset-4 hover:no-underline">Privacidad</Link>.
                         </p>
                     </div>
                 )}

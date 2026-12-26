@@ -19,14 +19,14 @@ export default function PrivacidadPage() {
                 <h2 className="text-2xl">Qué datos pedimos y para qué</h2>
                 <ul className="list-disc pl-5 space-y-2">
                     <li><strong>Boletín y lista de espera:</strong> tu correo y el tipo de suscripción que elegiste, para enviarte lo que pediste.</li>
-                    <li><strong>Formulario de contacto:</strong> tu nombre, tu correo, el asunto y el mensaje, para responderte.</li>
+                    <li><strong>Mensajes de contacto:</strong> tu nombre, tu correo y lo que nos escribas, para responderte.</li>
                     <li><strong>Cuentas del equipo y de miembros:</strong> los datos básicos de tu cuenta de Google, para darte acceso.</li>
                 </ul>
                 <p>Los usamos porque tú nos los entregas para ese fin. No los vendemos ni los usamos para publicidad.</p>
             </section>
             <section className="space-y-3">
                 <h2 className="text-2xl">Con qué servicios trabajamos</h2>
-                <p>Usamos MailerLite para el boletín, Supabase para la base de datos y las cuentas, y Vercel para alojar el sitio. Procesan datos por encargo nuestro y pueden guardarlos fuera de Chile. Vercel también puede registrar datos técnicos de cada visita, como la dirección IP.</p>
+                <p>Usamos Gmail para el correo de contacto, MailerLite para el boletín, Supabase para la base de datos y las cuentas, y Vercel para alojar el sitio. Procesan datos por encargo nuestro y pueden guardarlos fuera de Chile. Vercel también puede registrar datos técnicos de cada visita, como la dirección IP.</p>
             </section>
             <section className="space-y-3">
                 <h2 className="text-2xl">Cookies</h2>

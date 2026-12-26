@@ -26,7 +26,7 @@ export async function submitContactMessage(prevState: any, formData: FormData) {
 
     if (error) {
         console.error("Error submitting contact form:", error)
-        return { error: "No pudimos enviar tu mensaje. Escríbenos a contacto@datopublico.cl." }
+        return { error: "No pudimos enviar tu mensaje. Escríbenos a datopublico.cl@gmail.com." }
     }
 
     // revalidatePath('/admin/mensajes') 

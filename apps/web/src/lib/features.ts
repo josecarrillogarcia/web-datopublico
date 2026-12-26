@@ -8,8 +8,8 @@
 export const LEGISLATIVO_ACTIVO: boolean = false
 
 /**
- * contacto@datopublico.cl. Pasar a true cuando la casilla reciba mensajes:
- * mientras tanto, el sitio avisa que está en habilitación y no muestra el
- * formulario de contacto.
+ * Formulario de /contacto. Guarda los mensajes en la misma base que Compras
+ * Públicas, que hoy no responde. Pasar a true cuando se recupere; mientras
+ * tanto, la página invita a escribir por correo.
  */
-export const CORREO_ACTIVO: boolean = false
+export const FORMULARIO_CONTACTO_ACTIVO: boolean = false
