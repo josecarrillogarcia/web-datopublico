@@ -1,108 +1,85 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card"
-import { Database, FileCode, Server, Shield } from "lucide-react"
+import type { Metadata } from "next"
+import { CorreoContacto } from "@/components/layout/CorreoContacto"
+import Link from "next/link"
+
+export const metadata: Metadata = {
+    title: "Metodología y conflictos de interés",
+    description: "De dónde salen los datos de DatoPúblico, qué hacemos con ellos y cómo manejamos los conflictos de interés.",
+}
+
+const enlace = "text-primary underline underline-offset-4 hover:no-underline"
 
 export default function MetodologiaPage() {
     return (
-        <div className="container mx-auto px-4 py-12 max-w-4xl space-y-12">
-            <div className="text-center space-y-4">
-                <h1 className="text-4xl font-bold tracking-tight">Metodología y Fuentes de Datos</h1>
-                <p className="text-xl text-muted-foreground">
-                    Transparencia total sobre cómo obtenemos, procesamos y visualizamos la información pública.
+        <div className="container mx-auto px-4 py-16 max-w-3xl space-y-14">
+            <header className="space-y-4">
+                <h1 className="text-4xl md:text-5xl tracking-tight">Metodología</h1>
+                <p className="text-xl text-muted-foreground leading-relaxed">
+                    De dónde salen los datos, qué hacemos con ellos y qué intereses tenemos.
                 </p>
-            </div>
+            </header>
 
-            <div className="grid gap-8">
-                <section className="space-y-6">
-                    <h2 className="text-2xl font-bold flex items-center gap-2">
-                        <Database className="w-6 h-6 text-primary" />
-                        Fuentes de Información
-                    </h2>
-                    <div className="grid md:grid-cols-2 gap-6">
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="text-lg">MercadoPúblico (API)</CardTitle>
-                            </CardHeader>
-                            <CardContent className="text-sm text-muted-foreground">
-                                Conectamos directamente con la API de MercadoPúblico para obtener datos en tiempo real sobre licitaciones, órdenes de compra y tratos directos de todos los organismos del Estado.
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="text-lg">Datos Abiertos (CKAN)</CardTitle>
-                            </CardHeader>
-                            <CardContent className="text-sm text-muted-foreground">
-                                Descargamos y procesamos datasets históricos disponibles en los portales de datos abiertos del Gobierno para análisis de tendencias a largo plazo.
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="text-lg">Superintendencia de Salud</CardTitle>
-                            </CardHeader>
-                            <CardContent className="text-sm text-muted-foreground">
-                                Cruzamos información de prestadores de salud y precios referenciales para detectar anomalías en las compras del sector sanitario.
-                            </CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="text-lg">MINEDUC</CardTitle>
-                            </CardHeader>
-                            <CardContent className="text-sm text-muted-foreground">
-                                Utilizamos los registros de subvenciones escolares y matrícula para contextualizar el gasto en educación pública.
-                            </CardContent>
-                        </Card>
-                    </div>
-                </section>
+            <section id="fuentes" className="scroll-mt-24 space-y-4 leading-relaxed">
+                <h2 className="text-3xl">Fuentes</h2>
+                <p>
+                    Hoy trabajamos con una sola fuente: la <strong>API de Mercado Público</strong>, el sistema de compras del Estado que administra ChileCompra. De ahí obtenemos órdenes de compra y licitaciones. Las páginas de salud y educación muestran esas mismas órdenes de compra, filtradas por sector.
+                </p>
+                <p>
+                    Cuando sumemos otra fuente, la agregaremos a esta página.
+                </p>
+                <p className="border-l-2 border-primary pl-4 text-muted-foreground">
+                    La base de datos de compras públicas no está disponible por ahora. Mientras no la recuperemos, no mostramos cifras.
+                </p>
+            </section>
 
-                <section className="space-y-6">
-                    <h2 className="text-2xl font-bold flex items-center gap-2">
-                        <Server className="w-6 h-6 text-primary" />
-                        Procesamiento de Datos (ETL)
-                    </h2>
-                    <div className="prose prose-slate dark:prose-invert max-w-none">
-                        <p>
-                            Nuestro pipeline de datos (Extract, Transform, Load) ejecuta procesos diarios para asegurar la calidad de la información:
-                        </p>
-                        <ul>
-                            <li>
-                                <strong>Extracción:</strong> Scripts automatizados consultan las fuentes oficiales cada 24 horas.
-                            </li>
-                            <li>
-                                <strong>Normalización:</strong> Unificamos nombres de proveedores y organismos que suelen aparecer con distintas grafías (ej: "Muni. Santiago" vs "I. Municipalidad de Santiago").
-                            </li>
-                            <li>
-                                <strong>Enriquecimiento:</strong> Agregamos metadatos adicionales, como clasificación por rubro (Salud, Obras, Tecnología) utilizando algoritmos de procesamiento de texto.
-                            </li>
-                            <li>
-                                <strong>Carga:</strong> Los datos limpios se almacenan en nuestra base de datos segura para ser consultados por la plataforma web.
-                            </li>
-                        </ul>
-                    </div>
-                </section>
+            <section id="proceso" className="scroll-mt-24 space-y-4 leading-relaxed">
+                <h2 className="text-3xl">Qué hacemos con los datos</h2>
+                <ol className="list-decimal pl-5 space-y-3 marker:font-mono marker:text-primary">
+                    <li>
+                        <strong>Consulta.</strong> Un proceso automático está diseñado para pedir cada día a la API los registros del día anterior.
+                    </li>
+                    <li>
+                        <strong>Registro.</strong> Guardamos el código, la fecha, el organismo, el proveedor, el monto, la moneda y el estado tal como los entrega la fuente. No corregimos nombres ni montos.
+                    </li>
+                    <li>
+                        <strong>Sector.</strong> Usamos el sector que informa Mercado Público. Si no viene, la orden queda como «Sin Clasificar».
+                    </li>
+                    <li>
+                        <strong>Publicación.</strong> Los gráficos muestran las órdenes más recientes que tenemos registradas, no el total del gasto público.
+                    </li>
+                </ol>
+                <p>
+                    El código es público y se puede revisar en{" "}
+                    <a href="https://github.com/josecarrillogarcia/web-datopublico" target="_blank" rel="noopener noreferrer" className={enlace}>GitHub</a>.
+                </p>
+            </section>
 
-                <section className="space-y-6">
-                    <h2 className="text-2xl font-bold flex items-center gap-2">
-                        <Shield className="w-6 h-6 text-primary" />
-                        Privacidad y Seguridad
-                    </h2>
-                    <Card className="bg-muted/50">
-                        <CardContent className="pt-6">
-                            <p className="text-muted-foreground">
-                                DatoPúblico.cl solo trabaja con información de carácter público según la Ley de Transparencia (Ley 20.285). No almacenamos ni publicamos datos personales sensibles de ciudadanos particulares, salvo aquellos que sean proveedores del Estado y cuya información sea pública por ley.
-                            </p>
-                        </CardContent>
-                    </Card>
-                </section>
+            <section id="conflictos" className="scroll-mt-24 space-y-4 leading-relaxed border-y py-10">
+                <h2 className="text-3xl">Conflictos de interés</h2>
+                <p>
+                    Dato Público es un proyecto de Dato Publico SpA, empresa de José Carrillo. La empresa se puede financiar con servicios a instituciones públicas y privadas. Actualmente, solo trabaja con instituciones privadas. Ningún cliente decide, revisa ni paga lo que publicamos.
+                </p>
+                <p>
+                    Informamos cuando un cliente tiene relación con los temas que cubrimos. Prestamos servicios a una organización que trabaja con información del Congreso Nacional, y por eso no lo cubrimos por ahora.
+                </p>
+                <p>
+                    Si un organismo del Estado nos contrata, lo informamos y sus compras siguen apareciendo en nuestros datos como las de cualquier otro.
+                </p>
+            </section>
 
-                <section className="space-y-6">
-                    <h2 className="text-2xl font-bold flex items-center gap-2">
-                        <FileCode className="w-6 h-6 text-primary" />
-                        Código Abierto
-                    </h2>
-                    <p className="text-muted-foreground">
-                        Creemos que la herramienta para fiscalizar también debe ser transparente. Parte de nuestro código, especialmente los scripts de procesamiento de datos, estará disponible próximamente en nuestro repositorio de GitHub para auditoría comunitaria.
-                    </p>
-                </section>
-            </div>
+            <section id="errores" className="scroll-mt-24 space-y-4 leading-relaxed">
+                <h2 className="text-3xl">Errores y datos personales</h2>
+                <p>
+                    Si encuentras un error, escríbenos a{" "}
+                    <CorreoContacto />{" "}
+                    con el enlace y la fuente que lo muestra.
+                </p>
+                <p>
+                    Los registros de compras pueden incluir nombres y RUT de personas que son proveedoras del Estado, porque la fuente oficial los publica. En{" "}
+                    <Link href="/privacidad" className={enlace}>Privacidad</Link>{" "}
+                    explicamos cómo tratamos los datos personales.
+                </p>
+            </section>
         </div>
     )
 }

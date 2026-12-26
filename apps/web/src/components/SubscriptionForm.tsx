@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { registrarMailerLite } from "@/app/actions/mailerlite";
@@ -42,10 +43,10 @@ export function SubscriptionForm({
 
     if (state?.success) {
         return (
-            <div className="mt-4 flex flex-col items-center justify-center p-6 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-900 text-center animate-in fade-in zoom-in duration-300">
-                <CheckCircle2 className="w-12 h-12 text-green-500 mb-3" />
-                <h4 className="text-lg font-semibold text-green-800 dark:text-green-300">¡Gracias por registrarte!</h4>
-                <p className="text-sm text-green-600 dark:text-green-400 mt-1">{state.message || "Te contactaremos pronto."}</p>
+            <div className="mt-4 flex flex-col items-center justify-center p-6 bg-muted rounded-lg border text-center animate-in fade-in zoom-in duration-300">
+                <CheckCircle2 className="w-12 h-12 text-primary mb-3" />
+                <h4 className="text-lg font-semibold text-foreground">¡Gracias por registrarte!</h4>
+                <p className="text-sm text-muted-foreground mt-1">{state.message || "Te contactaremos pronto."}</p>
             </div>
         );
     }
@@ -68,8 +69,13 @@ export function SubscriptionForm({
                 />
             </div>
 
+            <p className="text-sm text-muted-foreground mt-3">
+                Usamos tu correo solo para esto. Más en{" "}
+                <Link href="/privacidad" className="text-primary underline underline-offset-4 hover:no-underline">Privacidad</Link>.
+            </p>
+
             {state?.error && (
-                <p className="text-red-500 text-sm mt-3 animate-in fade-in">{state.error}</p>
+                <p className="text-destructive text-sm mt-3 animate-in fade-in">{state.error}</p>
             )}
 
             <SubmitButton label={buttonLabel} pendingLabel={pendingLabel} />

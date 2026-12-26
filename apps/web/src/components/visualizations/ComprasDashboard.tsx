@@ -3,8 +3,7 @@
 import { useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from 'recharts';
-import { formatCurrency } from "@/lib/utils";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
 
 // Define the type based on the ETL script
 export interface OrdenCompra {
@@ -25,8 +24,6 @@ interface ComprasDashboardProps {
     initialData: OrdenCompra[];
     defaultSector?: string;
 }
-
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#82ca9d'];
 
 export function ComprasDashboard({ initialData, defaultSector = "todos" }: ComprasDashboardProps) {
     const [selectedSector, setSelectedSector] = useState<string>(defaultSector);
@@ -70,7 +67,7 @@ export function ComprasDashboard({ initialData, defaultSector = "todos" }: Compr
             .sort((a, b) => b.value - a.value)
             .slice(0, 5);
 
-        // Monto by Sector (for Pie Chart)
+        // Monto by Sector (ranking)
         const sectorMap = new Map<string, number>();
         filteredData.forEach(item => {
             const sector = item.sector || "Sin Clasificar";
@@ -113,6 +110,13 @@ export function ComprasDashboard({ initialData, defaultSector = "todos" }: Compr
         return new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' }).format(value);
     };
 
+    const periodo = useMemo(() => {
+        const fechas = filteredData.map(item => item.fecha).filter(Boolean).sort();
+        if (fechas.length === 0) return null;
+        const formato = (fecha: string) => new Date(fecha).toLocaleDateString('es-CL', { timeZone: 'America/Santiago' });
+        return `${formato(fechas[0])} al ${formato(fechas[fechas.length - 1])}`;
+    }, [filteredData]);
+
     return (
         <div className="space-y-6">
             {/* Filters */}
@@ -137,8 +141,8 @@ export function ComprasDashboard({ initialData, defaultSector = "todos" }: Compr
                         <CardTitle className="text-sm font-medium">Monto Total</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{formatCLP(kpis.totalMonto)}</div>
-                        <p className="text-xs text-muted-foreground">En el periodo seleccionado</p>
+                        <div className="text-2xl font-mono font-bold">{formatCLP(kpis.totalMonto)}</div>
+                        <p className="text-xs text-muted-foreground">Suma de las órdenes consultadas</p>
                     </CardContent>
                 </Card>
                 <Card>
@@ -146,16 +150,16 @@ export function ComprasDashboard({ initialData, defaultSector = "todos" }: Compr
                         <CardTitle className="text-sm font-medium">Total Órdenes</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{kpis.totalOrdenes}</div>
-                        <p className="text-xs text-muted-foreground">Transacciones procesadas</p>
+                        <div className="text-2xl font-mono font-bold">{kpis.totalOrdenes}</div>
+                        <p className="text-xs text-muted-foreground">Órdenes de compra consultadas</p>
                     </CardContent>
                 </Card>
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Organismos Activos</CardTitle>
+                        <CardTitle className="text-sm font-medium">Organismos</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{kpis.uniqueOrganismos}</div>
+                        <div className="text-2xl font-mono font-bold">{kpis.uniqueOrganismos}</div>
                         <p className="text-xs text-muted-foreground">Instituciones compradoras</p>
                     </CardContent>
                 </Card>
@@ -171,11 +175,10 @@ export function ComprasDashboard({ initialData, defaultSector = "todos" }: Compr
                     <CardContent className="h-[300px]">
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={chartsData.topOrganismos} layout="vertical" margin={{ left: 20 }}>
-                                <CartesianGrid strokeDasharray="3 3" />
                                 <XAxis type="number" hide />
                                 <YAxis dataKey="name" type="category" width={150} tick={{ fontSize: 10 }} />
                                 <Tooltip formatter={(value) => formatCLP(Number(value))} />
-                                <Bar dataKey="value" fill="#8884d8" radius={[0, 4, 4, 0]} />
+                                <Bar dataKey="value" name="Monto" fill="var(--primary)" barSize={20} radius={[0, 4, 4, 0]} />
                             </BarChart>
                         </ResponsiveContainer>
                     </CardContent>
@@ -188,24 +191,12 @@ export function ComprasDashboard({ initialData, defaultSector = "todos" }: Compr
                     </CardHeader>
                     <CardContent className="h-[300px]">
                         <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <Pie
-                                    data={chartsData.sectorData}
-                                    cx="50%"
-                                    cy="50%"
-                                    labelLine={false}
-                                    label={({ percent }: { percent?: number }) => `${((percent || 0) * 100).toFixed(0)}%`}
-                                    outerRadius={80}
-                                    fill="#8884d8"
-                                    dataKey="value"
-                                >
-                                    {chartsData.sectorData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                                    ))}
-                                </Pie>
+                            <BarChart data={chartsData.sectorData} layout="vertical" margin={{ left: 20 }}>
+                                <XAxis type="number" hide />
+                                <YAxis dataKey="name" type="category" width={150} tick={{ fontSize: 10 }} />
                                 <Tooltip formatter={(value) => formatCLP(Number(value))} />
-                                <Legend layout="vertical" verticalAlign="middle" align="right" wrapperStyle={{ fontSize: '10px' }} />
-                            </PieChart>
+                                <Bar dataKey="value" name="Monto" fill="var(--primary)" barSize={20} radius={[0, 4, 4, 0]} />
+                            </BarChart>
                         </ResponsiveContainer>
                     </CardContent>
                 </Card>
@@ -220,15 +211,18 @@ export function ComprasDashboard({ initialData, defaultSector = "todos" }: Compr
                 <CardContent className="h-[300px]">
                     <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={chartsData.timelineData}>
-                            <CartesianGrid strokeDasharray="3 3" />
+                            <CartesianGrid stroke="var(--border)" vertical={false} />
                             <XAxis dataKey="date" />
-                            <YAxis />
+                            <YAxis width={80} tick={{ fontSize: 12 }} tickFormatter={(value) => `$${(Number(value) / 1e6).toLocaleString("es-CL")} M`} />
                             <Tooltip formatter={(value) => formatCLP(Number(value))} />
-                            <Line type="monotone" dataKey="value" stroke="#8884d8" activeDot={{ r: 8 }} />
+                            <Line type="monotone" dataKey="value" name="Monto" stroke="var(--primary)" strokeWidth={2} dot={false} />
                         </LineChart>
                     </ResponsiveContainer>
                 </CardContent>
             </Card>
+            <p className="font-mono text-xs text-muted-foreground">
+                Fuente: API de Mercado Público{periodo && ` · Órdenes del ${periodo}`} · datopublico.cl/metodologia
+            </p>
         </div>
     );
 }

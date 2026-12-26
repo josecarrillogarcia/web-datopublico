@@ -43,11 +43,11 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
                     <div className="flex flex-wrap items-center gap-6 text-muted-foreground border-b pb-8">
                         <div className="flex items-center gap-2">
                             <Calendar className="w-4 h-4" />
-                            {article.published_at ? new Date(article.published_at).toLocaleDateString() : 'Sin fecha'}
+                            {article.published_at ? new Date(article.published_at).toLocaleDateString('es-CL') : 'Sin fecha'}
                         </div>
                         <div className="flex items-center gap-2">
                             <User className="w-4 h-4" />
-                            Equipo de Datos
+                            Equipo DatoPúblico
                         </div>
                     </div>
                 </div>

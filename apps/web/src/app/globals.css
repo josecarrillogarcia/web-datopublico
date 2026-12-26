@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@theme {
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -30,112 +30,123 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  /* Esquinas casi rectas, como una ficha de archivo */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/*
+ * Manual de marca, julio de 2026.
+ * El acento cambia según la superficie: #0e7490 solo sobre claro y
+ * #22d3ee solo sobre oscuro. No se mezclan.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  /* Slate 900 */
+  --background: #fcfcfb;
+  --foreground: #18181b;
 
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #18181b;
 
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #18181b;
 
-  --primary: #2563eb;
-  /* Blue 600 */
-  --primary-foreground: #ffffff;
+  --primary: #0e7490;
+  --primary-foreground: #fcfcfb;
 
-  --secondary: #f1f5f9;
-  /* Slate 100 */
-  --secondary-foreground: #0f172a;
+  --secondary: #f4f4f2;
+  --secondary-foreground: #18181b;
 
-  --muted: #f8fafc;
-  /* Slate 50 */
-  --muted-foreground: #64748b;
-  /* Slate 500 */
+  --muted: #f8f8f6;
+  --muted-foreground: #71717a;
 
-  --accent: #f1f5f9;
-  /* Slate 100 */
-  --accent-foreground: #0f172a;
+  --accent: #f4f4f2;
+  --accent-foreground: #18181b;
 
-  --destructive: #ef4444;
-  /* Red 500 */
+  --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
 
-  --border: #e2e8f0;
-  /* Slate 200 */
-  --input: #e2e8f0;
-  --ring: #2563eb;
-
-  --radius: 0.5rem;
+  --border: #e7e5e2;
+  --input: #e7e5e2;
+  --ring: #0e7490;
 }
 
-.dark {
-  --background: #020617;
-  /* Slate 950 */
-  --foreground: #f8fafc;
-  /* Slate 50 */
+/* .surface-dark: panel oscuro de marca dentro de una página clara */
+.dark,
+.surface-dark {
+  --background: #0b0d10;
+  --foreground: #f4f4f2;
 
-  --card: #020617;
-  --card-foreground: #f8fafc;
+  --card: #111418;
+  --card-foreground: #f4f4f2;
 
-  --popover: #020617;
-  --popover-foreground: #f8fafc;
+  --popover: #111418;
+  --popover-foreground: #f4f4f2;
 
-  --primary: #3b82f6;
-  /* Blue 500 */
-  --primary-foreground: #ffffff;
+  --primary: #22d3ee;
+  --primary-foreground: #0b0d10;
 
-  --secondary: #1e293b;
-  /* Slate 800 */
-  --secondary-foreground: #f8fafc;
+  --secondary: #1a1e23;
+  --secondary-foreground: #f4f4f2;
 
-  --muted: #0f172a;
-  /* Slate 900 */
-  --muted-foreground: #94a3b8;
-  /* Slate 400 */
+  --muted: #111418;
+  --muted-foreground: #a1a1aa;
 
-  --accent: #1e293b;
-  /* Slate 800 */
-  --accent-foreground: #f8fafc;
+  --accent: #1a1e23;
+  --accent-foreground: #f4f4f2;
 
-  --destructive: #7f1d1d;
-  /* Red 900 */
-  --destructive-foreground: #f8fafc;
+  --destructive: #f87171;
+  --destructive-foreground: #0b0d10;
 
-  --border: #1e293b;
-  /* Slate 800 */
-  --input: #1e293b;
-  --ring: #1d4ed8;
-  /* Blue 700 */
+  --border: #262b31;
+  --input: #262b31;
+  --ring: #22d3ee;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Glassmorphism Utilities */
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 600;
+  }
 }
 
-.dark .glass {
-  background: rgba(2, 6, 23, 0.7);
-  /* Slate 950 with opacity */
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Panel oscuro con las líneas de libro de contabilidad del manual */
+.surface-dark {
+  background-color: var(--background);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 33px,
+    rgb(244 244 242 / 5%) 33px 34px
+  );
+  color: var(--foreground);
+}
+
+/* Antetítulo en mono, para secciones y fuentes */
+.kicker {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
 }

@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card"
-import { Calendar, ArrowRight } from "lucide-react"
+import { Calendar, ArrowRight, Newspaper } from "lucide-react"
 
 interface NewsCardProps {
     title: string
@@ -23,7 +23,7 @@ export function NewsCard({ title, excerpt, date, imageUrl, slug, category = "Gen
                     />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center bg-secondary text-muted-foreground">
-                        <span className="text-4xl">📰</span>
+                        <Newspaper className="w-10 h-10" aria-hidden="true" />
                     </div>
                 )}
                 <div className="absolute top-4 left-4">
