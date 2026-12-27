@@ -3,6 +3,9 @@ import { ComprasSection } from "@/components/visualizations/ComprasSection"
 
 export const metadata: Metadata = { title: "Compras públicas" }
 
+/** Publicar en el panel actualiza la página al instante; esto es un respaldo. */
+export const revalidate = 3600
+
 export default function ComprasPage() {
     return (
         <ComprasSection

@@ -1,38 +1,23 @@
+import { createClient } from "@supabase/supabase-js"
+import type { ResumenMes } from "@datopublico/compras"
 import noviembre2026 from "@/data/compras/2026-11.json"
 import diciembre2026 from "@/data/compras/2026-12.json"
+import { COMPRAS_DESDE_PANEL } from "@/lib/features"
 
 /** Resúmenes que genera `npm run etl:compras`, del más reciente al más antiguo. */
-export const MESES = [diciembre2026, noviembre2026] as unknown as ResumenMes[]
+const MESES_DEL_REPOSITORIO = [diciembre2026, noviembre2026] as unknown as ResumenMes[]
 
-export interface Ranking { nombre: string; monto: number; ordenes: number }
+/** Meses publicados, del más reciente al más antiguo. */
+export async function leerMeses(): Promise<ResumenMes[]> {
+    if (!COMPRAS_DESDE_PANEL) return MESES_DEL_REPOSITORIO
 
-export interface OrdenDestacada {
-    codigo: string
-    nombre: string
-    organismo: string
-    proveedor: string
-    fecha: string
-    monto: number
-}
-
-export interface Grupo {
-    ordenes: number
-    monto: number
-    organismos: number
-    porModalidad: Ranking[]
-    topOrganismos: Ranking[]
-    mayoresOrdenes: OrdenDestacada[]
-}
-
-export interface ResumenMes {
-    mes: string
-    desde: string
-    hasta: string
-    parcial: boolean
-    fuente: string
-    archivoActualizado: string
-    porSector: Ranking[]
-    grupos: Record<string, Grupo>
-    excluidas: { codigo: string; organismo: string; motivo: string; montoInformado: number; moneda: string }[]
-    cancelacionSolicitada: number
+    // Sin cookies, para que la página se pueda guardar en caché.
+    const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!)
+    const { data, error } = await supabase
+        .from("compras_publicadas")
+        .select("resumen")
+        .order("mes", { ascending: false })
+    // Con un error, Next sigue mostrando la última página que funcionó.
+    if (error) throw new Error(`No se pudieron leer las compras publicadas: ${error.message}`)
+    return data.map((fila) => fila.resumen as ResumenMes)
 }
