@@ -4,16 +4,22 @@ import { Calendar, FileText, Download, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/Button"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
+import { NOTICIAS_Y_ESTUDIOS_ACTIVOS } from "@/lib/features"
 
 export const metadata = { title: "Estudios" }
 
-export default async function EstudiosPage() {
+async function leerPublicados() {
     const supabase = await createClient()
-    const { data: studies } = await supabase
+    const { data } = await supabase
         .from('estudios')
         .select('*')
         .eq('is_published', true)
         .order('published_at', { ascending: false })
+    return data
+}
+
+export default async function EstudiosPage() {
+    const studies = NOTICIAS_Y_ESTUDIOS_ACTIVOS ? await leerPublicados() : []
 
     const featuredStudy = studies && studies.length > 0 ? studies[0] : null
     const otherStudies = studies && studies.length > 1 ? studies.slice(1) : []

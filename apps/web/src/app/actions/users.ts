@@ -1,9 +1,16 @@
 'use server'
 
 import { createClient } from "@supabase/supabase-js"
-
+import { createClient as createSessionClient } from "@/lib/supabase/server"
 
 export async function createNewUser(formData: FormData) {
+    // Una acción de servidor se puede llamar sin pasar por /admin: el permiso se comprueba aquí.
+    const session = await createSessionClient()
+    const { data: { user } } = await session.auth.getUser()
+    if (!user) return { error: 'Debes iniciar sesión' }
+    const { data: profile } = await session.from('profiles').select('role').eq('id', user.id).single()
+    if (profile?.role !== 'admin') return { error: 'Solo un administrador puede crear usuarios' }
+
     const email = formData.get('email') as string
     const password = formData.get('password') as string
     const fullName = formData.get('fullName') as string

@@ -13,3 +13,10 @@ export const LEGISLATIVO_ACTIVO: boolean = false
  * tanto, la página invita a escribir por correo.
  */
 export const FORMULARIO_CONTACTO_ACTIVO: boolean = false
+
+/**
+ * Noticias y estudios. La base puede traer textos de ejemplo marcados como
+ * publicados, así que la web no los lee hasta que una persona los revise en
+ * /admin. Pasar a true cuando esa revisión esté hecha.
+ */
+export const NOTICIAS_Y_ESTUDIOS_ACTIVOS: boolean = false

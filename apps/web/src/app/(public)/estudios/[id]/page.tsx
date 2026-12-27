@@ -3,9 +3,12 @@ import { notFound } from "next/navigation"
 import { ArrowLeft, Calendar, Download } from "lucide-react"
 import { Button } from "@/components/ui/Button"
 import { createClient } from "@/lib/supabase/server"
+import { NOTICIAS_Y_ESTUDIOS_ACTIVOS } from "@/lib/features"
 
 export default async function EstudioPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params
+    if (!NOTICIAS_Y_ESTUDIOS_ACTIVOS) notFound()
+
     const supabase = await createClient()
 
     const { data: estudio } = await supabase

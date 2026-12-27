@@ -2,10 +2,13 @@ import Link from "next/link"
 import { Button } from "@/components/ui/Button"
 import { ArrowLeft, Calendar, User, Tag } from "lucide-react"
 import { createClient } from "@/lib/supabase/server"
+import { NOTICIAS_Y_ESTUDIOS_ACTIVOS } from "@/lib/features"
 import { notFound } from "next/navigation"
 
 export default async function NewsDetailPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params
+    if (!NOTICIAS_Y_ESTUDIOS_ACTIVOS) notFound()
+
     const supabase = await createClient()
 
     const { data: article } = await supabase
