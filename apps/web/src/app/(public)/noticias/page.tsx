@@ -1,18 +1,24 @@
 import { NewsCard } from "@/components/news/NewsCard"
 import { createClient } from "@/lib/supabase/server"
+import { NOTICIAS_Y_ESTUDIOS_ACTIVOS } from "@/lib/features"
 import Link from "next/link"
 import { ArrowRight, Calendar } from "lucide-react"
 import { Badge } from "@/components/ui/Badge"
 
 export const metadata = { title: "Noticias" }
 
-export default async function NoticiasPage() {
+async function leerPublicados() {
     const supabase = await createClient()
-    const { data: news } = await supabase
+    const { data } = await supabase
         .from('noticias')
         .select('*')
         .eq('is_published', true)
         .order('published_at', { ascending: false })
+    return data
+}
+
+export default async function NoticiasPage() {
+    const news = NOTICIAS_Y_ESTUDIOS_ACTIVOS ? await leerPublicados() : []
 
     const featuredNews = news && news.length > 0 ? news[0] : null
     const otherNews = news && news.length > 1 ? news.slice(1) : []
