@@ -1,6 +1,8 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
 import { ArrowLeft, Calendar, User, Tag } from "lucide-react"
+import { Contenido } from "@/components/news/Contenido"
+import { nombreCategoria } from "@/lib/contenidos"
 import { createClient } from "@/lib/supabase/server"
 import { NOTICIAS_Y_ESTUDIOS_ACTIVOS } from "@/lib/features"
 import { notFound } from "next/navigation"
@@ -33,20 +35,21 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
 
             <div className="space-y-6">
                 <div className="space-y-4">
-                    <div className="flex items-center gap-2">
-                        <span className="px-3 py-1 text-sm font-semibold bg-primary/10 text-primary rounded-full">
-                            General
+                    {article.category && (
+                        <span className="inline-block px-3 py-1 text-sm font-semibold bg-primary/10 text-primary rounded-full">
+                            {nombreCategoria("noticias", article.category)}
                         </span>
-                    </div>
+                    )}
 
                     <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-tight">
                         {article.title}
                     </h1>
+                    {article.excerpt && <p className="text-xl text-muted-foreground leading-relaxed">{article.excerpt}</p>}
 
                     <div className="flex flex-wrap items-center gap-6 text-muted-foreground border-b pb-8">
                         <div className="flex items-center gap-2">
                             <Calendar className="w-4 h-4" />
-                            {article.published_at ? new Date(article.published_at).toLocaleDateString('es-CL') : 'Sin fecha'}
+                            {article.published_at ? new Date(article.published_at).toLocaleDateString('es-CL', { timeZone: 'America/Santiago' }) : 'Sin fecha'}
                         </div>
                         <div className="flex items-center gap-2">
                             <User className="w-4 h-4" />
@@ -65,21 +68,17 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
                     </div>
                 )}
 
-                <div
-                    className="prose prose-lg dark:prose-invert max-w-none pt-8"
-                    style={{ whiteSpace: 'pre-wrap' }} // Basic handling for text content if not HTML
-                >
-                    {article.content}
-                </div>
+                <Contenido texto={article.content ?? ""} />
 
-                <div className="pt-12 mt-12 border-t flex items-center gap-2">
-                    <Tag className="w-4 h-4 text-muted-foreground" />
-                    <span className="text-sm text-muted-foreground">Etiquetas:</span>
-                    <div className="flex gap-2">
-                        <span className="bg-secondary px-2 py-1 rounded text-xs">Transparencia</span>
-                        <span className="bg-secondary px-2 py-1 rounded text-xs">Datos</span>
+                {article.tags?.length > 0 && (
+                    <div className="pt-12 mt-12 border-t flex flex-wrap items-center gap-2">
+                        <Tag className="w-4 h-4 text-muted-foreground" />
+                        <span className="text-sm text-muted-foreground">Etiquetas:</span>
+                        {article.tags.map((etiqueta: string) => (
+                            <span key={etiqueta} className="bg-secondary px-2 py-1 rounded text-xs">{etiqueta}</span>
+                        ))}
                     </div>
-                </div>
+                )}
             </div>
         </article>
     )

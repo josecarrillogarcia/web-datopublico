@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/Badge"
 import { Calendar, FileText, Download, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/Button"
 import Link from "next/link"
+import { nombreCategoria } from "@/lib/contenidos"
 import { createClient } from "@/lib/supabase/server"
 import { NOTICIAS_Y_ESTUDIOS_ACTIVOS } from "@/lib/features"
 
@@ -48,11 +49,11 @@ export default async function EstudiosPage() {
                             <div className="space-y-6">
                                 <div className="flex items-center gap-3">
                                     <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 border-none">
-                                        {featuredStudy.category || 'Investigación'}
+                                        {nombreCategoria("estudios", featuredStudy.category) ?? "Investigación"}
                                     </Badge>
                                     <span className="text-sm text-muted-foreground flex items-center gap-2">
                                         <Calendar className="w-4 h-4" />
-                                        {featuredStudy.published_at ? new Date(featuredStudy.published_at).toLocaleDateString('es-CL') : ""}
+                                        {featuredStudy.published_at ? new Date(featuredStudy.published_at).toLocaleDateString('es-CL', { timeZone: 'America/Santiago' }) : ""}
                                     </span>
                                 </div>
                                 <h2 className="text-3xl md:text-4xl font-bold leading-tight group-hover:text-primary transition-colors">
@@ -61,7 +62,7 @@ export default async function EstudiosPage() {
                                     </Link>
                                 </h2>
                                 <p className="text-muted-foreground text-lg leading-relaxed line-clamp-4">
-                                    {featuredStudy.description || featuredStudy.content?.substring(0, 200) + "..."}
+                                    {featuredStudy.description}
                                 </p>
                                 <div className="pt-4 flex gap-4">
                                     <Button asChild className="h-11 px-8 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
@@ -94,7 +95,7 @@ export default async function EstudiosPage() {
                             />}
                             <div className="absolute top-4 left-4">
                                 <Badge className="bg-primary/90 text-primary-foreground backdrop-blur-sm border-none">
-                                    {study.category || 'Estudio'}
+                                    {nombreCategoria("estudios", study.category) ?? "Estudio"}
                                 </Badge>
                             </div>
                         </div>
@@ -102,7 +103,7 @@ export default async function EstudiosPage() {
                             <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
                                 <div className="flex items-center gap-1">
                                     <Calendar className="w-3 h-3" />
-                                    {study.published_at ? new Date(study.published_at).toLocaleDateString('es-CL') : ""}
+                                    {study.published_at ? new Date(study.published_at).toLocaleDateString('es-CL', { timeZone: 'America/Santiago' }) : ""}
                                 </div>
                                 <div className="flex items-center gap-1">
                                     <FileText className="w-3 h-3" />
@@ -117,7 +118,7 @@ export default async function EstudiosPage() {
                         </CardHeader>
                         <CardContent className="flex-1 pb-4">
                             <p className="text-muted-foreground text-sm line-clamp-3 leading-relaxed">
-                                {study.description || study.content?.substring(0, 150) + "..."}
+                                {study.description}
                             </p>
                         </CardContent>
                         <div className="p-6 pt-0 mt-auto">
