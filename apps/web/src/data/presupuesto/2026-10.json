@@ -1,0 +1,1686 @@
+{
+ "anio": 2026,
+ "mes": 10,
+ "fuente": "https://www.dipres.gob.cl/597/w3-multipropertyvalues-25910-37782.html",
+ "archivoActualizado": "2026-12-07T17:50:33.000Z",
+ "total": {
+  "aprobado": 75717426300000,
+  "vigente": 78134975220000,
+  "ejecutado": 63111232082000
+ },
+ "tesoroPublico": {
+  "aprobado": 8452135979000,
+  "vigente": 6853362025000,
+  "ejecutado": 5717033685000
+ },
+ "ministerios": [
+  {
+   "codigo": "16",
+   "nombre": "Salud",
+   "aprobado": 16987078085000,
+   "vigente": 18887699533000,
+   "ejecutado": 15743950841000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 5562185173000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 4185429386000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 4022827384000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 1368549195000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 348495372000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 170082775000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 84566434000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 1815122000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "FONDO NACIONAL DE SALUD",
+     "monto": 2099281217000
+    },
+    {
+     "nombre": "SERVICIO DE SALUD METROPOLITANO SUR-ORIENTE",
+     "monto": 922307393000
+    },
+    {
+     "nombre": "SERVICIO DE SALUD METROPOLITANO OCCIDENTE",
+     "monto": 812858338000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DE SALUD PÚBLICA",
+     "monto": 765672513000
+    },
+    {
+     "nombre": "SERVICIO DE SALUD MAULE",
+     "monto": 728986109000
+    }
+   ]
+  },
+  {
+   "codigo": "09",
+   "nombre": "Educación",
+   "aprobado": 16555993427000,
+   "vigente": 16710910366000,
+   "ejecutado": 13746943215000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 10679875914000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 2570563335000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 251647079000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 114675104000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 60396728000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 57493091000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 10240012000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 2051952000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SUBVENCIONES A LOS ESTABLECIMIENTOS EDUCACIONALES",
+     "monto": 5996998335000
+    },
+    {
+     "nombre": "EDUCACIÓN SUPERIOR",
+     "monto": 2373727213000
+    },
+    {
+     "nombre": "JUNTA NACIONAL DE AUXILIO ESCOLAR Y BECAS",
+     "monto": 975816105000
+    },
+    {
+     "nombre": "JUNTA NACIONAL DE JARDINES INFANTILES",
+     "monto": 458181354000
+    },
+    {
+     "nombre": "BECAS Y ASISTENCIALIDAD ESTUDIANTIL",
+     "monto": 408920063000
+    }
+   ]
+  },
+  {
+   "codigo": "15",
+   "nombre": "Trabajo y Previsión Social",
+   "aprobado": 16408909179000,
+   "vigente": 16413719131000,
+   "ejecutado": 13690822437000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 12126860977000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 1153524944000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 259297020000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 144308250000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 4932516000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 1858833000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 39897000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "INSTITUTO DE PREVISIÓN SOCIAL",
+     "monto": 10314006712000
+    },
+    {
+     "nombre": "CAJA DE PREVISIÓN DE LA DEFENSA NACIONAL",
+     "monto": 1584476701000
+    },
+    {
+     "nombre": "DIRECCIÓN DE PREVISIÓN DE CARABINEROS DE CHILE",
+     "monto": 1252272473000
+    },
+    {
+     "nombre": "INSTITUTO DE SEGURIDAD LABORAL",
+     "monto": 141212551000
+    },
+    {
+     "nombre": "PROEMPLEO",
+     "monto": 102653449000
+    }
+   ]
+  },
+  {
+   "codigo": "18",
+   "nombre": "Vivienda y Urbanismo",
+   "aprobado": 4411561137000,
+   "vigente": 4440539582000,
+   "ejecutado": 3338460914000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 2903488805000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 223067059000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 182512261000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 20073932000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 3534710000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 3211045000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 2573102000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SERVIU REGIÓN METROPOLITANA DE SANTIAGO",
+     "monto": 727744325000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DE VIVIENDA Y URBANISMO",
+     "monto": 318437453000
+    },
+    {
+     "nombre": "SERVIU REGIÓN DEL BIOBÍO",
+     "monto": 313519172000
+    },
+    {
+     "nombre": "SERVIU REGIÓN DE LOS LAGOS",
+     "monto": 245230951000
+    },
+    {
+     "nombre": "SERVIU REGIÓN DE LA ARAUCANÍA",
+     "monto": 243572179000
+    }
+   ]
+  },
+  {
+   "codigo": "12",
+   "nombre": "Obras Públicas",
+   "aprobado": 4385260632000,
+   "vigente": 4201065387000,
+   "ejecutado": 2889760455000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 2083828122000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 431739579000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 282976970000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 73918664000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 11852678000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 3176781000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 1347426000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 920235000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "DIRECCIÓN DE VIALIDAD",
+     "monto": 1368448622000
+    },
+    {
+     "nombre": "DIRECCIÓN GENERAL DE CONCESIONES DE OBRAS PÚBLICAS",
+     "monto": 697026690000
+    },
+    {
+     "nombre": "SUBDIRECCIÓN DE SERVICIOS SANITARIOS RURALES",
+     "monto": 193900732000
+    },
+    {
+     "nombre": "CONSERVACIONES POR ADMINISTRACIÓN DIRECTA - DIRECCIÓN DE VIALIDAD",
+     "monto": 137729896000
+    },
+    {
+     "nombre": "DIRECCIÓN DE OBRAS HIDRÁULICAS",
+     "monto": 136047229000
+    }
+   ]
+  },
+  {
+   "codigo": "32",
+   "nombre": "Seguridad Pública",
+   "aprobado": 2396281655000,
+   "vigente": 2415692753000,
+   "ejecutado": 1865430918000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 1503654921000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 245429208000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 49135999000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 36445476000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 20602766000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 8251291000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 1643900000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 267357000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "CARABINEROS DE CHILE",
+     "monto": 1182383190000
+    },
+    {
+     "nombre": "POLICÍA DE INVESTIGACIONES",
+     "monto": 448357547000
+    },
+    {
+     "nombre": "FORMACIÓN Y PERFECCIONAMIENTO POLICIAL",
+     "monto": 103162957000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DE PREVENCIÓN DEL DELITO",
+     "monto": 46921164000
+    },
+    {
+     "nombre": "HOSPITAL DE CARABINEROS",
+     "monto": 43534092000
+    }
+   ]
+  },
+  {
+   "codigo": "11",
+   "nombre": "Defensa Nacional",
+   "aprobado": 2154344495000,
+   "vigente": 2194462653000,
+   "ejecutado": 1813996698000,
+   "ejecutadoUsd": 100455000,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 1477647485000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 254885631000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 44185864000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 16198776000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 13051393000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 7872496000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 155053000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "EJÉRCITO DE CHILE",
+     "monto": 633718363000
+    },
+    {
+     "nombre": "ARMADA DE CHILE",
+     "monto": 432634866000
+    },
+    {
+     "nombre": "DIRECCIÓN GENERAL DE AERONÁUTICA CIVIL",
+     "monto": 237224549000
+    },
+    {
+     "nombre": "FUERZA AÉREA DE CHILE",
+     "monto": 235607635000
+    },
+    {
+     "nombre": "ORGANISMOS DE SALUD DEL EJÉRCITO",
+     "monto": 75023443000
+    }
+   ]
+  },
+  {
+   "codigo": "19",
+   "nombre": "Transportes y Telecomunicaciones",
+   "aprobado": 1813392601000,
+   "vigente": 1796001071000,
+   "ejecutado": 1489080265000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 1384109578000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 55490394000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 32199315000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 13024317000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 2903631000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 1351059000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 1971000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SUBSIDIO NACIONAL AL TRANSPORTE PÚBLICO",
+     "monto": 1375340320000
+    },
+    {
+     "nombre": "RED MOVILIDAD",
+     "monto": 28712860000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DE TELECOMUNICACIONES",
+     "monto": 26155379000
+    },
+    {
+     "nombre": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE TRANSPORTES",
+     "monto": 18258862000
+    },
+    {
+     "nombre": "FISCALIZACIÓN Y CENTRO AUTOMATIZADO DE INFRACCIONES",
+     "monto": 11112135000
+    }
+   ]
+  },
+  {
+   "codigo": "10",
+   "nombre": "Justicia y Derechos Humanos",
+   "aprobado": 1524429624000,
+   "vigente": 1671852794000,
+   "ejecutado": 1389050996000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 683760743000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 479268366000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 187923303000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 32575934000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 5522650000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "GENDARMERÍA DE CHILE",
+     "monto": 560906925000
+    },
+    {
+     "nombre": "PROGRAMA DE CONCESIONES MINISTERIO DE JUSTICIA",
+     "monto": 225185003000
+    },
+    {
+     "nombre": "SERVICIO DE REGISTRO CIVIL E IDENTIFICACIÓN",
+     "monto": 164249897000
+    },
+    {
+     "nombre": "SECRETARÍA Y ADMINISTRACIÓN GENERAL",
+     "monto": 128968768000
+    },
+    {
+     "nombre": "CENTROS DE REINSERCIÓN SOCIAL JUVENIL DE ADMINISTRACIÓN DIRECTA",
+     "monto": 71407377000
+    }
+   ]
+  },
+  {
+   "codigo": "31",
+   "nombre": "Gobiernos Regionales",
+   "aprobado": 1900047503000,
+   "vigente": 1807602915000,
+   "ejecutado": 1251918825000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 1141608363000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 110310462000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "GOBIERNO REGIONAL REGIÓN METROPOLITANA DE SANTIAGO",
+     "monto": 163442535000
+    },
+    {
+     "nombre": "GOBIERNO REGIONAL REGIÓN DE LOS LAGOS",
+     "monto": 123630947000
+    },
+    {
+     "nombre": "GOBIERNO REGIONAL REGIÓN DE LA ARAUCANÍA",
+     "monto": 114897959000
+    },
+    {
+     "nombre": "GOBIERNO REGIONAL REGIÓN DEL BIOBÍO",
+     "monto": 92806695000
+    },
+    {
+     "nombre": "GOBIERNO REGIONAL REGIÓN DEL MAULE",
+     "monto": 92673339000
+    }
+   ]
+  },
+  {
+   "codigo": "21",
+   "nombre": "Desarrollo Social y Familia",
+   "aprobado": 1394032662000,
+   "vigente": 1360030331000,
+   "ejecutado": 1025614493000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 726790917000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 183626788000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 69218519000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 38252278000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 3314104000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 3200282000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 685062000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 526543000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SERVICIO NACIONAL DE PROTECCIÓN ESPECIALIZADA A LA NIÑEZ Y ADOLESCENCIA",
+     "monto": 444883758000
+    },
+    {
+     "nombre": "INGRESO ÉTICO FAMILIAR Y SISTEMA CHILE SOLIDARIO",
+     "monto": 86140349000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DE SERVICIOS SOCIALES",
+     "monto": 67938769000
+    },
+    {
+     "nombre": "PROGRAMAS DE CUIDADO ALTERNATIVO DE ADMINISTRACION DIRECTA",
+     "monto": 63849811000
+    },
+    {
+     "nombre": "CORPORACIÓN NACIONAL DE DESARROLLO INDÍGENA",
+     "monto": 59363710000
+    }
+   ]
+  },
+  {
+   "codigo": "05",
+   "nombre": "Interior",
+   "aprobado": 672136192000,
+   "vigente": 1056778144000,
+   "ejecutado": 803913287000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 461485569000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 172061028000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 116150476000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 43438022000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 8022586000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 1842032000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 886729000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 26845000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SUBSECRETARÍA DEL INTERIOR",
+     "monto": 308304606000
+    },
+    {
+     "nombre": "PROGRAMAS DE DESARROLLO LOCAL",
+     "monto": 229109433000
+    },
+    {
+     "nombre": "SERVICIO NACIONAL PARA PREVENCIÓN Y REHABILITACIÓN CONSUMO DE DROGAS Y ALCOHOL",
+     "monto": 72922920000
+    },
+    {
+     "nombre": "SERVICIO DE GOBIERNO INTERIOR",
+     "monto": 43665980000
+    },
+    {
+     "nombre": "BOMBEROS DE CHILE",
+     "monto": 41197715000
+    }
+   ]
+  },
+  {
+   "codigo": "08",
+   "nombre": "Hacienda",
+   "aprobado": 703019751000,
+   "vigente": 726695623000,
+   "ejecutado": 653624020000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 506668238000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 88651691000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 21538822000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 20662941000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 13213576000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 2725399000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 163353000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SERVICIO DE IMPUESTOS INTERNOS",
+     "monto": 280591263000
+    },
+    {
+     "nombre": "SERVICIO NACIONAL DE ADUANAS",
+     "monto": 102526425000
+    },
+    {
+     "nombre": "SERVICIO DE TESORERÍAS",
+     "monto": 88565937000
+    },
+    {
+     "nombre": "COMISIÓN PARA EL MERCADO FINANCIERO",
+     "monto": 44552198000
+    },
+    {
+     "nombre": "CONSEJO DE DEFENSA DEL ESTADO",
+     "monto": 29947211000
+    }
+   ]
+  },
+  {
+   "codigo": "03",
+   "nombre": "Poder Judicial",
+   "aprobado": 752063156000,
+   "vigente": 772891051000,
+   "ejecutado": 651156456000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 557181567000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 76261321000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 15427466000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 2286102000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "PODER JUDICIAL",
+     "monto": 496871891000
+    },
+    {
+     "nombre": "CORPORACIÓN ADMINISTRATIVA DEL PODER JUDICIAL",
+     "monto": 117722454000
+    },
+    {
+     "nombre": "UNIDADES DE APOYO A TRIBUNALES",
+     "monto": 32596563000
+    },
+    {
+     "nombre": "ACADEMIA JUDICIAL",
+     "monto": 3965548000
+    }
+   ]
+  },
+  {
+   "codigo": "13",
+   "nombre": "Agricultura",
+   "aprobado": 744319816000,
+   "vigente": 843533622000,
+   "ejecutado": 648851878000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 280930688000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 136415573000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 127372634000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 85805418000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 11042009000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 5341905000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 1640248000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 303403000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "INSTITUTO DE DESARROLLO AGROPECUARIO",
+     "monto": 215727496000
+    },
+    {
+     "nombre": "PROGRAMA DE MANEJO DEL FUEGO",
+     "monto": 119159393000
+    },
+    {
+     "nombre": "SERVICIO AGRÍCOLA Y GANADERO",
+     "monto": 65524404000
+    },
+    {
+     "nombre": "VIGILANCIA Y CONTROL SILVOAGRÍCOLA",
+     "monto": 34281048000
+    },
+    {
+     "nombre": "INVESTIGACIÓN E INNOVACIÓN TECNOLÓGICA SILVOAGROPECUARIA",
+     "monto": 32691705000
+    }
+   ]
+  },
+  {
+   "codigo": "07",
+   "nombre": "Economía, Fomento y Turismo",
+   "aprobado": 634337451000,
+   "vigente": 619604231000,
+   "ejecutado": 417264451000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 186241098000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 175317065000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 34622523000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 12000100000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 4918226000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 3192113000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 639966000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 333360000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "CORPORACIÓN DE FOMENTO DE LA PRODUCCIÓN",
+     "monto": 87536344000
+    },
+    {
+     "nombre": "SERVICIO DE COOPERACIÓN TÉCNICA",
+     "monto": 56975102000
+    },
+    {
+     "nombre": "INSTITUTO NACIONAL DE ESTADÍSTICAS",
+     "monto": 46732867000
+    },
+    {
+     "nombre": "SERVICIO NACIONAL DE PESCA Y ACUICULTURA",
+     "monto": 36583218000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DE ECONOMÍA Y EMPRESAS DE MENOR TAMAÑO",
+     "monto": 33474875000
+    }
+   ]
+  },
+  {
+   "codigo": "30",
+   "nombre": "Ciencia, Tecnología, Conocimiento e Innovación",
+   "aprobado": 575317035000,
+   "vigente": 549373449000,
+   "ejecutado": 385943377000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 353104424000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 21922092000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 5502217000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 4605688000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 808956000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "AGENCIA NACIONAL DE INVESTIGACIÓN Y DESARROLLO",
+     "monto": 336450855000
+    },
+    {
+     "nombre": "CAPACIDADES TECNOLÓGICAS",
+     "monto": 22605228000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DE CIENCIA, TECNOLOGÍA, CONOCIMIENTO E INNOVACIÓN",
+     "monto": 14982887000
+    },
+    {
+     "nombre": "INICIATIVA CIENTÍFICA MILENIO",
+     "monto": 11259822000
+    },
+    {
+     "nombre": "SECRETARÍA EJECUTIVA CONSEJO NACIONAL DE CTCI",
+     "monto": 337696000
+    }
+   ]
+  },
+  {
+   "codigo": "29",
+   "nombre": "Culturas, Artes y Patrimonio",
+   "aprobado": 443342054000,
+   "vigente": 394585446000,
+   "ejecutado": 298286006000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 155188153000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 86743495000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 26077016000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 24096484000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 5700724000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 480134000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "FONDOS CULTURALES Y ARTÍSTICOS",
+     "monto": 67585650000
+    },
+    {
+     "nombre": "SERVICIO NACIONAL DEL PATRIMONIO CULTURAL",
+     "monto": 54218776000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DE LAS CULTURAS Y LAS ARTES",
+     "monto": 43305565000
+    },
+    {
+     "nombre": "INSTITUCIONES COLABORADORAS EN EL ACCESO AL ARTE Y LA CULTURA",
+     "monto": 31913013000
+    },
+    {
+     "nombre": "FOMENTO A LAS ORGANIZACIONES Y AL DESARROLLO CULTURAL",
+     "monto": 26860090000
+    }
+   ]
+  },
+  {
+   "codigo": "23",
+   "nombre": "Ministerio Público (Fiscalía)",
+   "aprobado": 294166601000,
+   "vigente": 303565028000,
+   "ejecutado": 261877416000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 206885409000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 40459183000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 10629632000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 2311993000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 1590972000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 227000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "MINISTERIO PÚBLICO",
+     "monto": 261877416000
+    }
+   ]
+  },
+  {
+   "codigo": "26",
+   "nombre": "Deporte",
+   "aprobado": 190985077000,
+   "vigente": 187763690000,
+   "ejecutado": 137483653000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 55082758000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 49184961000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 23421173000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 4458093000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 3520387000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 1816281000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "INSTITUTO NACIONAL DE DEPORTES",
+     "monto": 84890531000
+    },
+    {
+     "nombre": "GESTIÓN DE RECINTOS DEPORTIVOS",
+     "monto": 22033860000
+    },
+    {
+     "nombre": "CRECER EN MOVIMIENTO",
+     "monto": 7428325000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DEL DEPORTE",
+     "monto": 7254007000
+    },
+    {
+     "nombre": "DEPORTE Y PARTICIPACIÓN SOCIAL",
+     "monto": 6871952000
+    }
+   ]
+  },
+  {
+   "codigo": "04",
+   "nombre": "Contraloría General de la República",
+   "aprobado": 117172266000,
+   "vigente": 134777649000,
+   "ejecutado": 106167424000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 90652059000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 11857609000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 3642477000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 15279000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "CONTRALORÍA GENERAL DE LA REPÚBLICA",
+     "monto": 105327622000
+    },
+    {
+     "nombre": "FORTALECIMIENTO SISREC",
+     "monto": 839802000
+    }
+   ]
+  },
+  {
+   "codigo": "24",
+   "nombre": "Energía",
+   "aprobado": 155648822000,
+   "vigente": 150714185000,
+   "ejecutado": 98600393000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 43387321000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 41510631000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 8723844000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 3111479000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 1457743000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 378401000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 30974000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SUBSECRETARÍA DE ENERGÍA",
+     "monto": 51290220000
+    },
+    {
+     "nombre": "SUPERINTENDENCIA DE ELECTRICIDAD Y COMBUSTIBLES",
+     "monto": 16667987000
+    },
+    {
+     "nombre": "COMISIÓN CHILENA DE ENERGÍA NUCLEAR",
+     "monto": 12478264000
+    },
+    {
+     "nombre": "PLAN DE ACCIÓN DE EFICIENCIA ENERGÉTICA",
+     "monto": 6943398000
+    },
+    {
+     "nombre": "COMISIÓN NACIONAL DE ENERGÍA",
+     "monto": 6811899000
+    }
+   ]
+  },
+  {
+   "codigo": "06",
+   "nombre": "Relaciones Exteriores",
+   "aprobado": 107790965000,
+   "vigente": 105077833000,
+   "ejecutado": 88901341000,
+   "ejecutadoUsd": 152224000,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 61801263000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 13237958000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 8437071000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 4122189000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 1302860000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SECRETARÍA Y ADMINISTRACIÓN GENERAL Y SERVICIO EXTERIOR",
+     "monto": 38548249000
+    },
+    {
+     "nombre": "DIRECCIÓN GENERAL DE PROMOCIÓN DE EXPORTACIONES",
+     "monto": 22649757000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DE RELACIONES ECONÓMICAS INTERNACIONALES",
+     "monto": 9540529000
+    },
+    {
+     "nombre": "AGENCIA CHILENA DE COOPERACIÓN INTERNACIONAL PARA EL DESARROLLO",
+     "monto": 7683355000
+    },
+    {
+     "nombre": "INSTITUTO ANTÁRTICO CHILENO",
+     "monto": 6277277000
+    }
+   ]
+  },
+  {
+   "codigo": "27",
+   "nombre": "Mujer y Equidad de Género",
+   "aprobado": 90752089000,
+   "vigente": 90462109000,
+   "ejecutado": 80661356000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 54793266000
+    },
+    {
+     "nombre": "Personal",
+     "monto": 22010891000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 3373810000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 240463000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 229926000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 13000000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SERVICIO NACIONAL DE LA MUJER Y LA EQUIDAD DE GÉNERO",
+     "monto": 30351727000
+    },
+    {
+     "nombre": "PREVENCIÓN Y ATENCIÓN DE VIOLENCIA CONTRA LAS MUJERES",
+     "monto": 27314619000
+    },
+    {
+     "nombre": "MUJER Y TRABAJO",
+     "monto": 15011962000
+    },
+    {
+     "nombre": "SUBSECRETARÍA DE LA MUJER Y LA EQUIDAD DE GÉNERO",
+     "monto": 7983048000
+    }
+   ]
+  },
+  {
+   "codigo": "25",
+   "nombre": "Medio Ambiente",
+   "aprobado": 96583949000,
+   "vigente": 96380886000,
+   "ejecutado": 72329331000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 53544623000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 9737048000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 7801986000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 705099000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 500887000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 39688000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SUBSECRETARÍA DEL MEDIO AMBIENTE",
+     "monto": 24761629000
+    },
+    {
+     "nombre": "SERVICIO DE EVALUACIÓN AMBIENTAL",
+     "monto": 17756349000
+    },
+    {
+     "nombre": "SUPERINTENDENCIA DEL MEDIO AMBIENTE",
+     "monto": 14341511000
+    },
+    {
+     "nombre": "SERVICIO DE BIODIVERSIDAD Y ÁREAS PROTEGIDAS",
+     "monto": 10222905000
+    },
+    {
+     "nombre": "DESARROLLO SOSTENIBLE",
+     "monto": 4246280000
+    }
+   ]
+  },
+  {
+   "codigo": "17",
+   "nombre": "Minería",
+   "aprobado": 54672888000,
+   "vigente": 54446065000,
+   "ejecutado": 42252705000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 31728373000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 6069629000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 1742401000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 1460789000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 924192000
+    },
+    {
+     "nombre": "Transferencias para inversión",
+     "monto": 327321000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SERVICIO NACIONAL DE GEOLOGÍA Y MINERÍA",
+     "monto": 16941075000
+    },
+    {
+     "nombre": "SECRETARÍA Y ADMINISTRACIÓN GENERAL",
+     "monto": 7138972000
+    },
+    {
+     "nombre": "PROGRAMA DE SEGURIDAD MINERA",
+     "monto": 5362482000
+    },
+    {
+     "nombre": "COMISIÓN CHILENA DEL COBRE",
+     "monto": 5066678000
+    },
+    {
+     "nombre": "PLAN NACIONAL DE GEOLOGÍA",
+     "monto": 3725924000
+    }
+   ]
+  },
+  {
+   "codigo": "28",
+   "nombre": "Servicio Electoral",
+   "aprobado": 39000477000,
+   "vigente": 38834058000,
+   "ejecutado": 32483208000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 15186148000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 13602813000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 3458568000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 175888000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 52864000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 6927000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SERVICIO ELECTORAL",
+     "monto": 32483208000
+    }
+   ]
+  },
+  {
+   "codigo": "20",
+   "nombre": "Secretaría General de Gobierno",
+   "aprobado": 40482894000,
+   "vigente": 38159390000,
+   "ejecutado": 29235545000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 17358432000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 9216699000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 2383317000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 273580000
+    },
+    {
+     "nombre": "Intereses",
+     "monto": 3517000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SECRETARÍA GENERAL DE GOBIERNO",
+     "monto": 21110149000
+    },
+    {
+     "nombre": "CONSEJO NACIONAL DE TELEVISIÓN",
+     "monto": 8125396000
+    }
+   ]
+  },
+  {
+   "codigo": "14",
+   "nombre": "Bienes Nacionales",
+   "aprobado": 38463740000,
+   "vigente": 36917107000,
+   "ejecutado": 28457429000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 21745683000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 5646481000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 418995000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 325114000
+    },
+    {
+     "nombre": "Otros gastos",
+     "monto": 170646000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 150510000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SUBSECRETARÍA DE BIENES NACIONALES",
+     "monto": 14104014000
+    },
+    {
+     "nombre": "ADMINISTRACIÓN DE BIENES",
+     "monto": 7797306000
+    },
+    {
+     "nombre": "REGULARIZACIÓN DE LA PROPIEDAD RAÍZ",
+     "monto": 3442212000
+    },
+    {
+     "nombre": "CATASTRO",
+     "monto": 3113897000
+    }
+   ]
+  },
+  {
+   "codigo": "01",
+   "nombre": "Presidencia de la República",
+   "aprobado": 23549997000,
+   "vigente": 23029049000,
+   "ejecutado": 19730474000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 10038077000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 5553908000
+    },
+    {
+     "nombre": "Transferencias y subsidios",
+     "monto": 3889580000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 161870000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 87039000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "PRESIDENCIA DE LA REPÚBLICA",
+     "monto": 19730474000
+    }
+   ]
+  },
+  {
+   "codigo": "22",
+   "nombre": "Secretaría General de la Presidencia",
+   "aprobado": 12290080000,
+   "vigente": 11810089000,
+   "ejecutado": 8982275000,
+   "ejecutadoUsd": 0,
+   "porTipo": [
+    {
+     "nombre": "Personal",
+     "monto": 7586479000
+    },
+    {
+     "nombre": "Bienes y servicios",
+     "monto": 988337000
+    },
+    {
+     "nombre": "Pensiones y otras prestaciones",
+     "monto": 394138000
+    },
+    {
+     "nombre": "Inversión y equipamiento",
+     "monto": 13321000
+    }
+   ],
+   "programas": [
+    {
+     "nombre": "SECRETARÍA GENERAL DE LA PRESIDENCIA DE LA REPÚBLICA",
+     "monto": 7565851000
+    },
+    {
+     "nombre": "CONSEJO DE AUDITORÍA INTERNA GENERAL DE GOBIERNO",
+     "monto": 1416424000
+    }
+   ]
+  }
+ ]
+}

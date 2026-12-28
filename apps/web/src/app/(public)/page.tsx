@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
 import { BrandMark } from "@/components/layout/Logo"
-import { ArrowRight, Building2, GraduationCap, HeartPulse } from "lucide-react"
+import { ArrowRight, Building2, GraduationCap, HeartPulse, Landmark } from "lucide-react"
 
 const compromisos = [
     { nombre: "Fuente", detalle: "De qué organismo viene el dato y dónde revisarlo." },
@@ -10,6 +10,12 @@ const compromisos = [
 ]
 
 const secciones = [
+    {
+        href: "/datos/presupuesto",
+        icon: Landmark,
+        titulo: "¿Dónde va la plata?",
+        texto: "Cuánto ha gastado cada ministerio en el año y en qué, según DIPRES.",
+    },
     {
         href: "/datos/compras",
         icon: Building2,
@@ -70,7 +76,7 @@ export default function Home() {
             <section className="border-t bg-muted">
                 <div className="container mx-auto px-4 py-16">
                     <h2 className="text-3xl tracking-tight mb-8">Explora los datos</h2>
-                    <div className="grid md:grid-cols-3 gap-4">
+                    <div className="grid md:grid-cols-2 gap-4">
                         {secciones.map(({ href, icon: Icon, titulo, texto }) => (
                             <Link
                                 key={href}
