@@ -15,6 +15,7 @@
     "etl:simce": "npm run etl:simce --workspace=packages/etl --",
     "etl:urgencias": "npm run etl:urgencias --workspace=packages/etl --",
     "etl:fondo-comun": "npm run etl:fondo-comun --workspace=packages/etl --",
+    "etl:agua-dga": "npm run etl:agua-dga --workspace=packages/etl --",
     "etl:discovery": "npm run etl:discovery --workspace=packages/etl"
   }
 }

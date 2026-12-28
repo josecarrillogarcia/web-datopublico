@@ -11,6 +11,7 @@
     "etl:simce": "tsx src/etls/simce/index.ts",
     "etl:urgencias": "tsx src/etls/urgencias/index.ts",
     "etl:fondo-comun": "tsx src/etls/fondo-comun/index.ts",
+    "etl:agua-dga": "tsx src/etls/agua-dga/index.ts",
     "etl:discovery": "tsx src/etls/legislativo/discovery.ts",
     "etl:diputados": "tsx src/etls/legislativo/diputados.ts",
     "etl:senado": "tsx src/etls/legislativo/senado.ts",

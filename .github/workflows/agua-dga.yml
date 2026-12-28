@@ -1,0 +1,54 @@
+name: Agua, Laboratorio Ambiental DGA
+
+# Baja cada lunes el catálogo de informes del Laboratorio Ambiental de la DGA
+# (agua de río en el Maipo y el Mapocho) y, si hay datos nuevos, abre un pull request
+# con apps/web/src/data/agua/laboratorio-dga.json. No publica: una persona revisa y une.
+on:
+  schedule:
+    - cron: '0 12 * * 1'     # Lunes, 9:00 en Chile (8:00 en invierno)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: agua-dga
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      RAMA: datos/agua-dga
+      ARCHIVO: apps/web/src/data/agua/laboratorio-dga.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run test --workspace=packages/etl -- src/etls/agua-dga
+      - name: Bajar el catálogo de la DGA
+        run: npm run etl:agua-dga
+      - name: Abrir o actualizar el pull request si cambió algo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- "$ARCHIVO")" ]; then
+            echo "Sin cambios en el catálogo de la DGA."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$RAMA"
+          git add -- "$ARCHIVO"
+          git commit -m "Agua: catálogo del Laboratorio Ambiental DGA al $(date -u +%F)"
+          git push --force origin "$RAMA"
+          if [ -z "$(gh pr list --head "$RAMA" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$RAMA" --base "${{ github.event.repository.default_branch }}" \
+              --title "Agua: nuevos datos del Laboratorio Ambiental DGA" \
+              --body "Actualización automática del catálogo de informes del Laboratorio Ambiental de la DGA. Revisa el resumen del paso \"Bajar el catálogo de la DGA\" en el registro de la ejecución antes de unir."
+          fi
