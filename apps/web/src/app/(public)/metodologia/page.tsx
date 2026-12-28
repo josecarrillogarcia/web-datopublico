@@ -22,11 +22,14 @@ export default function MetodologiaPage() {
             <section id="fuentes" className="scroll-mt-24 space-y-4 leading-relaxed">
                 <h2 className="text-3xl">Fuentes</h2>
                 <p>
-                    Hoy trabajamos con dos fuentes. La primera son los archivos mensuales de órdenes de compra que publica la <strong>Dirección ChileCompra</strong> en{" "}
+                    Hoy trabajamos con tres fuentes. La primera son los archivos mensuales de órdenes de compra que publica la <strong>Dirección ChileCompra</strong> en{" "}
                     <a href="https://datos-abiertos.chilecompra.cl/descargas" target="_blank" rel="noopener noreferrer" className={enlace}>Datos Abiertos</a>. Son las órdenes emitidas en Mercado Público, el sistema de compras del Estado.
                 </p>
                 <p>
-                    La segunda es la <a href="https://www.dipres.gob.cl/597/w3-multipropertyvalues-25910-37782.html" target="_blank" rel="noopener noreferrer" className={enlace}>ejecución presupuestaria</a> que publica cada mes la <strong>Dirección de Presupuestos</strong> (DIPRES): cuánto tenía cada institución para el año y cuánto ha gastado.
+                    La segunda son los archivos de licitaciones del mismo sitio, con las ofertas que recibió cada una.
+                </p>
+                <p>
+                    La tercera es la <a href="https://www.dipres.gob.cl/597/w3-multipropertyvalues-25910-37782.html" target="_blank" rel="noopener noreferrer" className={enlace}>ejecución presupuestaria</a> que publica cada mes la <strong>Dirección de Presupuestos</strong> (DIPRES): cuánto tenía cada institución para el año y cuánto ha gastado.
                 </p>
                 <p>
                     Cuando sumemos otra fuente, la agregaremos a esta página.
@@ -59,6 +62,33 @@ export default function MetodologiaPage() {
                     El código es público y se puede revisar en{" "}
                     <a href="https://github.com/josecarrillogarcia/web-datopublico" target="_blank" rel="noopener noreferrer" className={enlace}>GitHub</a>.
                 </p>
+            </section>
+
+            <section id="licitaciones" className="scroll-mt-24 space-y-4 leading-relaxed">
+                <h2 className="text-3xl">Qué hacemos con las licitaciones</h2>
+                <ol className="list-decimal pl-5 space-y-3 marker:font-mono marker:text-primary">
+                    <li>
+                        <strong>Qué contamos.</strong> Las licitaciones públicas adjudicadas, una sola vez cada una, en el mes en que se publicaron. En las privadas el organismo invita a unos pocos proveedores, así que no son comparables.
+                    </li>
+                    <li>
+                        <strong>Oferente.</strong> Es cada RUT distinto que presentó una oferta, aunque se la hayan rechazado o haya ofertado solo por una parte de lo licitado.
+                    </li>
+                    <li>
+                        <strong>Periodo.</strong> Usamos doce meses y dejamos fuera los más recientes, porque muchas de esas licitaciones todavía no tienen resultado.
+                    </li>
+                    <li>
+                        <strong>Rubro y tamaño.</strong> Son los que informa ChileCompra. Una licitación que compra cosas de varios rubros se cuenta en cada uno, así que los rubros no se pueden sumar. Mostramos los que tienen al menos 500 licitaciones.
+                    </li>
+                    <li>
+                        <strong>Exclusiones.</strong> No contamos las compras del Congreso Nacional. El archivo de marzo de 2026 trae filas dañadas desde el origen: dejamos fuera las 262 licitaciones afectadas.
+                    </li>
+                    <li>
+                        <strong>Límites.</strong> El archivo no trae las licitaciones que no recibieron ofertas, y no sabemos por qué se presentó un solo oferente en cada caso.
+                    </li>
+                    <li>
+                        <strong>Revisión.</strong> Repetimos el conteo con un segundo programa, escrito aparte, y el número de oferentes coincidió en todas las licitaciones que publicamos.
+                    </li>
+                </ol>
             </section>
 
             <section id="presupuesto" className="scroll-mt-24 space-y-4 leading-relaxed">

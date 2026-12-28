@@ -1,0 +1,339 @@
+{
+ "desde": "2025-09",
+ "hasta": "2026-08",
+ "fuente": "https://datos-abiertos.chilecompra.cl/descargas",
+ "archivosActualizados": {
+  "primero": "2026-04-15T12:11:13.000Z",
+  "ultimo": "2026-11-30T22:08:59.000Z"
+ },
+ "descartadasPorDano": 262,
+ "conOferta": 93040,
+ "adjudicadas": 72483,
+ "desiertas": 11466,
+ "sinResultado": 6398,
+ "detenidas": 2693,
+ "unOferente": 15810,
+ "porOferentes": [
+  {
+   "nombre": "1 oferente",
+   "licitaciones": 15810
+  },
+  {
+   "nombre": "2 oferentes",
+   "licitaciones": 13776
+  },
+  {
+   "nombre": "3 a 5 oferentes",
+   "licitaciones": 24105
+  },
+  {
+   "nombre": "6 a 10 oferentes",
+   "licitaciones": 12215
+  },
+  {
+   "nombre": "Más de 10 oferentes",
+   "licitaciones": 6577
+  }
+ ],
+ "porTamano": [
+  {
+   "nombre": "Menos de 100 UTM",
+   "adjudicadas": 8717,
+   "unOferente": 2252
+  },
+  {
+   "nombre": "De 100 a 1.000 UTM",
+   "adjudicadas": 44607,
+   "unOferente": 9736
+  },
+  {
+   "nombre": "De 1.000 a 5.000 UTM",
+   "adjudicadas": 15110,
+   "unOferente": 3040
+  },
+  {
+   "nombre": "Más de 5.000 UTM",
+   "adjudicadas": 3672,
+   "unOferente": 744
+  },
+  {
+   "nombre": "Otros tipos",
+   "adjudicadas": 377,
+   "unOferente": 38
+  }
+ ],
+ "porSector": [
+  {
+   "nombre": "Salud",
+   "adjudicadas": 18255,
+   "unOferente": 4691
+  },
+  {
+   "nombre": "Fuerzas Armadas y de Orden",
+   "adjudicadas": 6501,
+   "unOferente": 1667
+  },
+  {
+   "nombre": "Municipalidades",
+   "adjudicadas": 28969,
+   "unOferente": 5968
+  },
+  {
+   "nombre": "Gobierno central y universidades",
+   "adjudicadas": 10993,
+   "unOferente": 2235
+  },
+  {
+   "nombre": "Judicial",
+   "adjudicadas": 485,
+   "unOferente": 83
+  },
+  {
+   "nombre": "Otros",
+   "adjudicadas": 1945,
+   "unOferente": 332
+  },
+  {
+   "nombre": "Sin sector informado",
+   "adjudicadas": 2468,
+   "unOferente": 388
+  },
+  {
+   "nombre": "Obras Públicas",
+   "adjudicadas": 2867,
+   "unOferente": 446
+  }
+ ],
+ "porRubro": [
+  {
+   "nombre": "Servicios de viajes, alimentación, alojamiento y entretenimiento",
+   "adjudicadas": 1357,
+   "unOferente": 492
+  },
+  {
+   "nombre": "Servicios básicos y de información pública",
+   "adjudicadas": 836,
+   "unOferente": 296
+  },
+  {
+   "nombre": "Servicios de cuidado personal y domésticos",
+   "adjudicadas": 664,
+   "unOferente": 227
+  },
+  {
+   "nombre": "Servicios de producción y fabricación industrial",
+   "adjudicadas": 1544,
+   "unOferente": 521
+  },
+  {
+   "nombre": "Servicios basados en ingeniería, ciencias sociales y tecnología de la información",
+   "adjudicadas": 1618,
+   "unOferente": 533
+  },
+  {
+   "nombre": "Servicios de transporte, almacenaje y correo",
+   "adjudicadas": 3417,
+   "unOferente": 1083
+  },
+  {
+   "nombre": "Salud, servicios sanitarios y alimentación",
+   "adjudicadas": 2718,
+   "unOferente": 826
+  },
+  {
+   "nombre": "Servicios financieros, pensiones y seguros",
+   "adjudicadas": 951,
+   "unOferente": 271
+  },
+  {
+   "nombre": "Servicios profesionales, administrativos y consultorías de gestión empresarial",
+   "adjudicadas": 7997,
+   "unOferente": 2128
+  },
+  {
+   "nombre": "Organizaciones y consultorías políticas, demográficas, económicas, sociales y de administración pública",
+   "adjudicadas": 914,
+   "unOferente": 235
+  },
+  {
+   "nombre": "Combustibles, lubricantes y anticorrosivos",
+   "adjudicadas": 518,
+   "unOferente": 132
+  },
+  {
+   "nombre": "Alimentos, bebidas y tabaco",
+   "adjudicadas": 967,
+   "unOferente": 244
+  },
+  {
+   "nombre": "Servicios de limpieza industrial",
+   "adjudicadas": 2097,
+   "unOferente": 478
+  },
+  {
+   "nombre": "Servicios agrícolas, pesqueros, forestales y relacionados con la fauna",
+   "adjudicadas": 995,
+   "unOferente": 224
+  },
+  {
+   "nombre": "Equipamiento para laboratorios",
+   "adjudicadas": 3315,
+   "unOferente": 668
+  },
+  {
+   "nombre": "Maquinaria para construcción y edificación",
+   "adjudicadas": 591,
+   "unOferente": 113
+  },
+  {
+   "nombre": "Vehículos y equipamiento en general",
+   "adjudicadas": 1877,
+   "unOferente": 353
+  },
+  {
+   "nombre": "Servicios editoriales, de diseño, publicidad, gráficos y artistas",
+   "adjudicadas": 1368,
+   "unOferente": 239
+  },
+  {
+   "nombre": "Tecnologías de la información, telecomunicaciones y radiodifusión",
+   "adjudicadas": 3910,
+   "unOferente": 660
+  },
+  {
+   "nombre": "Artículos para plantas y animales",
+   "adjudicadas": 636,
+   "unOferente": 104
+  },
+  {
+   "nombre": "Artículos para estructuras, obras y construcciones",
+   "adjudicadas": 3510,
+   "unOferente": 561
+  },
+  {
+   "nombre": "Equipamiento y suministros médicos",
+   "adjudicadas": 9713,
+   "unOferente": 1548
+  },
+  {
+   "nombre": "Educación, formación, entrenamiento y capacitación",
+   "adjudicadas": 1359,
+   "unOferente": 214
+  },
+  {
+   "nombre": "Servicios de construcción y mantenimiento",
+   "adjudicadas": 7705,
+   "unOferente": 1210
+  },
+  {
+   "nombre": "Servicios de defensa nacional, orden público y seguridad",
+   "adjudicadas": 1091,
+   "unOferente": 168
+  },
+  {
+   "nombre": "Equipos y suministros de defensa, orden público, protección y seguridad",
+   "adjudicadas": 1719,
+   "unOferente": 220
+  },
+  {
+   "nombre": "Equipamiento para el acondicionamiento, distribución y filtrado de fluidos",
+   "adjudicadas": 1188,
+   "unOferente": 147
+  },
+  {
+   "nombre": "Medicamentos y productos farmacéuticos",
+   "adjudicadas": 4152,
+   "unOferente": 498
+  },
+  {
+   "nombre": "Artículos eléctricos y de iluminación",
+   "adjudicadas": 1192,
+   "unOferente": 138
+  },
+  {
+   "nombre": "Productos químicos industriales",
+   "adjudicadas": 1116,
+   "unOferente": 127
+  },
+  {
+   "nombre": "Instrumentos musicales, juegos, juguetes, artesanías y materiales educativos",
+   "adjudicadas": 1546,
+   "unOferente": 173
+  },
+  {
+   "nombre": "Maquinaria para generación y distribución de energía",
+   "adjudicadas": 1074,
+   "unOferente": 110
+  },
+  {
+   "nombre": "Productos impresos y publicaciones",
+   "adjudicadas": 522,
+   "unOferente": 52
+  },
+  {
+   "nombre": "Maquinaria para fabricación y transformación industrial",
+   "adjudicadas": 690,
+   "unOferente": 68
+  },
+  {
+   "nombre": "Productos de papel",
+   "adjudicadas": 1034,
+   "unOferente": 98
+  },
+  {
+   "nombre": "Productos derivados de minerales, plantas y animales",
+   "adjudicadas": 1351,
+   "unOferente": 126
+  },
+  {
+   "nombre": "Equipos y suministros de imprenta, fotográficos y audiovisuales",
+   "adjudicadas": 612,
+   "unOferente": 57
+  },
+  {
+   "nombre": "Equipamiento para manejo y estiba de materiales",
+   "adjudicadas": 1265,
+   "unOferente": 111
+  },
+  {
+   "nombre": "Muebles y mobiliario",
+   "adjudicadas": 1325,
+   "unOferente": 112
+  },
+  {
+   "nombre": "Ropa, maletas y productos de aseo personal",
+   "adjudicadas": 1961,
+   "unOferente": 162
+  },
+  {
+   "nombre": "Artículos de fabricación y producción",
+   "adjudicadas": 1757,
+   "unOferente": 138
+  },
+  {
+   "nombre": "Equipos, suministros y accesorios deportivos y recreativos",
+   "adjudicadas": 982,
+   "unOferente": 77
+  },
+  {
+   "nombre": "Equipos, accesorios y suministros de oficina",
+   "adjudicadas": 1471,
+   "unOferente": 105
+  },
+  {
+   "nombre": "Herramientas y maquinaria en general",
+   "adjudicadas": 795,
+   "unOferente": 53
+  },
+  {
+   "nombre": "Equipos y suministros de limpieza",
+   "adjudicadas": 1019,
+   "unOferente": 62
+  },
+  {
+   "nombre": "Muebles, accesorios, electrodomésticos y productos electrónicos",
+   "adjudicadas": 1301,
+   "unOferente": 74
+  }
+ ]
+}

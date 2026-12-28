@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
 import { BrandMark } from "@/components/layout/Logo"
-import { ArrowRight, Building2, GraduationCap, HeartPulse, Landmark } from "lucide-react"
+import { ArrowRight, Building2, GraduationCap, HeartPulse, Landmark, Store } from "lucide-react"
 
 const compromisos = [
     { nombre: "Fuente", detalle: "De qué organismo viene el dato y dónde revisarlo." },
@@ -15,6 +15,12 @@ const secciones = [
         icon: Landmark,
         titulo: "¿Dónde va la plata?",
         texto: "Cuánto ha gastado cada ministerio en el año y en qué, según DIPRES.",
+    },
+    {
+        href: "/datos/licitaciones",
+        icon: Store,
+        titulo: "¿Quién compite?",
+        texto: "En cuántas licitaciones públicas se presentó un solo oferente.",
     },
     {
         href: "/datos/compras",
@@ -76,12 +82,12 @@ export default function Home() {
             <section className="border-t bg-muted">
                 <div className="container mx-auto px-4 py-16">
                     <h2 className="text-3xl tracking-tight mb-8">Explora los datos</h2>
-                    <div className="grid md:grid-cols-2 gap-4">
+                    <div className="grid md:grid-cols-6 gap-4">
                         {secciones.map(({ href, icon: Icon, titulo, texto }) => (
                             <Link
                                 key={href}
                                 href={href}
-                                className="group bg-card border rounded-xl p-6 hover:border-primary transition-colors"
+                                className="group bg-card border rounded-xl p-6 hover:border-primary transition-colors md:col-span-2 md:[&:nth-child(-n+2)]:col-span-3"
                             >
                                 <Icon className="w-6 h-6 text-primary mb-5" />
                                 <h3 className="text-lg font-semibold mb-2 flex items-center gap-2">

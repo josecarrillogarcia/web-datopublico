@@ -26,6 +26,11 @@ export function Footer() {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/datos/licitaciones" className="text-muted-foreground hover:text-primary transition-colors">
+                                    ¿Quién compite?
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/datos/compras" className="text-muted-foreground hover:text-primary transition-colors">
                                     Compras públicas
                                 </Link>
