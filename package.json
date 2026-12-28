@@ -12,6 +12,9 @@
     "etl:compras": "npm run etl:compras --workspace=packages/etl --",
     "etl:presupuesto": "npm run etl:presupuesto --workspace=packages/etl --",
     "etl:licitaciones": "npm run etl:licitaciones --workspace=packages/etl --",
+    "etl:simce": "npm run etl:simce --workspace=packages/etl --",
+    "etl:urgencias": "npm run etl:urgencias --workspace=packages/etl --",
+    "etl:fondo-comun": "npm run etl:fondo-comun --workspace=packages/etl --",
     "etl:discovery": "npm run etl:discovery --workspace=packages/etl"
   }
 }

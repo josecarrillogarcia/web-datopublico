@@ -1,5 +1,6 @@
 /** Cuenta cuántas empresas compiten en cada licitación pública de ChileCompra. */
 
+import { buscarComuna } from '../../lib/comunas.js';
 import { LectorCsv } from '../../lib/csv.js';
 import { esCongreso, nombreSector } from '../compras/resumen.js';
 
@@ -207,4 +208,20 @@ export function resumirLicitaciones(
   const conEstado = resumen.adjudicadas + resumen.desiertas + resumen.sinResultado + resumen.detenidas;
   if (conEstado !== conOferta.length) throw new Error('Hay licitaciones con un estado desconocido.');
   return resumen;
+}
+
+/** [adjudicadas, con un solo oferente] de cada municipalidad, por código de comuna. Sin corporaciones ni asociaciones. */
+export function porMunicipalidad(todas: Licitacion[]): Record<number, [number, number]> {
+  const salida: Record<number, [number, number]> = {};
+  for (const l of todas) {
+    if (l.estado !== 'Adjudicada' || /privada/i.test(l.tipo)) continue;
+    const nombre = /^(?:I\.? |ILUSTRE )?MUNICIPALIDAD (?:DE LA COMUNA )?(?:DE )?(.+?)(?: DEPTO COMUNAL)?$/i.exec(l.organismo)?.[1];
+    if (!nombre) continue;
+    const comuna = buscarComuna(nombre) ?? buscarComuna(nombre.replace(/^LAS /i, '')) ?? buscarComuna(nombre.replace(/PAIN$/i, 'PAINE'));
+    if (!comuna) throw new Error(`Municipalidad desconocida: ${l.organismo}`);
+    const cuenta = (salida[comuna.codigo] ??= [0, 0]);
+    cuenta[0] += 1;
+    if (l.oferentes.size === 1) cuenta[1] += 1;
+  }
+  return salida;
 }

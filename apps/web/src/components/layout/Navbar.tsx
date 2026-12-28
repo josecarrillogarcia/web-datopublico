@@ -2,15 +2,17 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
-import { Menu, X, Users, ChevronDown, Building2, HeartPulse, GraduationCap, Landmark, Store } from "lucide-react"
-import { useState } from "react"
+import { Menu, X, Users, ChevronDown } from "lucide-react"
+import { Fragment, useState } from "react"
 import { Logo } from "@/components/layout/Logo"
+import { TEMAS } from "@/lib/secciones"
 import { SearchCommand } from "@/components/layout/SearchCommand"
 import { ModeToggle } from "@/components/ui/ModeToggle"
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
+    DropdownMenuLabel,
     DropdownMenuTrigger,
 } from "@/components/ui/DropdownMenu"
 
@@ -38,37 +40,20 @@ export function Navbar() {
                             <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors focus:outline-none">
                                 Datos <ChevronDown className="w-4 h-4" />
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="start" className="w-56">
-                                <DropdownMenuItem asChild>
-                                    <Link href="/datos/presupuesto" className="flex items-center gap-2 cursor-pointer">
-                                        <Landmark className="w-4 h-4 text-primary" />
-                                        <span>¿Dónde va la plata?</span>
-                                    </Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
-                                    <Link href="/datos/licitaciones" className="flex items-center gap-2 cursor-pointer">
-                                        <Store className="w-4 h-4 text-primary" />
-                                        <span>¿Quién compite?</span>
-                                    </Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
-                                    <Link href="/datos/compras" className="flex items-center gap-2 cursor-pointer">
-                                        <Building2 className="w-4 h-4 text-primary" />
-                                        <span>Compras Públicas</span>
-                                    </Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
-                                    <Link href="/datos/salud" className="flex items-center gap-2 cursor-pointer">
-                                        <HeartPulse className="w-4 h-4 text-primary" />
-                                        <span>Salud</span>
-                                    </Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
-                                    <Link href="/datos/educacion" className="flex items-center gap-2 cursor-pointer">
-                                        <GraduationCap className="w-4 h-4 text-primary" />
-                                        <span>Educación</span>
-                                    </Link>
-                                </DropdownMenuItem>
+                            <DropdownMenuContent align="start" className="w-64">
+                                {TEMAS.map(({ tema, secciones }) => (
+                                    <Fragment key={tema}>
+                                        <DropdownMenuLabel className="text-xs text-muted-foreground">{tema}</DropdownMenuLabel>
+                                        {secciones.map(({ href, icon: Icon, titulo }) => (
+                                            <DropdownMenuItem key={href} asChild>
+                                                <Link href={href} className="flex items-center gap-2 cursor-pointer">
+                                                    <Icon className="w-4 h-4 text-primary" />
+                                                    <span>{titulo}</span>
+                                                </Link>
+                                            </DropdownMenuItem>
+                                        ))}
+                                    </Fragment>
+                                ))}
                             </DropdownMenuContent>
                         </DropdownMenu>
 
@@ -104,7 +89,7 @@ export function Navbar() {
 
             {/* Mobile Navigation */}
             {isMenuOpen && (
-                <div className="md:hidden border-t bg-background p-4 space-y-4 animate-in slide-in-from-top-5">
+                <div className="md:hidden border-t bg-background p-4 space-y-4 max-h-[calc(100dvh-4rem)] overflow-y-auto animate-in slide-in-from-top-5">
                     <div className="flex flex-col gap-4">
                         <Link
                             href="/"
@@ -114,44 +99,21 @@ export function Navbar() {
                             Inicio
                         </Link>
 
-                        <div className="space-y-2 pl-2">
-                            <div className="text-sm font-semibold text-foreground px-2">Datos</div>
-                            <Link
-                                href="/datos/presupuesto"
-                                className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted rounded-md pl-4"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                <Landmark className="w-4 h-4" /> ¿Dónde va la plata?
-                            </Link>
-                            <Link
-                                href="/datos/licitaciones"
-                                className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted rounded-md pl-4"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                <Store className="w-4 h-4" /> ¿Quién compite?
-                            </Link>
-                            <Link
-                                href="/datos/compras"
-                                className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted rounded-md pl-4"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                <Building2 className="w-4 h-4" /> Compras Públicas
-                            </Link>
-                            <Link
-                                href="/datos/salud"
-                                className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted rounded-md pl-4"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                <HeartPulse className="w-4 h-4" /> Salud
-                            </Link>
-                            <Link
-                                href="/datos/educacion"
-                                className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted rounded-md pl-4"
-                                onClick={() => setIsMenuOpen(false)}
-                            >
-                                <GraduationCap className="w-4 h-4" /> Educación
-                            </Link>
-                        </div>
+                        {TEMAS.map(({ tema, secciones }) => (
+                            <div key={tema} className="space-y-1 pl-2">
+                                <div className="text-sm font-semibold text-foreground px-2">{tema}</div>
+                                {secciones.map(({ href, icon: Icon, titulo }) => (
+                                    <Link
+                                        key={href}
+                                        href={href}
+                                        className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted rounded-md pl-4"
+                                        onClick={() => setIsMenuOpen(false)}
+                                    >
+                                        <Icon className="w-4 h-4" /> {titulo}
+                                    </Link>
+                                ))}
+                            </div>
+                        ))}
 
                         <Link
                             href="/estudios"

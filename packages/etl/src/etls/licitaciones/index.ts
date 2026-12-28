@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
-import { LectorLicitaciones, resumirLicitaciones, type Licitacion } from './resumen.js';
+import { LectorLicitaciones, porMunicipalidad, resumirLicitaciones, type Licitacion } from './resumen.js';
 
 const BASE = 'https://transparenciachc.blob.core.windows.net/lic-da';
 const FUENTE = 'https://datos-abiertos.chilecompra.cl/descargas';
@@ -77,4 +77,5 @@ const resumen = resumirLicitaciones([...licitaciones.values()], {
   descartadasPorDano,
 });
 await writeFile(`${DESTINO}${meses[11]}.json`, JSON.stringify(resumen, null, 1) + '\n');
+await writeFile(`${DESTINO}comunas.json`, JSON.stringify(porMunicipalidad([...licitaciones.values()])) + '\n');
 console.log(`${resumen.adjudicadas} adjudicadas, ${resumen.unOferente} con un solo oferente (${((resumen.unOferente / resumen.adjudicadas) * 100).toFixed(1)}%)`);

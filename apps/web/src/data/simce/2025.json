@@ -1,0 +1,307 @@
+{
+ "anio": 2025,
+ "fuente": "https://informacionestadistica.agenciaeducacion.cl/#/bases",
+ "versionBase": "2026-06-22",
+ "resultados": [
+  {
+   "grado": "4° básico",
+   "prueba": "Lectura",
+   "promedio": 276,
+   "estudiantes": 210798,
+   "niveles": {
+    "insuficiente": 26.8,
+    "elemental": 25.5,
+    "adecuado": 47.7
+   },
+   "porGrupo": [
+    {
+     "grupo": "Bajo",
+     "insuficiente": 39.6,
+     "elemental": 26.5,
+     "adecuado": 33.9
+    },
+    {
+     "grupo": "Medio bajo",
+     "insuficiente": 33.3,
+     "elemental": 26.7,
+     "adecuado": 40
+    },
+    {
+     "grupo": "Medio",
+     "insuficiente": 27,
+     "elemental": 26.1,
+     "adecuado": 46.8
+    },
+    {
+     "grupo": "Medio alto",
+     "insuficiente": 21,
+     "elemental": 25.4,
+     "adecuado": 53.6
+    },
+    {
+     "grupo": "Alto",
+     "insuficiente": 11.8,
+     "elemental": 20.6,
+     "adecuado": 67.6
+    }
+   ],
+   "historia": [
+    {
+     "anio": 2023,
+     "promedio": 272
+    },
+    {
+     "anio": 2024,
+     "promedio": 278
+    }
+   ]
+  },
+  {
+   "grado": "4° básico",
+   "prueba": "Matemática",
+   "promedio": 262,
+   "estudiantes": 213528,
+   "niveles": {
+    "insuficiente": 35.5,
+    "elemental": 38.5,
+    "adecuado": 26
+   },
+   "porGrupo": [
+    {
+     "grupo": "Bajo",
+     "insuficiente": 50.7,
+     "elemental": 35.1,
+     "adecuado": 14.2
+    },
+    {
+     "grupo": "Medio bajo",
+     "insuficiente": 43.9,
+     "elemental": 37.4,
+     "adecuado": 18.8
+    },
+    {
+     "grupo": "Medio",
+     "insuficiente": 36.8,
+     "elemental": 39.7,
+     "adecuado": 23.5
+    },
+    {
+     "grupo": "Medio alto",
+     "insuficiente": 28.7,
+     "elemental": 41.5,
+     "adecuado": 29.8
+    },
+    {
+     "grupo": "Alto",
+     "insuficiente": 13.4,
+     "elemental": 35.6,
+     "adecuado": 51
+    }
+   ],
+   "historia": [
+    {
+     "anio": 2023,
+     "promedio": 259
+    },
+    {
+     "anio": 2024,
+     "promedio": 264
+    }
+   ]
+  },
+  {
+   "grado": "8° básico",
+   "prueba": "Lectura",
+   "promedio": 238,
+   "estudiantes": 217754,
+   "niveles": {
+    "insuficiente": 42.1,
+    "elemental": 38.9,
+    "adecuado": 19.1
+   },
+   "porGrupo": [
+    {
+     "grupo": "Bajo",
+     "insuficiente": 60,
+     "elemental": 31.6,
+     "adecuado": 8.4
+    },
+    {
+     "grupo": "Medio bajo",
+     "insuficiente": 53,
+     "elemental": 35.2,
+     "adecuado": 11.8
+    },
+    {
+     "grupo": "Medio",
+     "insuficiente": 42.2,
+     "elemental": 40.5,
+     "adecuado": 17.2
+    },
+    {
+     "grupo": "Medio alto",
+     "insuficiente": 31.8,
+     "elemental": 43.5,
+     "adecuado": 24.6
+    },
+    {
+     "grupo": "Alto",
+     "insuficiente": 15.6,
+     "elemental": 41.5,
+     "adecuado": 42.9
+    }
+   ],
+   "historia": []
+  },
+  {
+   "grado": "8° básico",
+   "prueba": "Matemática",
+   "promedio": 258,
+   "estudiantes": 218694,
+   "niveles": {
+    "insuficiente": 41.6,
+    "elemental": 39.3,
+    "adecuado": 19.2
+   },
+   "porGrupo": [
+    {
+     "grupo": "Bajo",
+     "insuficiente": 63.5,
+     "elemental": 30.6,
+     "adecuado": 5.9
+    },
+    {
+     "grupo": "Medio bajo",
+     "insuficiente": 55,
+     "elemental": 35.8,
+     "adecuado": 9.2
+    },
+    {
+     "grupo": "Medio",
+     "insuficiente": 42,
+     "elemental": 42,
+     "adecuado": 16
+    },
+    {
+     "grupo": "Medio alto",
+     "insuficiente": 28.3,
+     "elemental": 45.8,
+     "adecuado": 25.9
+    },
+    {
+     "grupo": "Alto",
+     "insuficiente": 9.7,
+     "elemental": 36.4,
+     "adecuado": 53.9
+    }
+   ],
+   "historia": []
+  },
+  {
+   "grado": "II medio",
+   "prueba": "Lectura",
+   "promedio": 250,
+   "estudiantes": 203092,
+   "niveles": {
+    "insuficiente": 48,
+    "elemental": 29.6,
+    "adecuado": 22.4
+   },
+   "porGrupo": [
+    {
+     "grupo": "Bajo",
+     "insuficiente": 66.4,
+     "elemental": 23.6,
+     "adecuado": 10
+    },
+    {
+     "grupo": "Medio bajo",
+     "insuficiente": 55.9,
+     "elemental": 28.4,
+     "adecuado": 15.7
+    },
+    {
+     "grupo": "Medio",
+     "insuficiente": 42.6,
+     "elemental": 32.8,
+     "adecuado": 24.6
+    },
+    {
+     "grupo": "Medio alto",
+     "insuficiente": 32.2,
+     "elemental": 33.9,
+     "adecuado": 33.9
+    },
+    {
+     "grupo": "Alto",
+     "insuficiente": 18.6,
+     "elemental": 32,
+     "adecuado": 49.4
+    }
+   ],
+   "historia": [
+    {
+     "anio": 2023,
+     "promedio": 248
+    },
+    {
+     "anio": 2024,
+     "promedio": 249
+    }
+   ]
+  },
+  {
+   "grado": "II medio",
+   "prueba": "Matemática",
+   "promedio": 263,
+   "estudiantes": 201461,
+   "niveles": {
+    "insuficiente": 47.9,
+    "elemental": 31,
+    "adecuado": 21.2
+   },
+   "porGrupo": [
+    {
+     "grupo": "Bajo",
+     "insuficiente": 67.7,
+     "elemental": 25.4,
+     "adecuado": 6.9
+    },
+    {
+     "grupo": "Medio bajo",
+     "insuficiente": 57.1,
+     "elemental": 30.4,
+     "adecuado": 12.5
+    },
+    {
+     "grupo": "Medio",
+     "insuficiente": 43.4,
+     "elemental": 35.1,
+     "adecuado": 21.5
+    },
+    {
+     "grupo": "Medio alto",
+     "insuficiente": 30.2,
+     "elemental": 36.1,
+     "adecuado": 33.7
+    },
+    {
+     "grupo": "Alto",
+     "insuficiente": 12.5,
+     "elemental": 27.6,
+     "adecuado": 59.9
+    }
+   ],
+   "historia": [
+    {
+     "anio": 2023,
+     "promedio": 257
+    },
+    {
+     "anio": 2024,
+     "promedio": 259
+    }
+   ]
+  }
+ ]
+}
