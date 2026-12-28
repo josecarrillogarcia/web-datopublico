@@ -2,9 +2,11 @@
  * Compras públicas: descarga los archivos mensuales de órdenes de compra de
  * Datos Abiertos de ChileCompra y guarda un resumen por mes para la web.
  *
- *   npm run etl:compras -- 2026-11 2026-12
+ *   npm run etl:compras -- 2026-11 2026-12          guarda un JSON por mes en la web
+ *   npm run etl:compras -- --panel 2026-11 2026-12  deja borradores en /admin/compras
  *
- * No usa claves ni base de datos. Necesita el comando `unzip`.
+ * Con --panel necesita SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY. Sin meses, usa
+ * el actual y el anterior, en hora de Chile. Necesita el comando `unzip`.
  */
 
 import { spawn } from 'node:child_process';
@@ -16,8 +18,9 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { LectorCsv } from '../../lib/csv.js';
-import { LectorOrdenes, esCongreso, resumirMes } from './resumen.js';
-import { EXCLUIDAS_POR_REVISION } from './revision.js';
+import { calcularResumen } from '@datopublico/compras';
+import { guardarBorrador } from './panel.js';
+import { LectorOrdenes, prepararMes } from './resumen.js';
 
 const BASE = 'https://transparenciachc.blob.core.windows.net/oc-da';
 const DESTINO = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../apps/web/src/data/compras');
@@ -52,24 +55,36 @@ async function procesar(mes: string): Promise<void> {
     await pipeline(Readable.fromWeb(respuesta.body as never), createWriteStream(ruta));
 
     const { ordenes } = await leerZip(ruta);
-    const lista = [...ordenes.values()];
-    const resumen = resumirMes(mes, lista, {
+    const { base, revision } = prepararMes(mes, [...ordenes.values()], {
       fuente: url,
       archivoActualizado: new Date(modificado).toISOString(),
     });
-    await writeFile(join(DESTINO, `${mes}.json`), JSON.stringify(resumen, null, 1) + '\n');
+    if (alPanel) {
+      await guardarBorrador(base, revision);
+    } else {
+      await writeFile(join(DESTINO, `${mes}.json`), JSON.stringify(calcularResumen(base, revision), null, 1) + '\n');
+    }
 
-    console.log(`\n${mes}: ${resumen.grupos.todos.ordenes} órdenes, $${(resumen.grupos.todos.monto / 1e6).toFixed(0)} millones, hasta ${resumen.hasta}`);
-    console.log('Revisar órdenes grandes en otra moneda:');
-    lista
-      .filter((o) => o.moneda !== 'CLP' && o.montoClp > 1e9 && !EXCLUIDAS_POR_REVISION[o.codigo] && !esCongreso(o.organismo))
-      .sort((a, b) => b.montoClp - a.montoClp)
-      .forEach((o) => console.log(`  ${o.codigo} ${o.moneda} ${o.montoOriginal} = $${(o.montoClp / 1e6).toFixed(0)} MM | ${o.organismo} | ${o.nombre.slice(0, 90)}`));
+    const total = calcularResumen(base, revision).grupos.todos;
+    const pendientes = revision.filter((o) => o.decision === 'pendiente');
+    console.log(`\n${mes}: ${total.ordenes} órdenes, $${(total.monto / 1e6).toFixed(0)} millones, hasta ${base.hasta}. ${pendientes.length} órdenes por revisar.`);
+    if (!alPanel) {
+      for (const o of pendientes) {
+        console.log(`  ${o.codigo} ${o.moneda} ${o.montoOriginal} = $${(o.monto / 1e6).toFixed(0)} MM | ${o.organismo} | ${o.nombre.slice(0, 90)}`);
+      }
+    }
   } finally {
     await rm(carpeta, { recursive: true, force: true });
   }
 }
 
-const meses = process.argv.slice(2);
-if (meses.length === 0) throw new Error('Indica al menos un mes: npm run etl:compras -- 2026-11');
-for (const mes of meses) await procesar(mes);
+function mesesRecientes(): string[] {
+  const [anio, mes] = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Santiago' }).split('-').map(Number);
+  const anterior = mes === 1 ? [anio - 1, 12] : [anio, mes - 1];
+  return [anterior, [anio, mes]].map(([a, m]) => `${a}-${String(m).padStart(2, '0')}`);
+}
+
+const argumentos = process.argv.slice(2);
+const alPanel = argumentos.includes('--panel');
+const pedidos = argumentos.filter((a) => a !== '--panel');
+for (const mes of pedidos.length > 0 ? pedidos : mesesRecientes()) await procesar(mes);

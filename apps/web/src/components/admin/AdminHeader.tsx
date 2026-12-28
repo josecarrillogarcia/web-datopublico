@@ -29,6 +29,9 @@ export function AdminHeader() {
                         <Link href="/admin" className="transition-colors hover:text-foreground/80 text-foreground">
                             Dashboard
                         </Link>
+                        <Link href="/admin/compras" className="transition-colors hover:text-foreground/80 text-foreground/60">
+                            Compras
+                        </Link>
                         <Link href="/admin/noticias" className="transition-colors hover:text-foreground/80 text-foreground/60">
                             Noticias
                         </Link>

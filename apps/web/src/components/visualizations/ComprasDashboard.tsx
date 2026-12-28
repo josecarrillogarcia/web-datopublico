@@ -4,32 +4,15 @@ import { useState } from "react"
 import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select"
-import type { Ranking, ResumenMes } from "@/lib/compras"
+import type { Ranking, ResumenMes } from "@datopublico/compras"
+import { fecha, millones, nombreMes, numero, urlOrden } from "@/lib/compras-formato"
 
 interface ComprasDashboardProps {
     meses: ResumenMes[]
     sectorInicial?: string
 }
 
-const numero = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 })
-const decimal = new Intl.NumberFormat("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 const enlace = "text-primary underline underline-offset-4 hover:no-underline"
-
-/** Bajo los $100 millones lleva un decimal, para que no se pierda el detalle. */
-function millones(monto: number) {
-    const valor = monto / 1e6
-    return `$${valor < 100 ? decimal.format(valor) : numero.format(valor)} millones`
-}
-
-const fecha = (iso: string) => iso.slice(0, 10).split("-").reverse().join("-")
-
-function nombreMes(mes: string) {
-    const nombre = new Date(`${mes}-15T12:00:00Z`).toLocaleDateString("es-CL", { month: "long", timeZone: "UTC" })
-    return `${nombre.charAt(0).toUpperCase()}${nombre.slice(1)} de ${mes.slice(0, 4)}`
-}
-
-const urlOrden = (codigo: string) =>
-    `https://www.mercadopublico.cl/PurchaseOrder/Modules/PO/DetailsPurchaseOrder.aspx?codigoOC=${encodeURIComponent(codigo)}`
 
 function Barras({ datos }: { datos: Ranking[] }) {
     const mayor = Math.max(...datos.map((d) => d.monto))
@@ -44,7 +27,7 @@ function Barras({ datos }: { datos: Ranking[] }) {
                     <div className="mt-1.5 h-2" aria-hidden="true">
                         <div className="h-full min-w-0.5 rounded-r-[4px] bg-primary" style={{ width: `${(d.monto / mayor) * 100}%` }} />
                     </div>
-                    <p className="mt-1 text-xs text-muted-foreground">{numero.format(d.ordenes)} {d.ordenes === 1 ? "orden" : "órdenes"}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{numero(d.ordenes)} {d.ordenes === 1 ? "orden" : "órdenes"}</p>
                 </li>
             ))}
         </ol>
@@ -61,8 +44,8 @@ export function ComprasDashboard({ meses, sectorInicial = "todos" }: ComprasDash
 
     const indicadores = [
         { nombre: "Monto en órdenes", valor: millones(grupo.monto), detalle: "Pesos chilenos, con impuestos" },
-        { nombre: "Órdenes de compra", valor: numero.format(grupo.ordenes), detalle: "Enviadas a proveedores en el periodo" },
-        { nombre: "Organismos", valor: numero.format(grupo.organismos), detalle: "Instituciones que compraron" },
+        { nombre: "Órdenes de compra", valor: numero(grupo.ordenes), detalle: "Enviadas a proveedores en el periodo" },
+        { nombre: "Organismos", valor: numero(grupo.organismos), detalle: "Instituciones que compraron" },
     ]
 
     return (
@@ -181,7 +164,7 @@ export function ComprasDashboard({ meses, sectorInicial = "todos" }: ComprasDash
                                 <li key={o.codigo}>
                                     <a href={urlOrden(o.codigo)} target="_blank" rel="noopener noreferrer" className={`font-mono ${enlace}`}>{o.codigo}</a>
                                     {" · "}{o.organismo}{" · "}
-                                    <span className="font-mono">{numero.format(o.montoInformado)} {o.moneda === "CLF" ? "UF" : o.moneda}</span>
+                                    <span className="font-mono">{numero(o.montoInformado)} {o.moneda === "CLF" ? "UF" : o.moneda}</span>
                                     <span className="block text-muted-foreground">{o.motivo}</span>
                                 </li>
                             ))}

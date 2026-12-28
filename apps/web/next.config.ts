@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+    transpilePackages: ['@datopublico/compras'],
     async redirects() {
         return [
             {

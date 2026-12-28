@@ -1,0 +1,33 @@
+name: Compras públicas
+
+# Deja los meses actual y anterior como borrador en /admin/compras. No publica:
+# eso lo hace una persona en el panel.
+on:
+  schedule:
+    - cron: '0 12 5 * *'     # Día 5 de cada mes, 9:00 en Chile (8:00 en invierno)
+  workflow_dispatch:
+    inputs:
+      meses:
+        description: 'Meses AAAA-MM separados por espacio. Vacío: actual y anterior.'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  cargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Cargar borradores
+        run: npm run etl:compras -- --panel $MESES
+        env:
+          MESES: ${{ inputs.meses }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

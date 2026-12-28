@@ -20,3 +20,10 @@ export const FORMULARIO_CONTACTO_ACTIVO: boolean = false
  * /admin. Pasar a true cuando esa revisión esté hecha.
  */
 export const NOTICIAS_Y_ESTUDIOS_ACTIVOS: boolean = false
+
+/**
+ * Compras públicas. En false, la web usa los JSON de src/data/compras; en true,
+ * lo que se publique en /admin/compras. Pasar a true cuando la base tenga
+ * aplicada supabase/migration_panel_compras.sql y los meses estén publicados.
+ */
+export const COMPRAS_DESDE_PANEL: boolean = false
