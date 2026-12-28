@@ -8,8 +8,10 @@ export interface Tema {
     cifras: { valor: string; texto: string }[]
     contexto: string
     fuente: { texto: string; href: string }
+    otraFuente?: { texto: string; href: string }
     noticias: { medio: string; titulo: string; fecha: string; href: string }[]
-    seguir: { texto: string; href: string }
+    /** Página nuestra con más detalle, si existe. */
+    seguir?: { texto: string; href: string }
 }
 
 /**
@@ -17,6 +19,60 @@ export interface Tema {
  * las cifras no cambian cuando se actualizan las otras páginas.
  */
 export const TEMAS_DE_CONTINGENCIA: Tema[] = [
+    {
+        id: "muertes-en-el-transito",
+        fecha: "2026-12-28",
+        titulo: "¿Cuántas personas mueren en el tránsito?",
+        noticia: "Carabineros informó 17 personas fallecidas en accidentes de tránsito durante el fin de semana largo de Navidad.",
+        dato: "En 2026 han muerto casi cuatro personas al día. Son menos que en 2025, pero el problema no se limita a los fines de semana largos.",
+        cifras: [
+            { valor: "1.372", texto: "personas fallecidas en 2026, hasta el 23 de diciembre" },
+            { valor: "1.479", texto: "personas fallecidas en 2025, hasta la misma fecha" },
+            { valor: "7%", texto: "menos que en 2025: son 107 muertes menos" },
+        ],
+        contexto: "El total de 2026 es anterior al fin de semana de Navidad y no incluye esas 17 muertes. Los datos de este año todavía pueden cambiar, porque Carabineros los está validando.",
+        fuente: { texto: "Conaset, reporte diario de fallecidos, con datos de Carabineros", href: "https://www.conaset.cl/reporte-diario/" },
+        noticias: [
+            { medio: "Meganoticias", titulo: "Balance por accidentes de tránsito en Navidad: Confirman 17 personas fallecidas y más de 200 lesionadas", fecha: "2026-12-28", href: "https://www.meganoticias.cl/nacional/539678-balance-carabineros-fallecidos-accidentes-transito-fin-de-semana-largo-navidad-28-12-2026.html" },
+            { medio: "G5 Noticias", titulo: "17 fallecidos en accidentes de tránsito y 172 detenidos durante el fin de semana de Navidad", fecha: "2026-12-28", href: "https://g5noticias.cl/2026/12/28/17-fallecidos-en-accidentes-de-transito-y-172-detenidos-durante-el-fin-de-semana-de-navidad/" },
+        ],
+    },
+    {
+        id: "incendios-forestales",
+        fecha: "2026-12-28",
+        titulo: "¿Cómo viene la temporada de incendios forestales?",
+        noticia: "El 26 de diciembre hubo alerta roja en la comuna de Navidad, en O'Higgins, por un incendio forestal. Un día antes, un balance de Conaf mostraba menos incendios que en la temporada pasada.",
+        dato: "Hasta ahora, mucho más tranquila que la anterior. Al 28 de diciembre se han quemado 1.522 hectáreas, 86% menos que a la misma fecha de la temporada 2025-2026.",
+        cifras: [
+            { valor: "854", texto: "incendios en la temporada 2026-2027; a la misma fecha de la anterior iban 1.963" },
+            { valor: "1.522", texto: "hectáreas afectadas; en la temporada anterior iban 10.701" },
+            { valor: "93%", texto: "menos hectáreas que el promedio de los últimos cinco años a esta fecha" },
+        ],
+        contexto: "No pasa igual en todas partes. En Coquimbo se han quemado 369 hectáreas, cuatro veces las 92 de la temporada anterior, y en Los Lagos 82, casi el triple que las 30 de entonces. El verano recién empieza y las cifras pueden cambiar rápido.",
+        fuente: { texto: "Conaf, informe diario estadístico, 28-12-2026 a las 16:20", href: "https://www.conaf.cl/mapas-incendios-forestales/ocurrencia-nacional.htm" },
+        noticias: [
+            { medio: "BioBioChile", titulo: "Senapred declara Alerta Roja para la comuna de Navidad en O'Higgins por incendio forestal", fecha: "2026-12-26", href: "https://www.biobiochile.cl/noticias/nacional/region-de-ohiggins/2026/12/26/senapred-declara-alerta-roja-para-la-comuna-de-navidad-en-ohiggins-por-incendio-forestal.shtml" },
+            { medio: "El Periodista", titulo: "Incendios forestales disminuyen un 58% en Chile", fecha: "2026-12-25", href: "https://www.elperiodista.cl/2026/12/incendios-forestales-disminuyen-un-58-en-chile/" },
+        ],
+    },
+    {
+        id: "vacuna-sarampion",
+        fecha: "2026-12-28",
+        titulo: "¿Cuántos niños tienen pendiente la vacuna contra el sarampión?",
+        noticia: "Aysén lidera la vacunación de refuerzo contra el sarampión, según datos del Programa Nacional de Inmunizaciones difundidos el 24 de diciembre. El Ministerio de Salud llama a poner las vacunas al día antes de viajar al extranjero.",
+        dato: "Cerca de 131 mil niños de hasta 6 años no tenían las dos dosis a comienzos de diciembre. A fines de octubre eran más de 140 mil.",
+        cifras: [
+            { valor: "131 mil", texto: "niños de hasta 6 años sin las dos dosis, según el Ministerio de Salud" },
+            { valor: "2", texto: "dosis contempla el calendario: a los 12 y a los 36 meses" },
+            { valor: "59 mil", texto: "casos en las Américas, y 87 muertes, según la Organización Panamericana de la Salud" },
+        ],
+        contexto: "Chile no tiene transmisión propia de sarampión desde 1993. En 2026 se habían confirmado tres casos, todos importados, hasta fines de octubre.",
+        fuente: { texto: "Ministerio de Salud, 7-12-2026", href: "https://www.minsal.cl/minsal-advierte-riesgos-de-viajar-al-extranjero-sin-estar-vacunado-contra-el-sarampion/" },
+        otraFuente: { texto: "Ministerio de Salud, 28-10-2026", href: "https://www.minsal.cl/minsal-busco-y-vacuno-a-mas-de-44-mil-ninos-y-ninas-contra-el-sarampion-y-llama-a-vacunar-a-mas-de-140-mil-con-su-esquema-pendiente/" },
+        noticias: [
+            { medio: "Radio 45 Sur", titulo: "Región lidera vacunación contra el sarampión en Chile y Salud realiza operativo en el Teletón de Coyhaique", fecha: "2026-12-24", href: "https://radio45sur.cl/2026/12/24/region-lidera-vacunacion-contra-el-sarampion-en-chile-y-salud-realiza-operativo-en-el-teleton-de-coyhaique/" },
+        ],
+    },
     {
         id: "virus-respiratorios",
         fecha: "2026-12-27",

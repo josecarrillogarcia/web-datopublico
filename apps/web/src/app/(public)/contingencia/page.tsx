@@ -36,12 +36,14 @@ export default function ContingenciaPage() {
                             ))}
                         </ul>
                         <p className="leading-relaxed">{t.contexto}</p>
-                        <Link href={t.seguir.href} className="inline-flex items-center gap-2 font-medium text-primary hover:underline underline-offset-4">
-                            {t.seguir.texto} <ArrowRight className="w-4 h-4" />
-                        </Link>
+                        {t.seguir && (
+                            <Link href={t.seguir.href} className="inline-flex items-center gap-2 font-medium text-primary hover:underline underline-offset-4">
+                                {t.seguir.texto} <ArrowRight className="w-4 h-4" />
+                            </Link>
+                        )}
                         <footer className="border-t pt-4 space-y-3 text-sm text-muted-foreground">
                             <p className="font-mono text-xs">
-                                Fuente del dato: <a href={t.fuente.href} target="_blank" rel="noopener noreferrer" className={enlace}>{t.fuente.texto}</a> · Consultado el {fecha(t.fecha)}
+                                Fuente del dato: <a href={t.fuente.href} target="_blank" rel="noopener noreferrer" className={enlace}>{t.fuente.texto}</a>{t.otraFuente && <> y <a href={t.otraFuente.href} target="_blank" rel="noopener noreferrer" className={enlace}>{t.otraFuente.texto}</a></>} · Consultado el {fecha(t.fecha)}
                             </p>
                             <div>
                                 <p>En las noticias:</p>
