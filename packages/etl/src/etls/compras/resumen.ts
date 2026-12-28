@@ -5,10 +5,10 @@
  */
 
 import {
-  EDUCACION, MAXIMO, TODOS, calcularResumen,
+  EDUCACION, EXCLUIDAS_POR_REVISION, MAXIMO, TODOS, calcularResumen,
   type BaseMes, type Fila, type OrdenDestacada, type OrdenEnRevision, type ResumenMes,
 } from '@datopublico/compras';
-import { EXCLUIDAS_POR_REVISION, necesitaRevision } from './revision.js';
+import { necesitaRevision } from './revision.js';
 
 export interface Orden {
   codigo: string;

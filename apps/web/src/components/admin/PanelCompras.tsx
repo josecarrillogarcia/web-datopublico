@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
-import type { Decision, OrdenEnRevision } from "@datopublico/compras"
+import { EXCLUIDAS_POR_REVISION, explicarRevision, type Decision, type OrdenEnRevision } from "@datopublico/compras"
 import { toast } from "sonner"
 import { bajarMes, borrarMes, decidirOrden, publicarMes } from "@/app/actions/compras"
 import { Badge } from "@/components/ui/Badge"
@@ -35,12 +35,18 @@ const ETIQUETA: Record<Decision, string> = { pendiente: "Por revisar", incluir: 
 function Orden({ mes, orden }: { mes: string; orden: OrdenEnRevision }) {
     const [ocupado, iniciar] = useTransition()
     const [excluyendo, setExcluyendo] = useState(false)
-    const [motivo, setMotivo] = useState(orden.motivo ?? "")
+    const [confirmando, setConfirmando] = useState(false)
+    const posibleError = EXCLUIDAS_POR_REVISION[orden.codigo]
+    const [motivo, setMotivo] = useState(orden.motivo ?? posibleError ?? "")
+    const { razon, pregunta } = explicarRevision(orden)
 
     const decidir = (decision: Decision) => iniciar(async () => {
         const { error } = await decidirOrden(mes, orden.codigo, decision, motivo)
         if (error) toast.error(error)
-        else setExcluyendo(false)
+        else {
+            setExcluyendo(false)
+            setConfirmando(false)
+        }
     })
 
     return (
@@ -65,6 +71,17 @@ function Orden({ mes, orden }: { mes: string; orden: OrdenEnRevision }) {
                 </div>
             </div>
 
+            {posibleError ? (
+                <p className="text-sm max-w-2xl border-l-2 border-destructive pl-3">
+                    <strong>Posible error de moneda.</strong> {posibleError} {pregunta}
+                    {orden.decision === "incluir" && " Está incluida: recomendamos excluirla."}
+                </p>
+            ) : (
+                <p className="text-sm max-w-2xl border-l-2 pl-3">
+                    <strong>Por qué está aquí:</strong> {razon} <strong>Qué mirar:</strong> {pregunta}
+                </p>
+            )}
+
             {orden.decision === "excluir" && !excluyendo && <p className="text-sm">Motivo: {orden.motivo}</p>}
 
             {excluyendo ? (
@@ -77,10 +94,18 @@ function Orden({ mes, orden }: { mes: string; orden: OrdenEnRevision }) {
                         <Button type="button" size="sm" variant="ghost" onClick={() => setExcluyendo(false)}>Cancelar</Button>
                     </div>
                 </form>
+            ) : confirmando ? (
+                <div className="space-y-2">
+                    <p className="text-sm">Se sumarán {millones(orden.monto)} al total. ¿Comprobaste el monto en Mercado Público?</p>
+                    <div className="flex gap-2">
+                        <Button size="sm" variant="destructive" disabled={ocupado} onClick={() => decidir("incluir")}>Incluir de todas formas</Button>
+                        <Button size="sm" variant="ghost" onClick={() => setConfirmando(false)}>Cancelar</Button>
+                    </div>
+                </div>
             ) : (
                 <div className="flex gap-2">
                     {orden.decision !== "incluir" && (
-                        <Button size="sm" variant="outline" disabled={ocupado} onClick={() => decidir("incluir")}>Incluir</Button>
+                        <Button size="sm" variant="outline" disabled={ocupado} onClick={() => posibleError ? setConfirmando(true) : decidir("incluir")}>Incluir</Button>
                     )}
                     <Button size="sm" variant="outline" disabled={ocupado} onClick={() => setExcluyendo(true)}>
                         {orden.decision === "excluir" ? "Cambiar motivo" : "Excluir"}
@@ -168,7 +193,7 @@ function Mes({ datos, esAdmin, conectado }: { datos: MesDelPanel; esAdmin: boole
                 <details open={abierta} onToggle={(e) => setAbierta(e.currentTarget.open)}>
                     <summary className="cursor-pointer font-medium">Órdenes en revisión ({datos.ordenes.length})</summary>
                     <p className="mt-2 text-sm text-muted-foreground max-w-2xl">
-                        Son tan grandes que un error cambiaría los totales. Abre cada una en Mercado Público y compara el monto y la moneda. Las que siguen por revisar están sumadas en el total de arriba.
+                        Están aquí por su tamaño, no porque sean irregulares: un error en una de ellas cambiaría los totales. Incluye la orden si el monto es correcto, aunque el gasto parezca alto. Exclúyela solo si el dato parece mal anotado. Las que siguen por revisar están sumadas en el total de arriba.
                     </p>
                     <ul className="divide-y">
                         {datos.ordenes.map((o) => <Orden key={o.codigo} mes={datos.mes} orden={o} />)}
@@ -205,7 +230,7 @@ export function PanelCompras({ meses, esAdmin, conectado }: { meses: MesDelPanel
             <div className="max-w-2xl">
                 <h1 className="text-3xl tracking-tight">Compras públicas</h1>
                 <p className="mt-2 text-muted-foreground">
-                    Cada carga deja los meses como borrador. Revisa las órdenes dudosas y publica cuando estén listas.
+                    Cada carga deja los meses como borrador. Revisa las órdenes más grandes y publica cuando estén listas.
                 </p>
                 {!conectado && <p className="mt-2 text-sm">La web todavía no lee desde este panel: publicar aquí no la cambia.</p>}
             </div>

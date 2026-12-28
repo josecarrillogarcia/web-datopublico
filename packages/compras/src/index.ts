@@ -148,3 +148,40 @@ export function calcularResumen(base: BaseMes, revision: OrdenEnRevision[]): Res
     })),
   };
 }
+
+/**
+ * Órdenes que se dejan fuera de los totales porque el monto informado parece
+ * tener un error de moneda en la fuente. No se corrige el dato: la página las
+ * lista con su motivo. Estas son las ya conocidas; las nuevas se deciden en el
+ * panel, en /admin/compras.
+ */
+const MONEDA = 'El monto figura en UF, pero su tamaño calza con pesos.';
+
+export const EXCLUIDAS_POR_REVISION: Record<string, string> = {
+  '4058-318-SE26': MONEDA, // Lonquimay, seguros de inmuebles y vehículos
+  '4058-357-SE26': MONEDA, // Lonquimay, seguros de inmuebles y vehículos
+  '766406-4-SE26': MONEDA, // Poder Judicial, bidones de agua, septiembre
+  '766406-5-SE26': MONEDA, // Poder Judicial, bidones de agua, octubre
+  '766406-6-SE26': MONEDA, // Poder Judicial, bidones de agua, noviembre
+};
+
+/** Montos en pesos desde los que una orden se revisa antes de sumarla. */
+export const UMBRAL_PESOS = 10e9;
+export const UMBRAL_OTRA_MONEDA = 1e9;
+
+const enPesos = (monto: number) => `$${new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 }).format(monto)}`;
+
+/** Explica a quien revisa por qué la orden está en la lista y qué comparar. */
+export function explicarRevision(o: Pick<OrdenEnRevision, 'moneda' | 'montoOriginal'>): { razon: string; pregunta: string } {
+  if (o.moneda === 'CLP') {
+    return {
+      razon: `Supera los ${enPesos(UMBRAL_PESOS / 1e6)} millones. Suele ser una compra grande real.`,
+      pregunta: '¿Mercado Público muestra el mismo monto?',
+    };
+  }
+  const moneda = o.moneda === 'CLF' ? 'UF' : o.moneda === 'USD' ? 'dólares' : o.moneda;
+  return {
+    razon: `Está en ${moneda} y supera los ${enPesos(UMBRAL_OTRA_MONEDA / 1e6)} millones. A veces la fuente anota pesos como si fueran ${moneda}.`,
+    pregunta: `Si fueran pesos, serían solo ${enPesos(o.montoOriginal)}. ¿Cuál de los dos montos calza con lo que se compró?`,
+  };
+}
