@@ -5,6 +5,7 @@
  *   npm run etl:legislativo    → Ejecuta pipeline legislativo completo
  *   npm run etl:compras AAAA-MM → Resume las órdenes de compra de cada mes
  *   npm run etl:presupuesto AAAA-MM → Resume el gasto por ministerio hasta ese mes
+ *   npm run etl:licitaciones AAAA-MM → Cuenta oferentes en los doce meses que terminan en ese
  *   npm run etl:discovery      → Ejecuta solo discovery de boletines
  */
 

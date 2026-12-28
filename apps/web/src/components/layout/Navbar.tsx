@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
-import { Menu, X, Users, ChevronDown, Building2, HeartPulse, GraduationCap, Landmark } from "lucide-react"
+import { Menu, X, Users, ChevronDown, Building2, HeartPulse, GraduationCap, Landmark, Store } from "lucide-react"
 import { useState } from "react"
 import { Logo } from "@/components/layout/Logo"
 import { SearchCommand } from "@/components/layout/SearchCommand"
@@ -43,6 +43,12 @@ export function Navbar() {
                                     <Link href="/datos/presupuesto" className="flex items-center gap-2 cursor-pointer">
                                         <Landmark className="w-4 h-4 text-primary" />
                                         <span>¿Dónde va la plata?</span>
+                                    </Link>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem asChild>
+                                    <Link href="/datos/licitaciones" className="flex items-center gap-2 cursor-pointer">
+                                        <Store className="w-4 h-4 text-primary" />
+                                        <span>¿Quién compite?</span>
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
@@ -116,6 +122,13 @@ export function Navbar() {
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 <Landmark className="w-4 h-4" /> ¿Dónde va la plata?
+                            </Link>
+                            <Link
+                                href="/datos/licitaciones"
+                                className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted rounded-md pl-4"
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                <Store className="w-4 h-4" /> ¿Quién compite?
                             </Link>
                             <Link
                                 href="/datos/compras"

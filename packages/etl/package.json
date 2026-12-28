@@ -7,6 +7,7 @@
     "etl:legislativo": "tsx src/orchestrators/run-all.ts",
     "etl:compras": "tsx src/etls/compras/index.ts",
     "etl:presupuesto": "tsx src/etls/presupuesto/index.ts",
+    "etl:licitaciones": "tsx src/etls/licitaciones/index.ts",
     "etl:discovery": "tsx src/etls/legislativo/discovery.ts",
     "etl:diputados": "tsx src/etls/legislativo/diputados.ts",
     "etl:senado": "tsx src/etls/legislativo/senado.ts",

@@ -11,6 +11,7 @@
     "etl:legislativo": "npm run etl:legislativo --workspace=packages/etl",
     "etl:compras": "npm run etl:compras --workspace=packages/etl --",
     "etl:presupuesto": "npm run etl:presupuesto --workspace=packages/etl --",
+    "etl:licitaciones": "npm run etl:licitaciones --workspace=packages/etl --",
     "etl:discovery": "npm run etl:discovery --workspace=packages/etl"
   }
 }
