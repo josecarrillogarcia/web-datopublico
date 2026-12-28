@@ -21,6 +21,11 @@ export function Footer() {
                         <h3 className="font-semibold mb-4">Plataforma</h3>
                         <ul className="space-y-2 text-sm">
                             <li>
+                                <Link href="/datos/presupuesto" className="text-muted-foreground hover:text-primary transition-colors">
+                                    ¿Dónde va la plata?
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/datos/compras" className="text-muted-foreground hover:text-primary transition-colors">
                                     Compras públicas
                                 </Link>

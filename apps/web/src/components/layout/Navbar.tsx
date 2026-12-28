@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
-import { Menu, X, Users, ChevronDown, Building2, HeartPulse, GraduationCap } from "lucide-react"
+import { Menu, X, Users, ChevronDown, Building2, HeartPulse, GraduationCap, Landmark } from "lucide-react"
 import { useState } from "react"
 import { Logo } from "@/components/layout/Logo"
 import { SearchCommand } from "@/components/layout/SearchCommand"
@@ -38,7 +38,13 @@ export function Navbar() {
                             <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors focus:outline-none">
                                 Datos <ChevronDown className="w-4 h-4" />
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="start" className="w-48">
+                            <DropdownMenuContent align="start" className="w-56">
+                                <DropdownMenuItem asChild>
+                                    <Link href="/datos/presupuesto" className="flex items-center gap-2 cursor-pointer">
+                                        <Landmark className="w-4 h-4 text-primary" />
+                                        <span>¿Dónde va la plata?</span>
+                                    </Link>
+                                </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
                                     <Link href="/datos/compras" className="flex items-center gap-2 cursor-pointer">
                                         <Building2 className="w-4 h-4 text-primary" />
@@ -104,6 +110,13 @@ export function Navbar() {
 
                         <div className="space-y-2 pl-2">
                             <div className="text-sm font-semibold text-foreground px-2">Datos</div>
+                            <Link
+                                href="/datos/presupuesto"
+                                className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted rounded-md pl-4"
+                                onClick={() => setIsMenuOpen(false)}
+                            >
+                                <Landmark className="w-4 h-4" /> ¿Dónde va la plata?
+                            </Link>
                             <Link
                                 href="/datos/compras"
                                 className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted rounded-md pl-4"

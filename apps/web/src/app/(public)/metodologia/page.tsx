@@ -22,8 +22,11 @@ export default function MetodologiaPage() {
             <section id="fuentes" className="scroll-mt-24 space-y-4 leading-relaxed">
                 <h2 className="text-3xl">Fuentes</h2>
                 <p>
-                    Hoy trabajamos con una sola fuente: los archivos mensuales de órdenes de compra que publica la <strong>Dirección ChileCompra</strong> en{" "}
+                    Hoy trabajamos con dos fuentes. La primera son los archivos mensuales de órdenes de compra que publica la <strong>Dirección ChileCompra</strong> en{" "}
                     <a href="https://datos-abiertos.chilecompra.cl/descargas" target="_blank" rel="noopener noreferrer" className={enlace}>Datos Abiertos</a>. Son las órdenes emitidas en Mercado Público, el sistema de compras del Estado.
+                </p>
+                <p>
+                    La segunda es la <a href="https://www.dipres.gob.cl/597/w3-multipropertyvalues-25910-37782.html" target="_blank" rel="noopener noreferrer" className={enlace}>ejecución presupuestaria</a> que publica cada mes la <strong>Dirección de Presupuestos</strong> (DIPRES): cuánto tenía cada institución para el año y cuánto ha gastado.
                 </p>
                 <p>
                     Cuando sumemos otra fuente, la agregaremos a esta página.
@@ -31,7 +34,7 @@ export default function MetodologiaPage() {
             </section>
 
             <section id="proceso" className="scroll-mt-24 space-y-4 leading-relaxed">
-                <h2 className="text-3xl">Qué hacemos con los datos</h2>
+                <h2 className="text-3xl">Qué hacemos con las compras</h2>
                 <ol className="list-decimal pl-5 space-y-3 marker:font-mono marker:text-primary">
                     <li>
                         <strong>Descarga.</strong> Bajamos el archivo de cada mes. Cada página muestra qué días cubre y cuándo lo actualizó ChileCompra.
@@ -56,6 +59,30 @@ export default function MetodologiaPage() {
                     El código es público y se puede revisar en{" "}
                     <a href="https://github.com/josecarrillogarcia/web-datopublico" target="_blank" rel="noopener noreferrer" className={enlace}>GitHub</a>.
                 </p>
+            </section>
+
+            <section id="presupuesto" className="scroll-mt-24 space-y-4 leading-relaxed">
+                <h2 className="text-3xl">Qué hacemos con el presupuesto</h2>
+                <ol className="list-decimal pl-5 space-y-3 marker:font-mono marker:text-primary">
+                    <li>
+                        <strong>Qué sumamos.</strong> Personal, bienes y servicios, pensiones y otras prestaciones, transferencias, inversión e intereses. No contamos préstamos, compra de activos financieros ni pagos de capital de la deuda, porque no son gasto.
+                    </li>
+                    <li>
+                        <strong>Traspasos internos.</strong> Cuando una institución del Gobierno Central le transfiere plata a otra, la contamos solo donde finalmente se gasta. Si no, aparecería dos veces.
+                    </li>
+                    <li>
+                        <strong>Avance.</strong> Es lo gastado sobre el presupuesto vigente, que es el aprobado más los cambios del año. DIPRES suele calcularlo sobre el aprobado, así que sus porcentajes pueden ser distintos.
+                    </li>
+                    <li>
+                        <strong>Moneda.</strong> Los montos son la suma de los pesos de cada mes, sin ajustar por inflación. El gasto en dólares se muestra aparte.
+                    </li>
+                    <li>
+                        <strong>Exclusiones.</strong> No mostramos el Congreso Nacional. El Tesoro Público se informa aparte, porque no es una institución.
+                    </li>
+                    <li>
+                        <strong>Revisión.</strong> Aplicamos el mismo cálculo a los datos de agosto de 2026 y lo comparamos con el <a href="https://www.dipres.gob.cl/598/articles-429188_doc_pdf_reporte.pdf" target="_blank" rel="noopener noreferrer" className={enlace}>informe de DIPRES</a> de ese mes. El avance sobre el presupuesto aprobado coincidió en Interior (89,6%), Mujer (78,2%) y Salud (73,5%).
+                    </li>
+                </ol>
             </section>
 
             <section id="conflictos" className="scroll-mt-24 space-y-4 leading-relaxed border-y py-10">

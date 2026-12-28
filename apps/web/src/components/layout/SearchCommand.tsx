@@ -10,7 +10,8 @@ import {
     Info,
     Mail,
     FileText,
-    Search
+    Search,
+    Landmark
 } from "lucide-react"
 
 import {
@@ -67,6 +68,10 @@ export function SearchCommand() {
                         <CommandItem onSelect={() => runCommand(() => router.push("/"))}>
                             <Home className="mr-2 h-4 w-4" />
                             <span>Inicio</span>
+                        </CommandItem>
+                        <CommandItem onSelect={() => runCommand(() => router.push("/datos/presupuesto"))}>
+                            <Landmark className="mr-2 h-4 w-4" />
+                            <span>¿Dónde va la plata?</span>
                         </CommandItem>
                         <CommandItem onSelect={() => runCommand(() => router.push("/datos/compras"))}>
                             <BarChart3 className="mr-2 h-4 w-4" />
