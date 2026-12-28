@@ -1,0 +1,756 @@
+{
+ "fuente": "https://deis.minsal.cl/#datosabiertos",
+ "archivoActualizado": "2026-12-27T13:00:14.000Z",
+ "desde": "2026-12-14",
+ "hasta": "2026-12-20",
+ "anteriorDesde": "2025-12-15",
+ "establecimientos": 636,
+ "causas": [
+  {
+   "nombre": "Todas las atenciones",
+   "atenciones": 359018,
+   "anterior": 345887
+  },
+  {
+   "nombre": "Respiratorias",
+   "atenciones": 98376,
+   "anterior": 75079
+  },
+  {
+   "nombre": "Bronquitis y bronquiolitis agudas",
+   "atenciones": 13548,
+   "anterior": 10935
+  },
+  {
+   "nombre": "Influenza",
+   "atenciones": 4216,
+   "anterior": 1958
+  },
+  {
+   "nombre": "Neumonía",
+   "atenciones": 4962,
+   "anterior": 3931
+  },
+  {
+   "nombre": "Infecciones respiratorias altas",
+   "atenciones": 66556,
+   "anterior": 50336
+  },
+  {
+   "nombre": "Circulatorias",
+   "atenciones": 7209,
+   "anterior": 7310
+  },
+  {
+   "nombre": "Traumatismos y envenenamientos",
+   "atenciones": 39042,
+   "anterior": 40169
+  },
+  {
+   "nombre": "Diarrea aguda",
+   "atenciones": 11674,
+   "anterior": 15630
+  },
+  {
+   "nombre": "Covid-19 confirmado",
+   "atenciones": 132,
+   "anterior": 103
+  }
+ ],
+ "semanas": [
+  {
+   "desde": "2025-01-06",
+   "total": 329690,
+   "respiratorias": 49854,
+   "influenza": 818
+  },
+  {
+   "desde": "2025-01-13",
+   "total": 320406,
+   "respiratorias": 42542,
+   "influenza": 598
+  },
+  {
+   "desde": "2025-01-20",
+   "total": 318255,
+   "respiratorias": 39644,
+   "influenza": 484
+  },
+  {
+   "desde": "2025-01-27",
+   "total": 313769,
+   "respiratorias": 36697,
+   "influenza": 501
+  },
+  {
+   "desde": "2025-02-03",
+   "total": 312114,
+   "respiratorias": 36402,
+   "influenza": 435
+  },
+  {
+   "desde": "2025-02-10",
+   "total": 314494,
+   "respiratorias": 37927,
+   "influenza": 454
+  },
+  {
+   "desde": "2025-02-17",
+   "total": 317998,
+   "respiratorias": 41104,
+   "influenza": 534
+  },
+  {
+   "desde": "2025-02-24",
+   "total": 308762,
+   "respiratorias": 40926,
+   "influenza": 617
+  },
+  {
+   "desde": "2025-03-03",
+   "total": 324246,
+   "respiratorias": 48874,
+   "influenza": 802
+  },
+  {
+   "desde": "2025-03-10",
+   "total": 373846,
+   "respiratorias": 85177,
+   "influenza": 1259
+  },
+  {
+   "desde": "2025-03-17",
+   "total": 412187,
+   "respiratorias": 121774,
+   "influenza": 2068
+  },
+  {
+   "desde": "2025-03-24",
+   "total": 391208,
+   "respiratorias": 111379,
+   "influenza": 2155
+  },
+  {
+   "desde": "2025-03-31",
+   "total": 378590,
+   "respiratorias": 104102,
+   "influenza": 2246
+  },
+  {
+   "desde": "2025-04-07",
+   "total": 378368,
+   "respiratorias": 104021,
+   "influenza": 2641
+  },
+  {
+   "desde": "2025-04-14",
+   "total": 382193,
+   "respiratorias": 112211,
+   "influenza": 3395
+  },
+  {
+   "desde": "2025-04-21",
+   "total": 398489,
+   "respiratorias": 121487,
+   "influenza": 3990
+  },
+  {
+   "desde": "2025-04-28",
+   "total": 386872,
+   "respiratorias": 126179,
+   "influenza": 4360
+  },
+  {
+   "desde": "2025-05-05",
+   "total": 379825,
+   "respiratorias": 123451,
+   "influenza": 4573
+  },
+  {
+   "desde": "2025-05-12",
+   "total": 392171,
+   "respiratorias": 133674,
+   "influenza": 5237
+  },
+  {
+   "desde": "2025-05-19",
+   "total": 400675,
+   "respiratorias": 138081,
+   "influenza": 4926
+  },
+  {
+   "desde": "2025-05-26",
+   "total": 378166,
+   "respiratorias": 126809,
+   "influenza": 4213
+  },
+  {
+   "desde": "2025-06-02",
+   "total": 386732,
+   "respiratorias": 129710,
+   "influenza": 3730
+  },
+  {
+   "desde": "2025-06-09",
+   "total": 367300,
+   "respiratorias": 122403,
+   "influenza": 3180
+  },
+  {
+   "desde": "2025-06-16",
+   "total": 346995,
+   "respiratorias": 111398,
+   "influenza": 2446
+  },
+  {
+   "desde": "2025-06-23",
+   "total": 320491,
+   "respiratorias": 94312,
+   "influenza": 1769
+  },
+  {
+   "desde": "2025-06-30",
+   "total": 310054,
+   "respiratorias": 80326,
+   "influenza": 1610
+  },
+  {
+   "desde": "2025-07-07",
+   "total": 328641,
+   "respiratorias": 77511,
+   "influenza": 1335
+  },
+  {
+   "desde": "2025-07-14",
+   "total": 348489,
+   "respiratorias": 91806,
+   "influenza": 1570
+  },
+  {
+   "desde": "2025-07-21",
+   "total": 372212,
+   "respiratorias": 109753,
+   "influenza": 1680
+  },
+  {
+   "desde": "2025-07-28",
+   "total": 365013,
+   "respiratorias": 111425,
+   "influenza": 1597
+  },
+  {
+   "desde": "2025-08-04",
+   "total": 386884,
+   "respiratorias": 119826,
+   "influenza": 1823
+  },
+  {
+   "desde": "2025-08-11",
+   "total": 400613,
+   "respiratorias": 128510,
+   "influenza": 1793
+  },
+  {
+   "desde": "2025-08-18",
+   "total": 382454,
+   "respiratorias": 121379,
+   "influenza": 1797
+  },
+  {
+   "desde": "2025-08-25",
+   "total": 387466,
+   "respiratorias": 118604,
+   "influenza": 1768
+  },
+  {
+   "desde": "2025-09-01",
+   "total": 384707,
+   "respiratorias": 119981,
+   "influenza": 1895
+  },
+  {
+   "desde": "2025-09-08",
+   "total": 399901,
+   "respiratorias": 125291,
+   "influenza": 2159
+  },
+  {
+   "desde": "2025-09-15",
+   "total": 371904,
+   "respiratorias": 113939,
+   "influenza": 2065
+  },
+  {
+   "desde": "2025-09-22",
+   "total": 414490,
+   "respiratorias": 120467,
+   "influenza": 2384
+  },
+  {
+   "desde": "2025-09-29",
+   "total": 397605,
+   "respiratorias": 112379,
+   "influenza": 2369
+  },
+  {
+   "desde": "2025-10-06",
+   "total": 415077,
+   "respiratorias": 125343,
+   "influenza": 2842
+  },
+  {
+   "desde": "2025-10-13",
+   "total": 414242,
+   "respiratorias": 128152,
+   "influenza": 3286
+  },
+  {
+   "desde": "2025-10-20",
+   "total": 423845,
+   "respiratorias": 132133,
+   "influenza": 4006
+  },
+  {
+   "desde": "2025-10-27",
+   "total": 412477,
+   "respiratorias": 128555,
+   "influenza": 4634
+  },
+  {
+   "desde": "2025-11-03",
+   "total": 421294,
+   "respiratorias": 127219,
+   "influenza": 4763
+  },
+  {
+   "desde": "2025-11-10",
+   "total": 414087,
+   "respiratorias": 121287,
+   "influenza": 4583
+  },
+  {
+   "desde": "2025-11-17",
+   "total": 408594,
+   "respiratorias": 114604,
+   "influenza": 4080
+  },
+  {
+   "desde": "2025-11-24",
+   "total": 391758,
+   "respiratorias": 101567,
+   "influenza": 3579
+  },
+  {
+   "desde": "2025-12-01",
+   "total": 375145,
+   "respiratorias": 91164,
+   "influenza": 2929
+  },
+  {
+   "desde": "2025-12-08",
+   "total": 367782,
+   "respiratorias": 83423,
+   "influenza": 2304
+  },
+  {
+   "desde": "2025-12-15",
+   "total": 345887,
+   "respiratorias": 75079,
+   "influenza": 1958
+  },
+  {
+   "desde": "2025-12-22",
+   "total": 340481,
+   "respiratorias": 69836,
+   "influenza": 1756
+  },
+  {
+   "desde": "2025-12-29",
+   "total": 340940,
+   "respiratorias": 58736,
+   "influenza": 1333
+  },
+  {
+   "desde": "2026-01-05",
+   "total": 339858,
+   "respiratorias": 51728,
+   "influenza": 1070
+  },
+  {
+   "desde": "2026-01-12",
+   "total": 330638,
+   "respiratorias": 46292,
+   "influenza": 935
+  },
+  {
+   "desde": "2026-01-19",
+   "total": 325761,
+   "respiratorias": 42968,
+   "influenza": 810
+  },
+  {
+   "desde": "2026-01-26",
+   "total": 321286,
+   "respiratorias": 39065,
+   "influenza": 615
+  },
+  {
+   "desde": "2026-02-02",
+   "total": 326898,
+   "respiratorias": 39222,
+   "influenza": 641
+  },
+  {
+   "desde": "2026-02-09",
+   "total": 322620,
+   "respiratorias": 40849,
+   "influenza": 750
+  },
+  {
+   "desde": "2026-02-16",
+   "total": 327261,
+   "respiratorias": 44442,
+   "influenza": 705
+  },
+  {
+   "desde": "2026-02-23",
+   "total": 324753,
+   "respiratorias": 45792,
+   "influenza": 801
+  },
+  {
+   "desde": "2026-03-02",
+   "total": 329109,
+   "respiratorias": 53185,
+   "influenza": 903
+  },
+  {
+   "desde": "2026-03-09",
+   "total": 381110,
+   "respiratorias": 88176,
+   "influenza": 1276
+  },
+  {
+   "desde": "2026-03-16",
+   "total": 396917,
+   "respiratorias": 117088,
+   "influenza": 1799
+  },
+  {
+   "desde": "2026-03-23",
+   "total": 401041,
+   "respiratorias": 116882,
+   "influenza": 1934
+  },
+  {
+   "desde": "2026-03-30",
+   "total": 381631,
+   "respiratorias": 96961,
+   "influenza": 1500
+  },
+  {
+   "desde": "2026-04-06",
+   "total": 378889,
+   "respiratorias": 89063,
+   "influenza": 1440
+  },
+  {
+   "desde": "2026-04-13",
+   "total": 372291,
+   "respiratorias": 87138,
+   "influenza": 1376
+  },
+  {
+   "desde": "2026-04-20",
+   "total": 372119,
+   "respiratorias": 91281,
+   "influenza": 1554
+  },
+  {
+   "desde": "2026-04-27",
+   "total": 374628,
+   "respiratorias": 98419,
+   "influenza": 1785
+  },
+  {
+   "desde": "2026-05-04",
+   "total": 368491,
+   "respiratorias": 99177,
+   "influenza": 1967
+  },
+  {
+   "desde": "2026-05-11",
+   "total": 400705,
+   "respiratorias": 118821,
+   "influenza": 2955
+  },
+  {
+   "desde": "2026-05-18",
+   "total": 389620,
+   "respiratorias": 126441,
+   "influenza": 3372
+  },
+  {
+   "desde": "2026-05-25",
+   "total": 402882,
+   "respiratorias": 129951,
+   "influenza": 3863
+  },
+  {
+   "desde": "2026-06-01",
+   "total": 415043,
+   "respiratorias": 141151,
+   "influenza": 5409
+  },
+  {
+   "desde": "2026-06-08",
+   "total": 420207,
+   "respiratorias": 156000,
+   "influenza": 7269
+  },
+  {
+   "desde": "2026-06-15",
+   "total": 404088,
+   "respiratorias": 151526,
+   "influenza": 8039
+  },
+  {
+   "desde": "2026-06-22",
+   "total": 371715,
+   "respiratorias": 135188,
+   "influenza": 6778
+  },
+  {
+   "desde": "2026-06-29",
+   "total": 341844,
+   "respiratorias": 111751,
+   "influenza": 5163
+  },
+  {
+   "desde": "2026-07-06",
+   "total": 361836,
+   "respiratorias": 106287,
+   "influenza": 5047
+  },
+  {
+   "desde": "2026-07-13",
+   "total": 332473,
+   "respiratorias": 95366,
+   "influenza": 4492
+  },
+  {
+   "desde": "2026-07-20",
+   "total": 336016,
+   "respiratorias": 90334,
+   "influenza": 3867
+  },
+  {
+   "desde": "2026-07-27",
+   "total": 340283,
+   "respiratorias": 87322,
+   "influenza": 3654
+  },
+  {
+   "desde": "2026-08-03",
+   "total": 363077,
+   "respiratorias": 101344,
+   "influenza": 3860
+  },
+  {
+   "desde": "2026-08-10",
+   "total": 385631,
+   "respiratorias": 126307,
+   "influenza": 4361
+  },
+  {
+   "desde": "2026-08-17",
+   "total": 404970,
+   "respiratorias": 136144,
+   "influenza": 4603
+  },
+  {
+   "desde": "2026-08-24",
+   "total": 397465,
+   "respiratorias": 130599,
+   "influenza": 4441
+  },
+  {
+   "desde": "2026-08-31",
+   "total": 394183,
+   "respiratorias": 125865,
+   "influenza": 3858
+  },
+  {
+   "desde": "2026-09-07",
+   "total": 393888,
+   "respiratorias": 124325,
+   "influenza": 3601
+  },
+  {
+   "desde": "2026-09-14",
+   "total": 363960,
+   "respiratorias": 104689,
+   "influenza": 2842
+  },
+  {
+   "desde": "2026-09-21",
+   "total": 405847,
+   "respiratorias": 107775,
+   "influenza": 2735
+  },
+  {
+   "desde": "2026-09-28",
+   "total": 374071,
+   "respiratorias": 93780,
+   "influenza": 1981
+  },
+  {
+   "desde": "2026-10-05",
+   "total": 366541,
+   "respiratorias": 91355,
+   "influenza": 1743
+  },
+  {
+   "desde": "2026-10-12",
+   "total": 373262,
+   "respiratorias": 90442,
+   "influenza": 1503
+  },
+  {
+   "desde": "2026-10-19",
+   "total": 375305,
+   "respiratorias": 85161,
+   "influenza": 1416
+  },
+  {
+   "desde": "2026-10-26",
+   "total": 378281,
+   "respiratorias": 83128,
+   "influenza": 1417
+  },
+  {
+   "desde": "2026-11-02",
+   "total": 392422,
+   "respiratorias": 94158,
+   "influenza": 1629
+  },
+  {
+   "desde": "2026-11-09",
+   "total": 404096,
+   "respiratorias": 97611,
+   "influenza": 1757
+  },
+  {
+   "desde": "2026-11-16",
+   "total": 398005,
+   "respiratorias": 99580,
+   "influenza": 2120
+  },
+  {
+   "desde": "2026-11-23",
+   "total": 397480,
+   "respiratorias": 104819,
+   "influenza": 2651
+  },
+  {
+   "desde": "2026-11-30",
+   "total": 379525,
+   "respiratorias": 98447,
+   "influenza": 3022
+  },
+  {
+   "desde": "2026-12-07",
+   "total": 375893,
+   "respiratorias": 102619,
+   "influenza": 3587
+  },
+  {
+   "desde": "2026-12-14",
+   "total": 359018,
+   "respiratorias": 98376,
+   "influenza": 4216
+  }
+ ],
+ "regiones": [
+  {
+   "nombre": "Tarapacá",
+   "atenciones": 3522,
+   "anterior": 2341
+  },
+  {
+   "nombre": "Antofagasta",
+   "atenciones": 3247,
+   "anterior": 2225
+  },
+  {
+   "nombre": "Atacama",
+   "atenciones": 1613,
+   "anterior": 1527
+  },
+  {
+   "nombre": "Coquimbo",
+   "atenciones": 3028,
+   "anterior": 2515
+  },
+  {
+   "nombre": "Valparaíso",
+   "atenciones": 8501,
+   "anterior": 6344
+  },
+  {
+   "nombre": "O'Higgins",
+   "atenciones": 6480,
+   "anterior": 4422
+  },
+  {
+   "nombre": "Maule",
+   "atenciones": 9608,
+   "anterior": 7934
+  },
+  {
+   "nombre": "Biobío",
+   "atenciones": 11649,
+   "anterior": 9342
+  },
+  {
+   "nombre": "La Araucanía",
+   "atenciones": 4884,
+   "anterior": 5221
+  },
+  {
+   "nombre": "Los Lagos",
+   "atenciones": 5150,
+   "anterior": 5098
+  },
+  {
+   "nombre": "Aysén",
+   "atenciones": 455,
+   "anterior": 556
+  },
+  {
+   "nombre": "Magallanes",
+   "atenciones": 1366,
+   "anterior": 750
+  },
+  {
+   "nombre": "Metropolitana",
+   "atenciones": 32322,
+   "anterior": 20683
+  },
+  {
+   "nombre": "Los Ríos",
+   "atenciones": 2580,
+   "anterior": 2596
+  },
+  {
+   "nombre": "Arica y Parinacota",
+   "atenciones": 703,
+   "anterior": 700
+  },
+  {
+   "nombre": "Ñuble",
+   "atenciones": 3268,
+   "anterior": 2825
+  }
+ ]
+}

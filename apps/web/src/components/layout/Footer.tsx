@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { CorreoContacto } from "@/components/layout/CorreoContacto"
 import { Logo } from "@/components/layout/Logo"
+import { TEMAS } from "@/lib/secciones"
 import { Twitter, Mail, Instagram, Youtube } from "lucide-react"
 
 export function Footer() {
@@ -20,31 +21,13 @@ export function Footer() {
                     <div>
                         <h3 className="font-semibold mb-4">Plataforma</h3>
                         <ul className="space-y-2 text-sm">
-                            <li>
-                                <Link href="/datos/presupuesto" className="text-muted-foreground hover:text-primary transition-colors">
-                                    ¿Dónde va la plata?
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/datos/licitaciones" className="text-muted-foreground hover:text-primary transition-colors">
-                                    ¿Quién compite?
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/datos/compras" className="text-muted-foreground hover:text-primary transition-colors">
-                                    Compras públicas
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/datos/salud" className="text-muted-foreground hover:text-primary transition-colors">
-                                    Compras en salud
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/datos/educacion" className="text-muted-foreground hover:text-primary transition-colors">
-                                    Compras en educación
-                                </Link>
-                            </li>
+                            {TEMAS.flatMap((t) => t.secciones).map(({ href, titulo }) => (
+                                <li key={href}>
+                                    <Link href={href} className="text-muted-foreground hover:text-primary transition-colors">
+                                        {titulo}
+                                    </Link>
+                                </li>
+                            ))}
                             <li>
                                 <Link href="/noticias" className="text-muted-foreground hover:text-primary transition-colors">
                                     Noticias

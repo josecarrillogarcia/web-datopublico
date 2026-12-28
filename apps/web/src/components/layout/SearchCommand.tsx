@@ -2,17 +2,13 @@
 
 import * as React from "react"
 import {
-    BarChart3,
     HeartPulse,
-    GraduationCap,
     Newspaper,
     Home,
     Info,
     Mail,
     FileText,
     Search,
-    Landmark,
-    Store,
 } from "lucide-react"
 
 import {
@@ -24,6 +20,7 @@ import {
     CommandList,
     CommandSeparator,
 } from "@/components/ui/Command"
+import { TEMAS } from "@/lib/secciones"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/Button"
 
@@ -70,26 +67,12 @@ export function SearchCommand() {
                             <Home className="mr-2 h-4 w-4" />
                             <span>Inicio</span>
                         </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => router.push("/datos/presupuesto"))}>
-                            <Landmark className="mr-2 h-4 w-4" />
-                            <span>¿Dónde va la plata?</span>
-                        </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => router.push("/datos/licitaciones"))}>
-                            <Store className="mr-2 h-4 w-4" />
-                            <span>¿Quién compite?</span>
-                        </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => router.push("/datos/compras"))}>
-                            <BarChart3 className="mr-2 h-4 w-4" />
-                            <span>Compras Públicas</span>
-                        </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => router.push("/datos/salud"))}>
-                            <HeartPulse className="mr-2 h-4 w-4" />
-                            <span>Salud</span>
-                        </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => router.push("/datos/educacion"))}>
-                            <GraduationCap className="mr-2 h-4 w-4" />
-                            <span>Educación</span>
-                        </CommandItem>
+                        {TEMAS.flatMap((t) => t.secciones).map(({ href, icon: Icon, titulo }) => (
+                            <CommandItem key={href} onSelect={() => runCommand(() => router.push(href))}>
+                                <Icon className="mr-2 h-4 w-4" />
+                                <span>{titulo}</span>
+                            </CommandItem>
+                        ))}
                         <CommandItem onSelect={() => runCommand(() => router.push("/noticias"))}>
                             <Newspaper className="mr-2 h-4 w-4" />
                             <span>Noticias</span>

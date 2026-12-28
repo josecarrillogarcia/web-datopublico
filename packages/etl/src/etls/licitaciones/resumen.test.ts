@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LectorLicitaciones, resumirLicitaciones, tamano } from './resumen.js';
+import { LectorLicitaciones, porMunicipalidad, resumirLicitaciones, tamano } from './resumen.js';
 
 const LE = 'Licitación Pública Entre 100 y 1000 UTM (LE)';
 const ENCABEZADO = '"Codigo";"Link";"CodigoExterno";"Descripcion";"Tipo de Adquisicion";"Estado";"NombreOrganismo";"sector";"RutProveedor";"Rubro1"';
@@ -58,5 +58,16 @@ describe('licitaciones', () => {
   it('agrupa por tamaño según el tipo', () => {
     expect(tamano(LE)).toBe('De 100 a 1.000 UTM');
     expect(tamano('Licitación Pública MOP (O1)')).toBe('Otros tipos');
+  });
+
+  it('cuenta por municipalidad, sin corporaciones ni otros organismos', () => {
+    const { licitaciones } = leer([
+      fila('1-1-LE26', '1-9', { organismo: 'I MUNICIPALIDAD DE NUNOA' }),
+      fila('1-2-LE26', '1-9', { organismo: 'ILUSTRE MUNICIPALIDAD DE NUNOA' }),
+      fila('1-2-LE26', '2-7', { organismo: 'ILUSTRE MUNICIPALIDAD DE NUNOA' }),
+      fila('1-3-LE26', '1-9', { organismo: 'CORPORACION MUNICIPAL DE NUNOA' }),
+      fila('1-4-LE26', '1-9', { organismo: 'I MUNICIPALIDAD DE NUNOA', estado: 'Cerrada' }),
+    ]);
+    expect(porMunicipalidad(licitaciones)).toEqual({ 13120: [2, 1] });
   });
 });
