@@ -1,4 +1,5 @@
 import { NewsCard } from "@/components/news/NewsCard"
+import { nombreCategoria } from "@/lib/contenidos"
 import { createClient } from "@/lib/supabase/server"
 import { NOTICIAS_Y_ESTUDIOS_ACTIVOS } from "@/lib/features"
 import Link from "next/link"
@@ -51,7 +52,7 @@ export default async function NoticiasPage() {
                                     </Badge>
                                     <span className="text-sm text-muted-foreground flex items-center gap-2">
                                         <Calendar className="w-4 h-4" />
-                                        {featuredNews.published_at ? new Date(featuredNews.published_at).toLocaleDateString('es-CL') : ""}
+                                        {featuredNews.published_at ? new Date(featuredNews.published_at).toLocaleDateString('es-CL', { timeZone: 'America/Santiago' }) : ""}
                                     </span>
                                 </div>
                                 <h2 className="text-3xl md:text-4xl font-bold leading-tight group-hover:text-primary transition-colors">
@@ -60,7 +61,7 @@ export default async function NoticiasPage() {
                                     </Link>
                                 </h2>
                                 <p className="text-muted-foreground text-lg leading-relaxed line-clamp-4">
-                                    {featuredNews.content ? featuredNews.content.substring(0, 200) + "..." : ""}
+                                    {featuredNews.excerpt}
                                 </p>
                                 <div className="pt-4">
                                     <Link
@@ -81,10 +82,10 @@ export default async function NoticiasPage() {
                     <NewsCard
                         key={item.id}
                         title={item.title}
-                        excerpt={item.content ? item.content.substring(0, 150) + "..." : ""}
-                        date={item.published_at ? new Date(item.published_at).toLocaleDateString('es-CL') : ""}
+                        excerpt={item.excerpt ?? ""}
+                        date={item.published_at ? new Date(item.published_at).toLocaleDateString('es-CL', { timeZone: 'America/Santiago' }) : ""}
                         slug={item.slug}
-                        category="General"
+                        category={nombreCategoria("noticias", item.category) ?? "Noticia"}
                         imageUrl={item.image_url || undefined}
                     />
                 ))}

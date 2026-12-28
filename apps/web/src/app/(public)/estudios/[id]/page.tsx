@@ -2,6 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Calendar, Download } from "lucide-react"
 import { Button } from "@/components/ui/Button"
+import { Contenido } from "@/components/news/Contenido"
 import { createClient } from "@/lib/supabase/server"
 import { NOTICIAS_Y_ESTUDIOS_ACTIVOS } from "@/lib/features"
 
@@ -39,7 +40,7 @@ export default async function EstudioPage({ params }: { params: Promise<{ id: st
                 {estudio.published_at && (
                     <span className="flex items-center gap-2">
                         <Calendar className="w-4 h-4" />
-                        {new Date(estudio.published_at).toLocaleDateString('es-CL')}
+                        {new Date(estudio.published_at).toLocaleDateString('es-CL', { timeZone: 'America/Santiago' })}
                     </span>
                 )}
                 <span>Equipo DatoPúblico</span>
@@ -50,9 +51,7 @@ export default async function EstudioPage({ params }: { params: Promise<{ id: st
                 )}
             </div>
 
-            <div className="prose prose-lg prose-neutral dark:prose-invert max-w-none whitespace-pre-wrap">
-                {estudio.content}
-            </div>
+            <Contenido texto={estudio.content ?? ""} />
         </article>
     )
 }

@@ -7,7 +7,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/Input"
 import { toast } from "sonner"
 import { Copy, Loader2, Trash2, Upload, Image as ImageIcon } from "lucide-react"
-import Image from "next/image"
 
 type FileObject = {
     name: string
@@ -127,7 +126,7 @@ export default function MediaLibraryPage() {
     }
 
     return (
-        <div className="space-y-6">
+        <div className="container mx-auto px-4 py-8 space-y-6">
             <div className="flex items-center justify-between">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight">Biblioteca de Medios</h2>
@@ -173,12 +172,7 @@ export default function MediaLibraryPage() {
                                 const { data: { publicUrl } } = supabase.storage.from(BUCKET_NAME).getPublicUrl(file.name)
                                 return (
                                     <div key={file.id} className="group relative aspect-square bg-muted rounded-lg overflow-hidden border">
-                                        <Image
-                                            src={publicUrl}
-                                            alt={file.name}
-                                            fill
-                                            className="object-cover"
-                                        />
+                                        <img src={publicUrl} alt={file.name} className="h-full w-full object-cover" />
                                         <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                                             <Button
                                                 variant="secondary"
