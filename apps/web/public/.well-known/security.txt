@@ -1,0 +1,6 @@
+# Cómo reportar un problema de seguridad en DatoPúblico.cl
+Contact: mailto:datopublico.cl@gmail.com
+Expires: 2027-12-29T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://datopublico.cl/.well-known/security.txt
+Policy: https://github.com/josecarrillogarcia/web-datopublico/blob/main/SECURITY.md

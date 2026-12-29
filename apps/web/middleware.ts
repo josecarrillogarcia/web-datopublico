@@ -11,8 +11,8 @@ export const config = {
          * Interceptar todas las rutas excepto:
          * - _next/static (archivos estáticos)
          * - _next/image (optimización de imágenes)
-         * - favicon.ico y archivos de imagen
+         * - favicon.ico, robots.txt, sitemap.xml, .well-known y archivos de imagen
          */
-        '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+        '/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|\\.well-known/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
     ],
 }
