@@ -27,12 +27,12 @@
   "dependencies": {
     "@datopublico/compras": "*",
     "@supabase/supabase-js": "^2.84.0",
-    "fast-xml-parser": "^4.5.0",
-    "dotenv": "^16.4.0"
+    "dotenv": "^16.4.0",
+    "fast-xml-parser": "^5.12.2"
   },
   "devDependencies": {
     "tsx": "^4.19.0",
     "typescript": "^5.7.0",
-    "vitest": "^3.0.0"
+    "vitest": "^4.1.12"
   }
 }

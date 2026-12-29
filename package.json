@@ -20,5 +20,8 @@
     "etl:discovery": "npm run etl:discovery --workspace=packages/etl",
     "verificar": "npm run verificar --workspace=packages/etl",
     "verificar:fuente": "npm run verificar:fuente --workspace=packages/etl --"
+  },
+  "overrides": {
+    "postcss-selector-parser": "6.1.6"
   }
 }
