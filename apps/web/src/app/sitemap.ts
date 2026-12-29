@@ -23,6 +23,8 @@ const PAGINAS = [
     "/terminos",
     "/privacidad",
     "/correcciones",
+    "/servicios",
+    "/financiamiento",
     ...(LEGISLATIVO_ACTIVO ? ["/datos/legislativo"] : []),
     ...(NOTICIAS_Y_ESTUDIOS_ACTIVOS ? ["/noticias", "/estudios"] : []),
 ]

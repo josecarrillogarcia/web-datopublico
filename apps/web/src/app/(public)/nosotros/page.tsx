@@ -53,6 +53,9 @@ export default function NosotrosPage() {
                         </Link>
                     </Button>
                     <Button variant="outline" asChild>
+                        <Link href="/financiamiento">Cómo nos financiamos</Link>
+                    </Button>
+                    <Button variant="outline" asChild>
                         <Link href="/metodologia">Metodología y fuentes</Link>
                     </Button>
                 </div>

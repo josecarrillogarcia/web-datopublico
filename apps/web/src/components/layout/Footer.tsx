@@ -55,6 +55,16 @@ export function Footer() {
                                 </Link>
                             </li>
                             <li>
+                                <Link href="/financiamiento" className="text-muted-foreground hover:text-primary transition-colors">
+                                    Cómo nos financiamos
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/servicios" className="text-muted-foreground hover:text-primary transition-colors">
+                                    Servicios
+                                </Link>
+                            </li>
+                            <li>
                                 <Link href="/correcciones" className="text-muted-foreground hover:text-primary transition-colors">
                                     Correcciones
                                 </Link>
