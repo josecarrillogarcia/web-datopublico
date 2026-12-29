@@ -1,4 +1,4 @@
-import { Activity, BookOpenCheck, Building2, Flame, GraduationCap, HeartPulse, Landmark, MapPin, Newspaper, Store, type LucideIcon } from "lucide-react"
+import { Activity, BookOpenCheck, Building2, Flame, GraduationCap, HeartPulse, Landmark, MapPin, Newspaper, Store, Trophy, type LucideIcon } from "lucide-react"
 
 export interface Seccion { href: string; icon: LucideIcon; titulo: string; texto: string }
 
@@ -27,6 +27,12 @@ export const TEMAS: { tema: string; secciones: Seccion[] }[] = [
             { href: "/datos/compras", icon: Building2, titulo: "Compras públicas", texto: "Órdenes de compra del Estado registradas en Mercado Público." },
             { href: "/datos/salud", icon: HeartPulse, titulo: "Compras en salud", texto: "Las mismas órdenes de compra, filtradas por el sector salud." },
             { href: "/datos/educacion", icon: GraduationCap, titulo: "Compras en educación", texto: "Las mismas órdenes de compra, filtradas por organismos educativos." },
+        ],
+    },
+    {
+        tema: "Deporte",
+        secciones: [
+            { href: "/datos/futbol", icon: Trophy, titulo: "La plata del fútbol", texto: "Ingresos, resultados y deudas de Colo-Colo, la U y la UC, según la CMF." },
         ],
     },
 ]

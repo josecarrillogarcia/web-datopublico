@@ -22,7 +22,7 @@ export default function MetodologiaPage() {
             <section id="fuentes" className="scroll-mt-24 space-y-4 leading-relaxed">
                 <h2 className="text-3xl">Fuentes</h2>
                 <p>
-                    Hoy trabajamos con siete fuentes. La primera son los archivos mensuales de órdenes de compra que publica la <strong>Dirección ChileCompra</strong> en{" "}
+                    Hoy trabajamos con ocho fuentes. La primera son los archivos mensuales de órdenes de compra que publica la <strong>Dirección ChileCompra</strong> en{" "}
                     <a href="https://datos-abiertos.chilecompra.cl/descargas" target="_blank" rel="noopener noreferrer" className={enlace}>Datos Abiertos</a>. Son las órdenes emitidas en Mercado Público, el sistema de compras del Estado.
                 </p>
                 <p>
@@ -32,7 +32,7 @@ export default function MetodologiaPage() {
                     La tercera es la <a href="https://www.dipres.gob.cl/597/w3-multipropertyvalues-25910-37782.html" target="_blank" rel="noopener noreferrer" className={enlace}>ejecución presupuestaria</a> que publica cada mes la <strong>Dirección de Presupuestos</strong> (DIPRES): cuánto tenía cada institución para el año y cuánto ha gastado.
                 </p>
                 <p>
-                    La cuarta son las <a href="https://informacionestadistica.agenciaeducacion.cl/" target="_blank" rel="noopener noreferrer" className={enlace}>bases de datos del Simce</a> de la <strong>Agencia de Calidad de la Educación</strong>. La quinta, las <a href="https://repositoriodeis.minsal.cl/SistemaAtencionesUrgencia/AtencionesUrgencia2026.zip" target="_blank" rel="noopener noreferrer" className={enlace}>atenciones de urgencia</a> que reúne el Departamento de Estadísticas del <strong>Ministerio de Salud</strong> (DEIS). La sexta, el reparto del <a href="https://web.tesoreria.cl/wp-content/uploads/2026/03/Datos_IFC_Cierre_2025.xlsx" target="_blank" rel="noopener noreferrer" className={enlace}>Fondo Común Municipal</a> que informa la <strong>Tesorería General de la República</strong>. La séptima, las <a href="https://www.conaf.cl/mapas-incendios-forestales/ocurrencia-nacional.htm" target="_blank" rel="noopener noreferrer" className={enlace}>estadísticas de incendios</a> y el catastro de bosques de la <strong>Corporación Nacional Forestal</strong> (Conaf).
+                    La cuarta son las <a href="https://informacionestadistica.agenciaeducacion.cl/" target="_blank" rel="noopener noreferrer" className={enlace}>bases de datos del Simce</a> de la <strong>Agencia de Calidad de la Educación</strong>. La quinta, las <a href="https://repositoriodeis.minsal.cl/SistemaAtencionesUrgencia/AtencionesUrgencia2026.zip" target="_blank" rel="noopener noreferrer" className={enlace}>atenciones de urgencia</a> que reúne el Departamento de Estadísticas del <strong>Ministerio de Salud</strong> (DEIS). La sexta, el reparto del <a href="https://web.tesoreria.cl/wp-content/uploads/2026/03/Datos_IFC_Cierre_2025.xlsx" target="_blank" rel="noopener noreferrer" className={enlace}>Fondo Común Municipal</a> que informa la <strong>Tesorería General de la República</strong>. La séptima, las <a href="https://www.conaf.cl/mapas-incendios-forestales/ocurrencia-nacional.htm" target="_blank" rel="noopener noreferrer" className={enlace}>estadísticas de incendios</a> y el catastro de bosques de la <strong>Corporación Nacional Forestal</strong> (Conaf). La octava, los <a href="https://www.cmfchile.cl/educa/621/w3-propertyvalue-1078.html" target="_blank" rel="noopener noreferrer" className={enlace}>estados financieros de los clubes de fútbol</a> que recibe y publica la <strong>Comisión para el Mercado Financiero</strong> (CMF).
                 </p>
                 <p>
                     Cuando sumemos otra fuente, la agregaremos a esta página.
@@ -183,6 +183,27 @@ export default function MetodologiaPage() {
                     </li>
                     <li>
                         <strong>Bosques.</strong> Son las hectáreas del catastro de Conaf. Una plantación se cuenta como bosque aunque se vaya a cosechar.
+                    </li>
+                </ol>
+            </section>
+
+            <section id="futbol" className="scroll-mt-24 space-y-4 leading-relaxed">
+                <h2 className="text-3xl">Qué hacemos con la plata del fútbol</h2>
+                <ol className="list-decimal pl-5 space-y-3 marker:font-mono marker:text-primary">
+                    <li>
+                        <strong>Qué clubes.</strong> Colo-Colo, la U y la UC, porque las sociedades que los administran (Blanco y Negro, Azul Azul y Cruzados) están inscritas como emisoras de valores y la CMF publica sus estados financieros completos.
+                    </li>
+                    <li>
+                        <strong>Qué cifras.</strong> Copiamos de la ficha de cada sociedad en la CMF los ingresos de actividades ordinarias, la ganancia o pérdida, el total de pasivos, el patrimonio y el efectivo. Son estados consolidados y la CMF los publica en miles de pesos.
+                    </li>
+                    <li>
+                        <strong>Sin inflación.</strong> Comparamos los pesos de cada año tal como se informaron. No los ajustamos por el IPC.
+                    </li>
+                    <li>
+                        <strong>Cuando cambian las cifras.</strong> Si una sociedad corrige un período en un informe posterior, dejamos lo que informó primero y lo decimos en la página.
+                    </li>
+                    <li>
+                        <strong>Sanciones.</strong> Son los comunicados de la CMF que sancionan a organizaciones deportivas profesionales por no entregar a tiempo su información financiera.
                     </li>
                 </ol>
             </section>

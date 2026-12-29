@@ -15,6 +15,7 @@ const PAGINAS = [
     "/datos/simce",
     "/datos/comunas",
     "/datos/incendios",
+    "/datos/futbol",
     "/contingencia",
     "/metodologia",
     "/nosotros",
