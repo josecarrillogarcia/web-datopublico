@@ -6,6 +6,7 @@
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { leerLineas, resumirPresupuesto } from './resumen.js';
+import { datos } from '../../lib/datos.js';
 
 const SITIO = 'https://www.dipres.gob.cl/597';
 /** Página "Ejecución Total" de cada año. DIPRES le da un número nuevo a cada una. */
@@ -14,7 +15,7 @@ const PERIODOS = [
   'a Enero', 'a Febrero', 'Primer Trimestre', 'a Abril', 'a Mayo', 'Segundo Trimestre',
   'a Julio', 'a Agosto', 'Tercer Trimestre', 'a Octubre', 'a Noviembre', 'Cuarto Trimestre',
 ];
-const DESTINO = fileURLToPath(new URL('../../../../../apps/web/src/data/presupuesto/', import.meta.url));
+const DESTINO = datos('presupuesto/');
 
 async function descargar(url: string): Promise<Response> {
   const respuesta = await fetch(url, { signal: AbortSignal.timeout(60_000) });

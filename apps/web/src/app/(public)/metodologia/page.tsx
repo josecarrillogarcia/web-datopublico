@@ -55,7 +55,7 @@ export default function MetodologiaPage() {
                         <strong>Sector.</strong> Usamos el sector que informa ChileCompra. Educación no existe como sector en el archivo, así que la armamos con el nombre del organismo: servicios locales de educación, universidades y centros de formación técnica estatales, Junji, Junaeb y similares. Las compras educativas de los municipios quedan en Municipalidades.
                     </li>
                     <li>
-                        <strong>Revisión.</strong> Revisamos las órdenes más grandes. Si un monto parece tener un error de moneda, no lo corregimos: dejamos la orden fuera de los totales y la mostramos con el motivo. Puede haber errores que no detectamos.
+                        <strong>Revisión.</strong> Revisamos las órdenes más grandes. Si un monto parece tener un error de moneda, no lo corregimos: dejamos la orden fuera de los totales y la mostramos con el motivo. Puede haber errores que no detectamos; los que corregimos quedan en <Link href="/correcciones" className="text-primary underline underline-offset-4 hover:no-underline">Correcciones</Link>.
                     </li>
                     <li>
                         <strong>Exclusiones.</strong> Tampoco contamos las órdenes con cancelación solicitada ni las compras del Congreso Nacional.

@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { BarraNiveles, LeyendaNiveles } from "@/components/visualizations/NivelesSimce"
 import { enlace, entero, fecha } from "@/lib/formato"
 import { SIMCE } from "@/lib/simce"
+import { ReportarError } from "@/components/layout/ReportarError"
 
 const buscar = (grado: string, prueba: string) => SIMCE.resultados.find((r) => r.grado === grado && r.prueba === prueba)!
 
@@ -96,6 +97,7 @@ export function SimceDashboard() {
                 <p className="font-mono text-xs">
                     Fuente: Agencia de Calidad de la Educación, <a href={SIMCE.fuente} target="_blank" rel="noopener noreferrer" className={enlace}>bases de datos Simce {anio}</a> · Versión del {fecha(SIMCE.versionBase)}
                 </p>
+                <ReportarError tablero="Simce" periodo={String(anio)} />
             </div>
         </div>
     )

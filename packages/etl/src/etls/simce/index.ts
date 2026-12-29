@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { descargar, ejecutar } from '../../lib/comandos.js';
 import { GRADOS, PRUEBAS, leerCsv, porComuna, resumirGrado, type Fila, type Grado, type Prueba } from './resumen.js';
+import { datos } from '../../lib/datos.js';
 
 const SITIO = 'https://informacionestadistica.agenciaeducacion.cl';
 /** Identificadores de "Simce AAAA - Todos los grados" en el sitio de la Agencia. */
@@ -17,7 +18,7 @@ const ARCHIVOS: Record<number, string> = {
   2025: '1ba2ac5c-17ff-40d7-8b9a-7c90bcef3cdf;1.0',
 };
 const ANIO = 2025;
-const DESTINO = fileURLToPath(new URL('../../../../../apps/web/src/data/simce/', import.meta.url));
+const DESTINO = datos('simce/');
 
 async function abrir(anio: number, carpeta: string): Promise<(grado: Grado, tabla: 'rbd' | 'comuna') => Promise<Fila[] | null>> {
   const ruta = join(carpeta, `${anio}.rar`);

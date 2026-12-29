@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card"
 import { cambio, enlace, entero, fecha, pesos } from "@/lib/formato"
 import { BOSQUES, COMPRAS_CONAF, HISTORIA, PARTE_ENERO_FEBRERO, PEOR_TEMPORADA, PRESUPUESTO_FUEGO, TEMPORADA } from "@/lib/incendios"
+import { ReportarError } from "@/components/layout/ReportarError"
 
 const externo = { target: "_blank", rel: "noopener noreferrer", className: enlace }
 const de100 = (parte: number, total: number) => entero.format((parte / total) * 100)
@@ -199,6 +200,7 @@ export function IncendiosDashboard() {
             <p className="text-sm text-muted-foreground max-w-3xl">
                 Los datos de la temporada en curso pueden cambiar a medida que Conaf mide cada incendio. <Link href="/metodologia#incendios" className={enlace}>Ver la metodología</Link>.
             </p>
+            <ReportarError tablero="Incendios forestales" periodo={corte} />
         </div>
     )
 }

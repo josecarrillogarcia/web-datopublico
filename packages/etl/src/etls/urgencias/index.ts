@@ -8,9 +8,10 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { descargar, leerZip } from '../../lib/comandos.js';
 import { LectorUrgencias } from './resumen.js';
+import { datos } from '../../lib/datos.js';
 
 const BASE = 'https://repositoriodeis.minsal.cl/SistemaAtencionesUrgencia/AtencionesUrgencia';
-const DESTINO = fileURLToPath(new URL('../../../../../apps/web/src/data/urgencias/', import.meta.url));
+const DESTINO = datos('urgencias/');
 
 const anio = Number(process.argv[2]);
 if (!Number.isInteger(anio) || anio < 2024) throw new Error('Indica el año: npm run etl:urgencias -- 2026');

@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ChevronDown } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card"
 import type { Grupo, ResumenLicitaciones } from "@/lib/licitaciones"
+import { ReportarError } from "@/components/layout/ReportarError"
 
 const entero = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 })
 const enlace = "text-primary underline underline-offset-4 hover:no-underline"
@@ -137,6 +138,7 @@ export function LicitacionesDashboard({ resumen: r }: { resumen: ResumenLicitaci
                 <p className="font-mono text-xs">
                     Fuente: Dirección ChileCompra, <a href={r.fuente} target="_blank" rel="noopener noreferrer" className={enlace}>Datos Abiertos, licitaciones</a> · Publicadas de {periodo} · Archivos actualizados entre el {fecha(r.archivosActualizados.primero)} y el {fecha(r.archivosActualizados.ultimo)}
                 </p>
+                <ReportarError tablero="Licitaciones" periodo={periodo} />
             </div>
         </div>
     )
