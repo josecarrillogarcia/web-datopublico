@@ -15,7 +15,7 @@ export default function ErrorPagina({ error, reset }: { error: Error & { digest?
             <div className="container mx-auto px-4 py-24 max-w-2xl space-y-5">
                 <h1 className="text-4xl md:text-5xl tracking-tight">Algo falló al cargar esta página</h1>
                 <p className="text-lg text-muted-foreground">
-                    Puede ser algo pasajero. Prueba de nuevo y, si sigue fallando, avísanos a datopublico.cl@gmail.com
+                    Puede ser algo pasajero. Prueba de nuevo y, si sigue fallando, avísanos a contacto@datopublico.cl
                     {error.digest ? <> con este código: <span className="font-mono">{error.digest}</span></> : null}.
                 </p>
                 <div className="flex gap-3">
