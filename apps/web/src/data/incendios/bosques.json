@@ -1,0 +1,107 @@
+{
+  "fuente": "https://www.conaf.cl/centro-documental/catastro-de-los-recursos-vegetacionales-y-uso-de-la-tierra-de-chile-estadisticas-actualizacion-2025/",
+  "anio": 2025,
+  "total": {
+    "nativo": 15536329,
+    "plantaciones": 3142780,
+    "mixto": 183646
+  },
+  "regiones": [
+    {
+      "nombre": "Arica y Parinacota",
+      "plantaciones": 21,
+      "nativo": 47151,
+      "mixto": 0
+    },
+    {
+      "nombre": "Tarapacá",
+      "plantaciones": 29264,
+      "nativo": 33246,
+      "mixto": 0
+    },
+    {
+      "nombre": "Antofagasta",
+      "plantaciones": 3050,
+      "nativo": 11899,
+      "mixto": 0
+    },
+    {
+      "nombre": "Atacama",
+      "plantaciones": 276,
+      "nativo": 3224,
+      "mixto": 0
+    },
+    {
+      "nombre": "Coquimbo",
+      "plantaciones": 12285,
+      "nativo": 48475,
+      "mixto": 886
+    },
+    {
+      "nombre": "Valparaíso",
+      "plantaciones": 76602,
+      "nativo": 413765,
+      "mixto": 1185
+    },
+    {
+      "nombre": "Metropolitana",
+      "plantaciones": 9288,
+      "nativo": 383558,
+      "mixto": 510
+    },
+    {
+      "nombre": "O'Higgins",
+      "plantaciones": 159310,
+      "nativo": 428776,
+      "mixto": 2153
+    },
+    {
+      "nombre": "Maule",
+      "plantaciones": 588926,
+      "nativo": 598607,
+      "mixto": 38968
+    },
+    {
+      "nombre": "Ñuble",
+      "plantaciones": 374438,
+      "nativo": 266092,
+      "mixto": 20541
+    },
+    {
+      "nombre": "Biobío",
+      "plantaciones": 884932,
+      "nativo": 615663,
+      "mixto": 53980
+    },
+    {
+      "nombre": "La Araucanía",
+      "plantaciones": 656014,
+      "nativo": 1043079,
+      "mixto": 40126
+    },
+    {
+      "nombre": "Los Ríos",
+      "plantaciones": 214252,
+      "nativo": 938471,
+      "mixto": 10824
+    },
+    {
+      "nombre": "Los Lagos",
+      "plantaciones": 98362,
+      "nativo": 2791762,
+      "mixto": 12407
+    },
+    {
+      "nombre": "Aysén",
+      "plantaciones": 35474,
+      "nativo": 5152384,
+      "mixto": 2066
+    },
+    {
+      "nombre": "Magallanes",
+      "plantaciones": 286,
+      "nativo": 2760177,
+      "mixto": 0
+    }
+  ]
+}

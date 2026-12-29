@@ -1,4 +1,4 @@
-import { Activity, BookOpenCheck, Building2, GraduationCap, HeartPulse, Landmark, MapPin, Newspaper, Store, type LucideIcon } from "lucide-react"
+import { Activity, BookOpenCheck, Building2, Flame, GraduationCap, HeartPulse, Landmark, MapPin, Newspaper, Store, type LucideIcon } from "lucide-react"
 
 export interface Seccion { href: string; icon: LucideIcon; titulo: string; texto: string }
 
@@ -9,6 +9,7 @@ export const TEMAS: { tema: string; secciones: Seccion[] }[] = [
         secciones: [
             { href: "/datos/comunas", icon: MapPin, titulo: "Tu comuna", texto: "Educación, urgencias y municipalidad en un solo lugar." },
             { href: "/contingencia", icon: Newspaper, titulo: "Contingencia", texto: "Temas que están en las noticias, con el dato oficial al lado." },
+            { href: "/datos/incendios", icon: Flame, titulo: "Incendios y bosques", texto: "Cómo viene la temporada, cuánto se gasta y cuánto bosque hay." },
         ],
     },
     {

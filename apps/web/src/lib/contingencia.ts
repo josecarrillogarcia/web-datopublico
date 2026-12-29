@@ -50,6 +50,7 @@ export const TEMAS_DE_CONTINGENCIA: Tema[] = [
         ],
         contexto: "No pasa igual en todas partes. En Coquimbo se han quemado 369 hectáreas, cuatro veces las 92 de la temporada anterior, y en Los Lagos 82, casi el triple que las 30 de entonces. El verano recién empieza y las cifras pueden cambiar rápido.",
         fuente: { texto: "Conaf, informe diario estadístico, 28-12-2026 a las 16:20", href: "https://www.conaf.cl/mapas-incendios-forestales/ocurrencia-nacional.htm" },
+        seguir: { texto: "Ver la temporada completa, región por región", href: "/datos/incendios" },
         noticias: [
             { medio: "BioBioChile", titulo: "Senapred declara Alerta Roja para la comuna de Navidad en O'Higgins por incendio forestal", fecha: "2026-12-26", href: "https://www.biobiochile.cl/noticias/nacional/region-de-ohiggins/2026/12/26/senapred-declara-alerta-roja-para-la-comuna-de-navidad-en-ohiggins-por-incendio-forestal.shtml" },
             { medio: "El Periodista", titulo: "Incendios forestales disminuyen un 58% en Chile", fecha: "2026-12-25", href: "https://www.elperiodista.cl/2026/12/incendios-forestales-disminuyen-un-58-en-chile/" },

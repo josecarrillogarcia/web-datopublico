@@ -22,7 +22,7 @@ export default function MetodologiaPage() {
             <section id="fuentes" className="scroll-mt-24 space-y-4 leading-relaxed">
                 <h2 className="text-3xl">Fuentes</h2>
                 <p>
-                    Hoy trabajamos con seis fuentes. La primera son los archivos mensuales de órdenes de compra que publica la <strong>Dirección ChileCompra</strong> en{" "}
+                    Hoy trabajamos con siete fuentes. La primera son los archivos mensuales de órdenes de compra que publica la <strong>Dirección ChileCompra</strong> en{" "}
                     <a href="https://datos-abiertos.chilecompra.cl/descargas" target="_blank" rel="noopener noreferrer" className={enlace}>Datos Abiertos</a>. Son las órdenes emitidas en Mercado Público, el sistema de compras del Estado.
                 </p>
                 <p>
@@ -32,7 +32,7 @@ export default function MetodologiaPage() {
                     La tercera es la <a href="https://www.dipres.gob.cl/597/w3-multipropertyvalues-25910-37782.html" target="_blank" rel="noopener noreferrer" className={enlace}>ejecución presupuestaria</a> que publica cada mes la <strong>Dirección de Presupuestos</strong> (DIPRES): cuánto tenía cada institución para el año y cuánto ha gastado.
                 </p>
                 <p>
-                    La cuarta son las <a href="https://informacionestadistica.agenciaeducacion.cl/" target="_blank" rel="noopener noreferrer" className={enlace}>bases de datos del Simce</a> de la <strong>Agencia de Calidad de la Educación</strong>. La quinta, las <a href="https://repositoriodeis.minsal.cl/SistemaAtencionesUrgencia/AtencionesUrgencia2026.zip" target="_blank" rel="noopener noreferrer" className={enlace}>atenciones de urgencia</a> que reúne el Departamento de Estadísticas del <strong>Ministerio de Salud</strong> (DEIS). La sexta, el reparto del <a href="https://web.tesoreria.cl/wp-content/uploads/2026/03/Datos_IFC_Cierre_2025.xlsx" target="_blank" rel="noopener noreferrer" className={enlace}>Fondo Común Municipal</a> que informa la <strong>Tesorería General de la República</strong>.
+                    La cuarta son las <a href="https://informacionestadistica.agenciaeducacion.cl/" target="_blank" rel="noopener noreferrer" className={enlace}>bases de datos del Simce</a> de la <strong>Agencia de Calidad de la Educación</strong>. La quinta, las <a href="https://repositoriodeis.minsal.cl/SistemaAtencionesUrgencia/AtencionesUrgencia2026.zip" target="_blank" rel="noopener noreferrer" className={enlace}>atenciones de urgencia</a> que reúne el Departamento de Estadísticas del <strong>Ministerio de Salud</strong> (DEIS). La sexta, el reparto del <a href="https://web.tesoreria.cl/wp-content/uploads/2026/03/Datos_IFC_Cierre_2025.xlsx" target="_blank" rel="noopener noreferrer" className={enlace}>Fondo Común Municipal</a> que informa la <strong>Tesorería General de la República</strong>. La séptima, las <a href="https://www.conaf.cl/mapas-incendios-forestales/ocurrencia-nacional.htm" target="_blank" rel="noopener noreferrer" className={enlace}>estadísticas de incendios</a> y el catastro de bosques de la <strong>Corporación Nacional Forestal</strong> (Conaf).
                 </p>
                 <p>
                     Cuando sumemos otra fuente, la agregaremos a esta página.
@@ -156,6 +156,33 @@ export default function MetodologiaPage() {
                     </li>
                     <li>
                         <strong>Revisión.</strong> Repetimos el conteo con un segundo programa y coincidió. El Ministerio puede corregir los datos después de publicarlos.
+                    </li>
+                </ol>
+            </section>
+
+            <section id="incendios" className="scroll-mt-24 space-y-4 leading-relaxed">
+                <h2 className="text-3xl">Qué hacemos con los incendios y bosques</h2>
+                <ol className="list-decimal pl-5 space-y-3 marker:font-mono marker:text-primary">
+                    <li>
+                        <strong>Temporada.</strong> Va del 1 de julio al 30 de junio. Tomamos el informe diario de Conaf y revisamos que las 16 regiones sumen el total. La página muestra el día y la hora de esa copia.
+                    </li>
+                    <li>
+                        <strong>Promedio de cinco años.</strong> Lo calcula Conaf, a la misma fecha de cada temporada.
+                    </li>
+                    <li>
+                        <strong>Historia.</strong> Las planillas de Conaf llegan hasta 2023-2024. Las dos temporadas siguientes vienen de un documento de Senapred con datos de Conaf. Las comprobamos con el promedio de cinco años que trae ese documento, y calzan.
+                    </li>
+                    <li>
+                        <strong>Enero y febrero.</strong> Es la parte de las hectáreas quemadas en esos meses, sumando las 20 temporadas de 2004-2005 a 2023-2024. Pesan mucho las dos más graves, 2016-2017 y 2022-2023.
+                    </li>
+                    <li>
+                        <strong>Presupuesto.</strong> Es el Programa de Manejo del Fuego de Conaf, sin los pagos de deuda. Otros organismos también gastan en incendios y no están en esta cifra.
+                    </li>
+                    <li>
+                        <strong>Compras.</strong> Son las órdenes de Conaf, con las mismas reglas de <a href="#proceso" className={enlace}>la sección de compras</a>. En aviones y helicópteros contamos las órdenes que los mencionan: arriendo y operación, y también repuestos, seguros y servicios relacionados.
+                    </li>
+                    <li>
+                        <strong>Bosques.</strong> Son las hectáreas del catastro de Conaf. Una plantación se cuenta como bosque aunque se vaya a cosechar.
                     </li>
                 </ol>
             </section>

@@ -1,0 +1,230 @@
+{
+  "fuente": "https://www.conaf.cl/mapas-incendios-forestales/ocurrencia-nacional.htm",
+  "temporada": "2026-2027",
+  "temporadaAnterior": "2025-2026",
+  "fecha": "2026-12-28",
+  "hora": "21:20",
+  "total": {
+    "nombre": "Total",
+    "incendios": {
+      "actual": 860,
+      "anterior": 1963,
+      "promedio": 2077.8
+    },
+    "hectareas": {
+      "actual": 1533.31,
+      "anterior": 10701.21,
+      "promedio": 21384.62
+    }
+  },
+  "regiones": [
+    {
+      "nombre": "Arica y Parinacota",
+      "incendios": {
+        "actual": 17,
+        "anterior": 5,
+        "promedio": 5
+      },
+      "hectareas": {
+        "actual": 44.84,
+        "anterior": 61.11,
+        "promedio": 49.72
+      }
+    },
+    {
+      "nombre": "Tarapacá",
+      "incendios": {
+        "actual": 6,
+        "anterior": 5,
+        "promedio": 2.8
+      },
+      "hectareas": {
+        "actual": 22.15,
+        "anterior": 8.68,
+        "promedio": 83.99
+      }
+    },
+    {
+      "nombre": "Antofagasta",
+      "incendios": {
+        "actual": 1,
+        "anterior": 1,
+        "promedio": 2.4
+      },
+      "hectareas": {
+        "actual": 1,
+        "anterior": 0.5,
+        "promedio": 12.56
+      }
+    },
+    {
+      "nombre": "Atacama",
+      "incendios": {
+        "actual": 4,
+        "anterior": 6,
+        "promedio": 11.8
+      },
+      "hectareas": {
+        "actual": 20.11,
+        "anterior": 2.98,
+        "promedio": 26.34
+      }
+    },
+    {
+      "nombre": "Coquimbo",
+      "incendios": {
+        "actual": 59,
+        "anterior": 49,
+        "promedio": 36.6
+      },
+      "hectareas": {
+        "actual": 370.78,
+        "anterior": 91.64,
+        "promedio": 390.19
+      }
+    },
+    {
+      "nombre": "Valparaíso",
+      "incendios": {
+        "actual": 118,
+        "anterior": 230,
+        "promedio": 221
+      },
+      "hectareas": {
+        "actual": 50.41,
+        "anterior": 967.49,
+        "promedio": 2982.68
+      }
+    },
+    {
+      "nombre": "Metropolitana",
+      "incendios": {
+        "actual": 122,
+        "anterior": 276,
+        "promedio": 238.4
+      },
+      "hectareas": {
+        "actual": 167.51,
+        "anterior": 3550.41,
+        "promedio": 4724.22
+      }
+    },
+    {
+      "nombre": "O'Higgins",
+      "incendios": {
+        "actual": 81,
+        "anterior": 178,
+        "promedio": 149.4
+      },
+      "hectareas": {
+        "actual": 265.07,
+        "anterior": 1884.12,
+        "promedio": 2787.85
+      }
+    },
+    {
+      "nombre": "Maule",
+      "incendios": {
+        "actual": 75,
+        "anterior": 295,
+        "promedio": 276
+      },
+      "hectareas": {
+        "actual": 178.51,
+        "anterior": 2053.31,
+        "promedio": 2083.34
+      }
+    },
+    {
+      "nombre": "Ñuble",
+      "incendios": {
+        "actual": 34,
+        "anterior": 173,
+        "promedio": 146.8
+      },
+      "hectareas": {
+        "actual": 25.3,
+        "anterior": 553.88,
+        "promedio": 1022.37
+      }
+    },
+    {
+      "nombre": "Biobío",
+      "incendios": {
+        "actual": 72,
+        "anterior": 320,
+        "promedio": 487.6
+      },
+      "hectareas": {
+        "actual": 66.35,
+        "anterior": 955.18,
+        "promedio": 1463.55
+      }
+    },
+    {
+      "nombre": "La Araucanía",
+      "incendios": {
+        "actual": 187,
+        "anterior": 313,
+        "promedio": 342
+      },
+      "hectareas": {
+        "actual": 151.34,
+        "anterior": 485.74,
+        "promedio": 4990.88
+      }
+    },
+    {
+      "nombre": "Los Ríos",
+      "incendios": {
+        "actual": 20,
+        "anterior": 25,
+        "promedio": 30
+      },
+      "hectareas": {
+        "actual": 7.69,
+        "anterior": 13.02,
+        "promedio": 31.74
+      }
+    },
+    {
+      "nombre": "Los Lagos",
+      "incendios": {
+        "actual": 52,
+        "anterior": 68,
+        "promedio": 106.4
+      },
+      "hectareas": {
+        "actual": 81.9,
+        "anterior": 29.98,
+        "promedio": 100.51
+      }
+    },
+    {
+      "nombre": "Aysén",
+      "incendios": {
+        "actual": 7,
+        "anterior": 14,
+        "promedio": 15.6
+      },
+      "hectareas": {
+        "actual": 54.75,
+        "anterior": 38.45,
+        "promedio": 415.76
+      }
+    },
+    {
+      "nombre": "Magallanes",
+      "incendios": {
+        "actual": 5,
+        "anterior": 5,
+        "promedio": 6
+      },
+      "hectareas": {
+        "actual": 25.58,
+        "anterior": 4.73,
+        "promedio": 218.91
+      }
+    }
+  ]
+}

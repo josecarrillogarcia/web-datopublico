@@ -10,6 +10,7 @@
     "etl:licitaciones": "tsx src/etls/licitaciones/index.ts",
     "etl:simce": "tsx src/etls/simce/index.ts",
     "etl:urgencias": "tsx src/etls/urgencias/index.ts",
+    "etl:incendios": "tsx src/etls/incendios/index.ts",
     "etl:fondo-comun": "tsx src/etls/fondo-comun/index.ts",
     "etl:discovery": "tsx src/etls/legislativo/discovery.ts",
     "etl:diputados": "tsx src/etls/legislativo/diputados.ts",

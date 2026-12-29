@@ -1,0 +1,106 @@
+{
+  "fuente": "https://www.conaf.cl/centro-documental/ocurrencia-y-dano-de-incendios-de-magnitud-1985-2023/",
+  "fuenteReciente": "https://media.senapred.cl/wp-content/uploads/2026/11/30181222/documento-estrategia-IIFF_2026.pdf",
+  "temporadas": [
+    {
+      "temporada": "2006-2007",
+      "incendios": 5143,
+      "hectareas": 43384
+    },
+    {
+      "temporada": "2007-2008",
+      "incendios": 6975,
+      "hectareas": 42037
+    },
+    {
+      "temporada": "2008-2009",
+      "incendios": 6157,
+      "hectareas": 64223
+    },
+    {
+      "temporada": "2009-2010",
+      "incendios": 4069,
+      "hectareas": 58364
+    },
+    {
+      "temporada": "2010-2011",
+      "incendios": 4952,
+      "hectareas": 47035
+    },
+    {
+      "temporada": "2011-2012",
+      "incendios": 5509,
+      "hectareas": 90279
+    },
+    {
+      "temporada": "2012-2013",
+      "incendios": 5651,
+      "hectareas": 17109
+    },
+    {
+      "temporada": "2013-2014",
+      "incendios": 6335,
+      "hectareas": 105992
+    },
+    {
+      "temporada": "2014-2015",
+      "incendios": 8048,
+      "hectareas": 128654
+    },
+    {
+      "temporada": "2015-2016",
+      "incendios": 6784,
+      "hectareas": 42097
+    },
+    {
+      "temporada": "2016-2017",
+      "incendios": 5274,
+      "hectareas": 570197
+    },
+    {
+      "temporada": "2017-2018",
+      "incendios": 6081,
+      "hectareas": 39554
+    },
+    {
+      "temporada": "2018-2019",
+      "incendios": 7219,
+      "hectareas": 80064
+    },
+    {
+      "temporada": "2019-2020",
+      "incendios": 8127,
+      "hectareas": 102292
+    },
+    {
+      "temporada": "2020-2021",
+      "incendios": 7101,
+      "hectareas": 35623
+    },
+    {
+      "temporada": "2021-2022",
+      "incendios": 6947,
+      "hectareas": 125335
+    },
+    {
+      "temporada": "2022-2023",
+      "incendios": 6982,
+      "hectareas": 429103
+    },
+    {
+      "temporada": "2023-2024",
+      "incendios": 5958,
+      "hectareas": 73835
+    },
+    {
+      "temporada": "2024-2025",
+      "incendios": 6271,
+      "hectareas": 91674
+    },
+    {
+      "temporada": "2025-2026",
+      "incendios": 5166,
+      "hectareas": 79036
+    }
+  ]
+}
