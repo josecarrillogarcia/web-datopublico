@@ -1,0 +1,28 @@
+name: Verificar datos
+
+# Revisa los datos publicados y corre las pruebas del ETL antes de unir una
+# rama, y de nuevo en main. Si algo no calza, la revisión queda en rojo.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci --workspace=packages/etl
+      - name: Pruebas del ETL y del verificador
+        run: npm test --workspace=packages/etl
+      - name: Informe del verificador
+        run: npm run verificar

@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ChevronDown } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card"
 import type { Ministerio, Montos, Parte, ResumenPresupuesto } from "@/lib/presupuesto"
+import { ReportarError } from "@/components/layout/ReportarError"
 
 const entero = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 })
 const decimal = new Intl.NumberFormat("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
@@ -129,6 +130,7 @@ export function PresupuestoDashboard({ resumen }: { resumen: ResumenPresupuesto 
                 <p className="font-mono text-xs">
                     Fuente: Dirección de Presupuestos, <a href={resumen.fuente} target="_blank" rel="noopener noreferrer" className={enlace}>Ejecución presupuestaria {anio}</a> · Gasto de {periodo}, en pesos de cada mes · Archivo actualizado el {fecha(resumen.archivoActualizado)}
                 </p>
+                <ReportarError tablero="Presupuesto" periodo={periodo} />
             </div>
         </div>
     )

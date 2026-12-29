@@ -29,7 +29,7 @@ export default function TerminosPage() {
             </section>
             <section className="space-y-3">
                 <h2 className="text-2xl">Correcciones</h2>
-                <p>Si encuentras un error, avísanos. Si corresponde, lo corregimos. En <Link href="/metodologia" className={enlace}>Metodología</Link> explicamos cómo trabajamos.</p>
+                <p>Si encuentras un error, avísanos. Si corresponde, lo corregimos y lo anotamos en <Link href="/correcciones" className={enlace}>Correcciones</Link>. En <Link href="/metodologia" className={enlace}>Metodología</Link> explicamos cómo trabajamos.</p>
             </section>
             <section className="space-y-3">
                 <h2 className="text-2xl">Uso responsable</h2>

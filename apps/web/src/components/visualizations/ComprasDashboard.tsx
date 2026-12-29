@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select"
 import type { Ranking, ResumenMes } from "@datopublico/compras"
 import { fecha, millones, nombreMes, numero, urlOrden } from "@/lib/compras-formato"
+import { ReportarError } from "@/components/layout/ReportarError"
 
 interface ComprasDashboardProps {
     meses: ResumenMes[]
@@ -181,6 +182,7 @@ export function ComprasDashboard({ meses, sectorInicial = "todos" }: ComprasDash
                 <p className="font-mono text-xs">
                     Fuente: Dirección ChileCompra, <a href={resumen.fuente} className={enlace}>Datos Abiertos</a> · Órdenes del {periodo} · Archivo actualizado el {fecha(resumen.archivoActualizado)}
                 </p>
+                <ReportarError tablero="Compras públicas" periodo={periodo} />
             </div>
         </div>
     )

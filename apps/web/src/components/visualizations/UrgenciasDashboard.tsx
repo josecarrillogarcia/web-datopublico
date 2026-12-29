@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { LineaSemanal } from "@/components/visualizations/LineaSemanal"
 import { cambio, enlace, entero, fecha, rango } from "@/lib/formato"
 import { URGENCIAS, causa, type Cambio } from "@/lib/urgencias"
+import { ReportarError } from "@/components/layout/ReportarError"
 
 function Tabla({ filas, columna }: { filas: Cambio[]; columna: string }) {
     return (
@@ -98,6 +99,7 @@ export function UrgenciasDashboard() {
                 <p className="font-mono text-xs">
                     Fuente: DEIS, Ministerio de Salud, <a href={u.fuente} target="_blank" rel="noopener noreferrer" className={enlace}>Atenciones de urgencia</a> · Semana del {semana} · Archivo actualizado el {fecha(u.archivoActualizado)}
                 </p>
+                <ReportarError tablero="Urgencias" periodo={semana} />
             </div>
         </div>
     )

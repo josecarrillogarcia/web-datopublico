@@ -19,7 +19,8 @@
     "etl:historical": "tsx src/etls/legislativo/historical-details.ts",
     "etl:senado-details": "tsx src/etls/legislativo/senado-details.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "verificar": "tsx src/verificar/index.ts"
   },
   "dependencies": {
     "@datopublico/compras": "*",
