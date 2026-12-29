@@ -1,4 +1,4 @@
-const CORREO = "datopublico.cl@gmail.com"
+const CORREO = "contacto@datopublico.cl"
 
 export function CorreoContacto() {
     return (
