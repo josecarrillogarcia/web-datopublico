@@ -3,16 +3,16 @@
   "temporada": "2026-2027",
   "temporadaAnterior": "2025-2026",
   "fecha": "2026-12-28",
-  "hora": "21:20",
+  "hora": "23:00",
   "total": {
     "nombre": "Total",
     "incendios": {
-      "actual": 860,
+      "actual": 863,
       "anterior": 1963,
       "promedio": 2077.8
     },
     "hectareas": {
-      "actual": 1533.31,
+      "actual": 1533.34,
       "anterior": 10701.21,
       "promedio": 21384.62
     }
@@ -99,12 +99,12 @@
     {
       "nombre": "Metropolitana",
       "incendios": {
-        "actual": 122,
+        "actual": 124,
         "anterior": 276,
         "promedio": 238.4
       },
       "hectareas": {
-        "actual": 167.51,
+        "actual": 167.53,
         "anterior": 3550.41,
         "promedio": 4724.22
       }
@@ -164,12 +164,12 @@
     {
       "nombre": "La Araucanía",
       "incendios": {
-        "actual": 187,
+        "actual": 188,
         "anterior": 313,
         "promedio": 342
       },
       "hectareas": {
-        "actual": 151.34,
+        "actual": 151.35,
         "anterior": 485.74,
         "promedio": 4990.88
       }
