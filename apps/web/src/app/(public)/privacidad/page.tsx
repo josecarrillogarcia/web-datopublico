@@ -91,7 +91,7 @@ export default function PrivacidadPage() {
             <section className="space-y-3">
                 <h2 className="text-2xl">Con quién los compartimos y dónde se guardan</h2>
                 <p>
-                    Trabajamos con estos servicios, que tratan datos por encargo nuestro y solo para lo que les pedimos: Google (Gmail, para el correo de contacto, y el ingreso con cuenta de Google), MailerLite (boletín), Supabase (base de datos y cuentas) y Vercel (alojamiento del sitio).
+                    Trabajamos con estos servicios, que tratan datos por encargo nuestro y solo para lo que les pedimos: Zoho Mail (correo de contacto), Google (ingreso con cuenta de Google), MailerLite (boletín), Supabase (base de datos y cuentas) y Vercel (alojamiento del sitio).
                 </p>
                 <p>
                     Sus servidores están fuera de Chile. La base de datos está en Brasil, y los demás servicios pueden guardar datos en Estados Unidos o en la Unión Europea. Esa transferencia internacional se hace con las cláusulas de protección de datos que estos servicios ofrecen en sus contratos.
