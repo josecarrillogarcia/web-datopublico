@@ -20,7 +20,8 @@
     "etl:senado-details": "tsx src/etls/legislativo/senado-details.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verificar": "tsx src/verificar/index.ts"
+    "verificar": "tsx src/verificar/index.ts",
+    "verificar:fuente": "tsx src/verificar/fuente.ts"
   },
   "dependencies": {
     "@datopublico/compras": "*",

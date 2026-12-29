@@ -56,3 +56,28 @@ describe('verificador de datos publicados', () => {
     expect(r.hallazgos.map((h) => h.detalle)).toContain('la corrección 1 no tiene motivo');
   });
 });
+
+import { comparar } from './comparar.js';
+
+describe('comparación con la fuente', () => {
+  const base = { archivoActualizado: '2026-12-25T10:00:00Z', total: { monto: 100 }, filas: [{ n: 1 }, { n: 2 }] };
+
+  it('calza cuando los números son iguales', () => {
+    expect(comparar(base, structuredClone(base)).estado).toBe('calza');
+  });
+
+  it('avisa cuando la fuente se actualizó después de publicar', () => {
+    const nuevo = { ...structuredClone(base), archivoActualizado: '2026-12-28T10:00:00Z', total: { monto: 120 } };
+    const r = comparar(base, nuevo);
+    expect(r.estado).toBe('fuente-nueva');
+    expect(r.detalle[0]).toContain('total.monto');
+  });
+
+  it('falla cuando cambian los números con la misma versión de la fuente', () => {
+    const nuevo = structuredClone(base);
+    nuevo.filas.pop();
+    const r = comparar(base, nuevo);
+    expect(r.estado).toBe('no-calza');
+    expect(r.detalle[0]).toContain('2 elementos, fuente 1');
+  });
+});

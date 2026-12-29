@@ -8,11 +8,12 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { descargar, ejecutar } from '../../lib/comandos.js';
 import { leerHoja, leerTextos, resumirFondo } from './resumen.js';
+import { datos } from '../../lib/datos.js';
 
 const ANIO = 2025;
 const PLANILLA = 'https://web.tesoreria.cl/wp-content/uploads/2026/03/Datos_IFC_Cierre_2025.xlsx';
 const HOJA = 'FCM comunas';
-const DESTINO = fileURLToPath(new URL('../../../../../apps/web/src/data/fondo-comun/', import.meta.url));
+const DESTINO = datos('fondo-comun/');
 
 const carpeta = await mkdtemp(join(tmpdir(), 'fondo-comun-'));
 try {

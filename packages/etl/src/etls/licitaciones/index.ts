@@ -15,10 +15,11 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { LectorLicitaciones, porMunicipalidad, resumirLicitaciones, type Licitacion } from './resumen.js';
+import { datos } from '../../lib/datos.js';
 
 const BASE = 'https://transparenciachc.blob.core.windows.net/lic-da';
 const FUENTE = 'https://datos-abiertos.chilecompra.cl/descargas';
-const DESTINO = fileURLToPath(new URL('../../../../../apps/web/src/data/licitaciones/', import.meta.url));
+const DESTINO = datos('licitaciones/');
 
 async function leerMes(mes: string) {
   const [anio, numero] = mes.split('-');

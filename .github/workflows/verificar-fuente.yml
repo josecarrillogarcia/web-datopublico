@@ -1,0 +1,35 @@
+name: Comparar con la fuente
+
+# Vuelve a bajar los archivos oficiales, los procesa con los mismos ETL en una
+# carpeta aparte y compara con lo publicado. No cambia nada del sitio.
+# En rojo: algo no calza con la misma versión de la fuente, o una fuente no
+# se pudo descargar. Si la fuente solo se actualizó, lo avisa sin error.
+on:
+  schedule:
+    - cron: '17 11 * * 1'   # Lunes, 8:17 en Chile (7:17 en invierno)
+  workflow_dispatch:
+    inputs:
+      conjuntos:
+        description: 'Conjuntos separados por espacio (compras presupuesto licitaciones incendios urgencias simce fondo-comun). Vacío: todos.'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Herramientas para abrir los archivos de Simce
+        run: sudo apt-get update && sudo apt-get install -y libarchive-tools
+      - run: npm ci --workspace=packages/etl
+      - name: Comparar con la fuente
+        run: npm run verificar:fuente -- $CONJUNTOS
+        env:
+          CONJUNTOS: ${{ inputs.conjuntos }}

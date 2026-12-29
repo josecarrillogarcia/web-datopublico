@@ -21,9 +21,10 @@ import { LectorCsv } from '../../lib/csv.js';
 import { calcularResumen } from '@datopublico/compras';
 import { guardarBorrador } from './panel.js';
 import { LectorOrdenes, prepararMes } from './resumen.js';
+import { datos } from '../../lib/datos.js';
 
 const BASE = 'https://transparenciachc.blob.core.windows.net/oc-da';
-const DESTINO = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../apps/web/src/data/compras');
+const DESTINO = datos('compras');
 
 async function leerZip(ruta: string): Promise<LectorOrdenes> {
   const ordenes = new LectorOrdenes();
